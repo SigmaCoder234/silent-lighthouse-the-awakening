@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тихий маяк — Пробуждение</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23263732'/%3E%3Cpath fill='%23e3d4a9' d='M9 29l3-17h8l3 17zm2-18V7l5-4 5 4v4z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="outpost-ledger.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three-0.160.0.js" } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <main id="stage">
+      <div id="canvas-host"></div>
+      <pre id="performance-panel" aria-label="Производительность" hidden></pre>
+      <canvas id="visibility-map" width="360" height="270" aria-label="Диагностика видимости мира" hidden></canvas>
+      <div id="labels"></div>
+      <div id="topbar">
+        <div class="watch-location"><span id="hud-day" class="hidden">День 1</span><span id="hud-floor">Причал маяка</span></div>
+        <span id="hud-assistant" class="hidden"></span>
+        <span id="hud-time">До заката · 6:00</span>
+        <span id="hud-rescued" class="hidden"></span>
+        <span id="hud-lost" class="hidden"></span>
+        <span id="hud-atsea" class="hidden"></span>
+        <span id="hud-oil" class="hidden"></span>
+        <span id="hud-storage" class="hidden"></span>
+        <span id="hud-mode" class="hidden"></span>
+        <span id="hud-stamina" class="hidden"></span>
+        <span id="hud-health" class="hidden"></span>
+        <span id="hud-noise" class="hidden"></span>
+        <span id="hud-cargo" class="hidden"></span>
+        <span id="hud-ship" class="hidden"></span>
+        <span id="hud-visibility" class="hidden"></span>
+        <span id="hud-wind" class="hidden"></span>
+        <span id="hud-shift" class="hidden"></span>
+      </div>
+      <div id="equipment-readout" aria-label="В руках"><span id="hud-weapon" class="hidden"></span><span id="hud-hands" class="hidden"></span></div>
+      <div id="reticle" aria-hidden="true"></div>
+      <div id="interact" class="hidden"></div>
+      <div id="beam-direction" class="hidden"></div>
+      <div id="warn" class="hidden"></div>
+      <div id="sound-captions" class="hidden" role="status" aria-live="polite"></div>
+      <div id="dawn-radio" aria-live="polite"><small>Вахта 20 · Пробуждение</small><p></p></div>
+      <div id="hint">WASD — ходьба · E — действие · M — карта · Tab — панель маяка</div>
+      <div id="pause" class="hidden">
+        <div class="pause-card">
+          <strong>Пауза</strong>
+          <button id="btn-pause-save" type="button">Сохранить рейс</button><span id="pause-save-status" role="status"></span>
+          <button id="btn-pause-settings" type="button">Настройки</button>
+          <span>Кликните по сцене, чтобы продолжить</span>
+        </div>
+      </div>
+    </main>
+    <div id="stage-actions" class="hidden" aria-label="Инструменты смены">
+      <button id="btn-start-shift" class="hidden" type="button" aria-describedby="shift-consequence">Начать ночную смену</button>
+      <span id="shift-consequence" class="sr-only">Ночь начнётся сразу. Утреннее время закончится.</span>
+      <button id="btn-open-map" type="button" aria-keyshortcuts="M" aria-controls="screen-map">Карта <kbd>M</kbd></button>
+      <button id="btn-outpost" type="button" aria-keyshortcuts="O">Портовый реестр <kbd>O</kbd></button>
+      <button id="btn-toggle-panel" type="button" aria-keyshortcuts="Tab" aria-controls="panel" aria-expanded="false">Маяк <kbd>Tab</kbd></button>
+    </div>
+    <aside id="panel" class="hidden" aria-labelledby="panel-heading">
+      <div class="panel-header"><h2 id="panel-heading">Маяк</h2><button id="btn-close-panel" type="button">Закрыть</button></div>
+      <div id="hands">В руках: <b id="hands-item">пусто</b></div>
+      <div id="tower">
+        <section class="floor" data-floor="4">
+          <header><span class="fname">4 · Фонарь</span><span class="nodes"></span></header>
+          <div class="fbody">
+            <div id="lh-lamp" class="lamp" title="Нажмите, чтобы заменить фитиль"><span class="puff"></span><span class="puff"></span><span class="puff"></span></div>
+            <div id="lh-glass" class="glass" title="Водите мышью с зажатой кнопкой — протереть стекло"><div class="dirt"></div><span>стекло</span></div>
+            <button id="lh-pour" class="act" data-floor="4" data-action="pour">Залить</button>
+          </div>
+          <div class="bar"><i></i></div>
+        </section>
+        <section class="floor" data-floor="3">
+          <header><span class="fname">3 · Механизм</span><span class="nodes"></span></header>
+          <div class="fbody">
+            <div id="lh-winch" class="winch" title="Вращайте мышью над воротом"><div class="arm"><b></b></div></div>
+            <div class="weight"><div class="rope"></div><div class="mass"></div></div>
+            <span class="info" id="lh-w"></span>
+          </div>
+          <div class="bar"><i></i></div>
+        </section>
+        <section class="floor" data-floor="2">
+          <header><span class="fname">2 · Мастерская</span><span class="nodes"></span></header>
+          <div class="fbody">
+            <span class="info"><span id="lh-wicks"></span> · <span id="lh-boards" class="tip" title="Доски укрепляют дверь и нижний пролёт лестницы"></span></span>
+            <span id="lh-takewick-wrap"><button class="act" data-floor="2" data-action="takeWick">Взять фитиль</button></span>
+          </div>
+        </section>
+        <section class="floor" data-floor="1">
+          <header><span class="fname">1 · Склад</span><span class="nodes"></span></header>
+          <div class="fbody">
+            <span class="info" id="lh-cans"></span>
+            <button class="act" data-floor="1" data-action="takeCanister">Взять канистру</button>
+          </div>
+        </section>
+        <div id="wick-closeup" class="hidden">
+          <header><span id="wc-step"></span><button id="wc-close" class="act" title="Esc">✕</button></header>
+          <div id="wc-scene">
+            <div id="wc-burner"><span class="flame"></span></div>
+            <div id="wc-old" class="wick old"></div>
+            <div id="wc-tray"><span>в руках</span><div id="wc-new" class="wick new"></div></div>
+            <div id="wc-match" title="Зажгите">🔥</div>
+            <div id="wc-arrow"></div>
+            <div id="wc-smoke"><span class="puff"></span><span class="puff"></span><span class="puff"></span></div>
+          </div>
+        </div>
+        <div id="keeper" title="Ольм"><span class="carry"></span><span class="head"></span><span class="coat"></span></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="screen-menu" class="screen">
+    <div class="card title-watch">
+      <p class="watch-number" id="menu-watch">Вахта 01</p>
+      <h1>Тихий <br>маяк</h1>
+      <p class="campaign-subtitle">Пробуждение</p>
+      <p id="campaign-checkpoint">До заката вернитесь с островов. Ночью вы ведёте суда сквозь туман.</p>
+      <p id="gpu-acceleration-warning" role="status" hidden></p>
+      <button id="btn-start" class="primary">Начать утро</button>
+      <div class="title-links"><button id="btn-rules">Как играть</button><button id="btn-settings" aria-controls="screen-settings">Настройки</button></div>
+    </div>
+    <div class="boot-readiness"><span id="boot-status" role="status">Открываем порт</span><progress id="boot-progress" max="1" value="0" aria-label="Подготовка мира"></progress></div>
+  </div>
+
+  <div id="screen-rules" class="screen hidden" role="dialog" aria-modal="true" aria-labelledby="rules-heading">
+    <div class="card rules">
+      <h2 id="rules-heading">Как играть</h2>
+      <div class="card-scroll" tabindex="0" aria-label="Правила смены">
+        <ul>
+          <li>WASD — ходьба, Shift — бег. Клик по сцене захватывает мышь для обзора. Без захвата удерживайте ПКМ на суше. Tab открывает панель маяка и освобождает курсор. M открывает карту с прогнозом и оценкой возвращения.</li>
+          <li>E — действие под прицелом. На причале садитесь в лодку, крепите её к опоре и высаживайтесь. F отвязывает лодку или переносит груз между руками, трюмом и складом в зависимости от подсказки.</li>
+          <li>У лоцманского планшета откройте O и подпишите контракт. Пройдите через дверь вниз к причалу. У прилавка оружейной E открывает кассу, снабжение и список работников. Выручку можно вложить в маяк или лодку.</li>
+          <li>В лодке W набирает ход, S тормозит и даёт задний ход, A/D поворачивают. ЛКМ и ПКМ помогают подрулить отдельными вёслами. У причала сбросьте ход и нажмите F.</li>
+          <li>На суше 1 — багор, 2 — сигнальный пистолет, 3 — купленная монтировка, 4 — купленный карабин, 0 — убрать оружие. ЛКМ — атака при захвате мыши или удержании ПКМ, Z — атака с клавиатуры, V — быстрый удар багром. На смену три сигнальных заряда.</li>
+          <li>На острове осмотрите контейнер через E, а затем наведитесь на саму находку. Крупный груз занимает руки. G кладёт его на землю, F переносит его в трюм у лодки.</li>
+          <li>На утреннюю вылазку есть 6 минут. Ночная смена длится 8 минут и начнётся на закате. В башне можно начать её досрочно клавишей N или кнопкой «Начать ночную смену».</li>
+          <li>На 4-м этаже наведите прицел на пульт и нажмите E. Мышь поворачивает луч, Q переключает его ширину, колесо приближает вид. E возвращает ходьбу. Луч теряет дальность в плотных полосах тумана.</li>
+          <li>Корабли удерживают курс в луче. Спасите минимум четыре судна, включая шлюпку с детьми. Свет вокруг судов отгоняет щупальца и гасит огни-обманки.</li>
+          <li>Заправляйте лампу маслом, меняйте фитиль, протирайте стекло и заводите ворот у станций. Канистры находятся на складе, фитили — в мастерской.</li>
+          <li>Бег, тяжёлый груз и гребля утомляют Ольма. Остановитесь для отдыха. Шум привлекает местных существ. Бочка, упавшая в маяке, привлекает двоих.</li>
+          <li>C выбирает груз в трюме, T берёт его у пришвартованной лодки или поднимает бочку у ящика на складе. J использует перевязочный комплект из рук или со склада маяка.</li>
+          <li>B крепит доску на дверь или нижнюю лестницу, X снимает уцелевшую доску. V — удар багром со свободными руками.</li>
+          <li>Пробел или Esc — пауза, клик по сцене — продолжить, I — снаряжение, K — двигатель, L — фара, H — скрыть или вернуть подсказки. На домашнем причале откройте M → Верфь. Запчасть из Сосновой бухты подходит для запасного бака. Сохраните рейс в журнале или на паузе.</li>
+        </ul>
+      </div>
+      <button id="btn-rules-back">Назад</button>
+    </div>
+  </div>
+
+  <div id="screen-settings" class="screen ui-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
+    <section class="card screen-with-footer settings-card">
+      <h2 id="settings-heading">Настройки</h2>
+      <div class="card-scroll settings-fields">
+        <fieldset class="settings-graphics">
+          <legend>Графика</legend>
+          <label for="opt-quality">Качество графики</label>
+          <select id="opt-quality">
+            <option value="auto">Авто</option>
+            <option value="potato">Минимальное · Potato</option>
+            <option value="exam">Экзаменационный · Exam Safe Mode</option>
+            <option value="balanced">Сбалансированное · Balanced</option>
+            <option value="low">Низкое</option>
+            <option value="medium">Среднее</option>
+            <option value="high">Высокое</option>
+            <option value="ultra">Ультра</option>
+            <option value="cinematic">CINEMATIC</option>
+            <option value="custom">Пользовательское</option>
+          </select>
+          <label for="opt-shaders">Качество шейдеров</label>
+          <select id="opt-shaders">
+            <option value="auto">По пресету графики</option><option value="off">OFF · базовое освещение</option>
+            <option value="low">Низкое</option><option value="medium">Среднее</option><option value="high">Высокое</option>
+            <option value="ultra">Ультра</option><option value="cinematic">CINEMATIC</option><option value="custom">Пользовательское</option>
+          </select>
+          <label for="opt-renderScale">Масштаб 3D-рендера <output id="value-renderScale" for="opt-renderScale"></output></label>
+          <input id="opt-renderScale" type="range" min="0.45" max="1" step="0.05">
+          <label for="opt-drawDistance">Дальность прорисовки</label>
+          <select id="opt-drawDistance">
+            <option value="minimum">Минимальная</option><option value="veryLow">Очень низкая</option>
+            <option value="low">Низкая</option><option value="medium">Средняя</option>
+            <option value="high">Высокая</option><option value="ultra">Ультра</option>
+            <option value="custom">Пользовательская</option>
+          </select>
+          <div id="custom-distances" hidden></div>
+          <details class="advanced-graphics"><summary>Эффекты и детализация</summary>
+            <div id="opt-effects">
+            <section>
+            <h3 id="surface-effects-heading">Свет и материалы</h3>
+            <label for="opt-surfaceModel">Освещение материалов</label><select id="opt-surfaceModel"><option value="auto">По пресету</option><option value="basic">Базовое</option><option value="diffuse">Рассеянный свет</option><option value="standard">Физические материалы</option></select>
+            <div id="opt-surface-effects" class="effect-checks" role="group" aria-labelledby="surface-effects-heading"></div>
+            <label for="opt-shadowSize">Разрешение теней</label><select id="opt-shadowSize"><option value="auto">Авто</option><option>512</option><option>1024</option><option>2048</option><option>4096</option></select>
+            </section>
+            <section><h3 id="coast-effects-heading">Море и небо</h3>
+            <div id="opt-coast-effects" class="effect-checks" role="group" aria-labelledby="coast-effects-heading"></div>
+            <label for="opt-waterQuality">Детализация поверхности воды</label><select id="opt-waterQuality"><option value="auto">По пресету</option><option value="low">Низкая</option><option value="medium">Средняя</option><option value="high">Высокая</option><option value="ultra">Ультра</option><option value="cinematic">CINEMATIC</option></select>
+            </section>
+            <section><h3 id="post-effects-heading">Изображение и оптика</h3>
+            <div id="opt-post-effects" class="effect-checks" role="group" aria-labelledby="post-effects-heading"></div>
+            <p class="effects-note">Для контактных теней, свечения и оптических эффектов включите постобработку.</p>
+            <label for="opt-toneMapping">Тональное отображение</label><select id="opt-toneMapping"><option value="auto">По шейдерному пресету</option><option value="aces">ACES</option><option value="filmic">AgX</option><option value="linear">Линейное</option></select>
+            <label for="opt-antialias">Сглаживание</label><select id="opt-antialias"><option value="auto">По пресету</option><option value="0">Выкл.</option><option value="fxaa">FXAA</option><option value="2">MSAA 2×</option><option value="4">MSAA 4×</option><option value="8">MSAA 8×</option></select>
+            </section>
+            <section><h3>Модели и текстуры</h3>
+            <label for="opt-detail">Детализация моделей</label><select id="opt-detail"><option value="auto">По пресету</option><option value="low">Низкая</option><option value="medium">Средняя</option><option value="high">Высокая</option><option value="ultra">Максимальная</option></select>
+            <label for="opt-lodRange">Переход между уровнями детализации (LOD)</label><select id="opt-lodRange"><option value="auto">По модели</option><option value="0.6">Ближе</option><option value="1">Обычная дистанция</option><option value="1.5">Дальше</option></select>
+            <label for="opt-smallRange">Дальность мелких деталей</label><select id="opt-smallRange"><option value="auto">По модели</option><option value="0.6">Ближняя</option><option value="1">Средняя</option><option value="1.5">Дальняя</option></select>
+            <label for="opt-textureSize">Размер текстур материалов</label><select id="opt-textureSize"><option value="auto">Исходный</option><option value="64">До 64 пикс.</option><option value="128">До 128 пикс.</option><option value="256">До 256 пикс.</option><option value="512">До 512 пикс.</option><option value="1024">До 1024 пикс.</option></select>
+            <label for="opt-texture">Фильтрация текстур · анизотропия</label><select id="opt-texture"><option value="auto">По материалу</option><option>1</option><option>2</option><option>4</option><option>8</option></select>
+            <label for="opt-distance">Дальняя плоскость камеры, м</label><select id="opt-distance"><option value="auto">По умолчанию</option><option>160</option><option>300</option><option>600</option></select>
+            <label for="opt-fps">Предел кадров/с</label><select id="opt-fps"><option value="auto">Без ограничения</option><option>30</option><option>45</option><option>60</option><option>90</option><option>120</option></select>
+            </section>
+            </div>
+          </details>
+        </fieldset>
+        <fieldset>
+          <legend>Обзор</legend>
+          <label for="opt-sensitivity">Чувствительность <output id="value-sensitivity" for="opt-sensitivity"></output></label>
+          <input id="opt-sensitivity" type="range" min="0.3" max="2" step="0.05">
+          <label for="opt-fov">Поле зрения <output id="value-fov" for="opt-fov"></output></label>
+          <input id="opt-fov" type="range" min="48" max="92" step="1">
+          <label for="opt-brightness">Яркость <output id="value-brightness" for="opt-brightness"></output></label>
+          <input id="opt-brightness" type="range" min="0.7" max="1.65" step="0.05">
+          <label for="opt-bob">Качка <output id="value-bob" for="opt-bob"></output></label>
+          <input id="opt-bob" type="range" min="0" max="1" step="0.05">
+        </fieldset>
+        <fieldset>
+          <legend>Производительность</legend>
+          <label class="settings-check"><input id="opt-dynamicOptimization" type="checkbox"> Динамическая оптимизация</label>
+          <label for="opt-targetFps">Целевая частота кадров</label>
+          <select id="opt-targetFps"><option>30</option><option>45</option><option>60</option><option>90</option><option>120</option></select>
+          <label class="settings-check"><input id="opt-adaptiveResolution" type="checkbox"> Разрешить адаптивное разрешение при нагрузке на GPU</label>
+          <label class="settings-check"><input id="opt-showPerformance" type="checkbox"> Показать показатели кадра</label>
+          <label class="settings-check"><input id="opt-detailedPerformance" type="checkbox"> Подробные замеры подсистем</label>
+          <label class="settings-check"><input id="opt-visibilityOverlay" type="checkbox"> Карта видимости и уровней детализации</label>
+          <button type="button" id="btn-performance-export">Скачать диагностику JSON</button>
+        </fieldset>
+        <fieldset>
+          <legend>Звук</legend>
+          <label for="opt-ambient">Окружение <output id="value-ambient" for="opt-ambient"></output></label>
+          <input id="opt-ambient" type="range" min="0" max="1" step="0.05">
+          <label for="opt-warning">Предупреждения <output id="value-warning" for="opt-warning"></output></label>
+          <input id="opt-warning" type="range" min="0" max="1" step="0.05">
+          <label for="opt-music">Музыка <output id="value-music" for="opt-music"></output></label>
+          <input id="opt-music" type="range" min="0" max="1" step="0.05">
+          <label class="settings-check"><input id="opt-captions" type="checkbox"> Субтитры звуков</label>
+          <label class="settings-check"><input id="opt-reducedFlashes" type="checkbox"> Приглушить вспышки молний</label>
+        </fieldset>
+      </div>
+      <p id="settings-status" role="status" class="hidden"></p>
+      <div class="screen-actions">
+        <button id="btn-reset-settings" type="button">По умолчанию</button>
+        <button id="btn-close-settings" class="primary" type="button">Назад</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="screen-map" class="screen ui-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="map-heading">
+    <section class="card screen-with-footer map-card">
+      <header class="folio-heading"><span class="folio-seal" aria-hidden="true">⚓</span><h2 id="map-heading">Судовой журнал</h2></header>
+      <nav class="log-tabs" aria-label="Раздел журнала"><button type="button" data-log-tab="course">Карта</button><button type="button" data-log-tab="gear">Снаряжение</button><button type="button" data-log-tab="work">Верфь</button><button type="button" data-log-tab="story">Кампания</button></nav>
+      <div class="card-scroll map-body" tabindex="0" aria-label="Карта и заметки">
+        <section data-log-page="course"><div class="chart-caption"><strong id="log-course"></strong><span id="map-weather"></span></div>
+        <div class="map-layout">
+          <canvas id="sea-map" width="600" height="440" role="img" aria-label="Маяк, положение Ольма и открытые берега"></canvas>
+          <div class="map-data">
+            <p id="map-return"></p>
+            <p id="map-heading-value"></p>
+            <ul id="map-berths" aria-label="Открытые причалы"></ul>
+          </div>
+        </div>
+        <ul id="voyage-routes" class="folio-list" aria-label="Маршруты"></ul><button id="log-home" type="button">Курс на маяк</button>
+        <section id="map-journal" aria-labelledby="journal-heading">
+          <h3 id="journal-heading">Полевые записи</h3>
+          <ul id="map-notes"></ul>
+        </section></section>
+        <section data-log-page="gear" hidden><ul class="folio-list" id="voyage-gear"></ul></section>
+        <section data-log-page="work" hidden><ul class="folio-list" id="voyage-work"></ul></section>
+        <section data-log-page="story" id="story-folio" hidden aria-label="Журнал кампании"></section>
+        <p id="voyage-status" aria-live="polite" role="status"></p>
+      </div>
+      <div class="screen-actions"><button id="log-save" type="button">Сохранить рейс</button><button id="btn-close-map" class="primary" type="button">Закрыть карту</button></div>
+    </section>
+  </div>
+
+  <div id="screen-awakening" class="screen" role="dialog" aria-modal="true" aria-label="Итог финальной экспедиции" hidden>
+    <article id="awakening-result-body"></article>
+  </div>
+  <div id="screen-result" class="screen hidden">
+    <div class="card result-card">
+      <h1 id="result-title">Ночь пережита!</h1>
+      <p id="result-reason"></p>
+      <div id="result-stats"></div>
+      <section id="harbor" class="hidden" aria-labelledby="harbor-heading">
+        <header class="shop-header">
+          <h2 id="harbor-heading">Магазин</h2>
+          <div class="shop-wallet"><strong id="harbor-balance"></strong><span id="harbor-reward"></span></div>
+        </header>
+        <ul id="shop-items"></ul>
+        <label id="assist-job" class="hidden">Поручение помощнику
+          <select id="assist-duty">
+            <option value="wind">Заводить ворот</option>
+            <option value="oil">Носить масло</option>
+          </select>
+        </label>
+        <div id="harbor-notice" role="status"></div>
+      </section>
+      <div class="result-actions">
+        <button id="btn-again" class="primary">Ещё раз</button>
+        <button id="btn-menu">В меню</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="graphics-pending" role="status" hidden></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

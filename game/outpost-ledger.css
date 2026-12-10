@@ -1,0 +1,134 @@
+.outpost-ledger {
+  --ledger-paper: #eee6cf;
+  --ledger-ink: #263a30;
+  --ledger-green: #283e36;
+  --ledger-rule: #b6b299;
+  box-sizing: border-box;
+  padding: 0;
+  width: min(950px, calc(100vw - 42px));
+  height: min(674px, calc(100dvh - 48px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  color: var(--ledger-ink);
+  background: var(--ledger-paper);
+  border: 1px solid #78694c;
+  border-radius: 3px;
+  box-shadow: 0 16px 70px #080f0bc2;
+  text-align: left;
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+.outpost-recipient {display:grid;gap:4px;color:#42534a;font-size:12px}
+.outpost-recipient select {padding:6px 9px;border:1px solid #93947e;border-radius:3px;background:#f4eedc;color:#253b34;font:inherit}
+.squad-radio {position:absolute;z-index:16;left:clamp(10px,2vw,28px);bottom:clamp(84px,15vh,150px);display:grid;max-width:min(330px,75vw);gap:3px;padding:8px 11px;background:#13252be8;color:#f0e5c8;border-left:3px solid #ac9a67;border-radius:3px;font:12px/1.35 system-ui}
+.squad-radio[hidden],.squad-orders[hidden] {display:none}
+.squad-radio button {color:#f5e9c9;background:#233b3d;border:1px solid #718079;border-radius:2px;text-align:left;padding:5px 8px;cursor:pointer;font:inherit}
+.squad-radio button:hover,.squad-radio button:focus-visible {background:#395353;outline:1px solid #f1d997}
+.squad-readout {color:#c6d7ce}
+.squad-orders {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:4px 0}
+.squad-feedback:empty {display:none}
+.outpost-ledger[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+.outpost-ledger::backdrop { background: rgb(7 15 14 / 76%); }
+
+/* Let the browser rasterize the real toolbar and paper during initial loading.
+   Black is the neutral source for screen blending, so the title stays visible
+   pixel for pixel. Fully transparent or occluded layers skip rasterization. */
+@supports (mix-blend-mode: screen) and (filter: brightness(0)) {
+  #stage-actions.preparing-first-contract,
+  .outpost-ledger.preparing-first-contract {
+    display: flex !important;
+    position: fixed;
+    z-index: 11;
+    pointer-events: none;
+    filter: brightness(0);
+    mix-blend-mode: screen;
+  }
+  #stage-actions.preparing-first-contract #btn-start-shift { display: block !important; }
+  .outpost-ledger.preparing-first-contract {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    inset: 0;
+  }
+}
+.outpost-ledger *, .outpost-ledger *::before { box-sizing: border-box; }
+.outpost-ledger ::selection { background: #d3b470; color: #242d23; }
+.outpost-ledger .outpost-binding {
+  display: flex; align-items: center; gap: 20px; padding: 19px 25px 19px 30px;
+  color: #f0e5c7; background: #23392f; border-bottom: 3px double #c3ae78;
+}
+.outpost-ledger .outpost-binding h2 {
+  margin: 0; color: #f1e7ce; font: 500 clamp(25px, 3.6vw, 42px)/1.07 Georgia, "Times New Roman", serif;
+  letter-spacing: -.025em;
+}
+.outpost-ledger .outpost-port { margin: 4px 0 0; color: #c4cfb8; font-size: 13px; }
+.outpost-ledger .outpost-amount { margin-left: auto; text-align: right; white-space: nowrap; }
+.outpost-ledger .outpost-amount span { display: block; font-size: 12px; color: #c4cfb8; }
+.outpost-ledger .outpost-amount strong { font: 600 24px/1.2 Georgia, serif; font-variant-numeric: tabular-nums; color: #f2d89c; }
+.outpost-ledger button {
+  font: inherit; margin: 0; min-height: 36px; width: auto; padding: 5px 13px;
+  border: 1px solid #6f7868; color: var(--ledger-ink); background: transparent;
+  box-shadow: none; text-transform: none; letter-spacing: normal; border-radius: 2px; cursor: pointer;
+}
+.outpost-ledger button:focus-visible { outline: 2px solid #985a25; outline-offset: 2px; }
+.outpost-ledger .outpost-close {
+  width: 36px; height: 36px; padding: 0; min-height: 0;
+  color: #f1e7ce; border-color: #708172; font: 26px/1 Georgia, serif;
+}
+.outpost-ledger .outpost-close:hover { background: #3c5547; }
+.outpost-pages { display: grid; grid-template-columns: 175px minmax(0,1fr); min-height: 0; }
+.outpost-index { display: flex; flex-direction: column; gap: 2px; padding: 19px 10px 8px; background: #d1d1b9; border-right: 1px solid #999e87; }
+.outpost-ledger .outpost-tab { display: flex; align-items: center; gap: 9px; text-align: left; min-height: 42px; border: 0; border-radius: 1px; }
+.outpost-ledger svg { width: 21px; height: 21px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.outpost-ledger .outpost-tab:hover { background: #bbbea3; }
+.outpost-ledger .outpost-tab[aria-selected="true"] { color: #faf4db; background: #354d3c; }
+.outpost-paper { min-height: 0; display: flex; flex-direction: column; padding: 20px 24px 0 26px; }
+.outpost-sheet-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 14px; padding-bottom: 12px; border-bottom: 2px solid #6f7a61; }
+.outpost-ledger .outpost-sheet-head h3 { margin: 0; font: 600 clamp(21px, 2.4vw, 28px)/1.15 Georgia, serif; color: #27382b; }
+.outpost-sheet-head span { font-size: 12px; color: #4a5747; }
+.outpost-rows { min-height: 0; overflow-y: auto; scrollbar-color: #899278 transparent; scrollbar-width: thin; overscroll-behavior: contain; }
+.outpost-entry { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 13px 4px 13px 0; border-bottom: 1px solid var(--ledger-rule); }
+.outpost-item-mark { flex: 0 0 39px; display: grid; place-items: center; height: 44px; color: #56664d; background: #dedcc3; }
+.outpost-item-mark svg { width: 29px; height: 29px; stroke-width: 1.45; }
+.outpost-entry-body { flex: 1; min-width: 0; }
+.outpost-ledger .outpost-entry h4 { margin: 0; color: #2a3a2f; font: 600 18px/1.22 Georgia, serif; }
+.outpost-ledger .outpost-entry p { margin: 3px 0; color: #414b3c; font-size: 13px; line-height: 1.42; }
+.outpost-meta { display: block; color: #685835; font-size: 12px; font-variant-numeric: tabular-nums; }
+.outpost-controls { display: flex; align-items: stretch; justify-content: flex-end; flex-wrap: wrap; gap: 4px; max-width: 33%; }
+.outpost-ledger .outpost-act { color: #f7f1d9; background: #3b5140; border-color: #3b5140; font-size: 13px; }
+.outpost-ledger .outpost-act:hover:not(:disabled) { background: #283b2e; }
+.outpost-ledger .outpost-act:disabled { background: #dedec8; color: #505944; border-color: #acb099; opacity: 1; cursor: default; }
+.outpost-disabled { flex: 1 1 100%; text-align: right; color: #625e47; font-size: 11px; }
+.outpost-empty { color: #4d594a; max-width: 44ch; }
+.outpost-foot { display: flex; gap: 12px; align-items: center; justify-content: space-between; min-height: 39px; padding: 7px 22px; background: #dfd6b7; border-top: 1px solid #a6a183; }
+.outpost-feedback { color: #334833; font-size: 13px; }
+.outpost-rep { flex: none; color: #596044; font-size: 12px; font-variant-numeric: tabular-nums; }
+@media (max-width: 680px) {
+  .outpost-ledger { width: calc(100vw - 12px); height: calc(100dvh - 16px); }
+  .outpost-ledger .outpost-binding { padding: 11px 13px; gap: 12px; }
+  .outpost-pages { display: flex; flex-direction: column; }
+  .outpost-index { flex: none; flex-direction: row; overflow-x: auto; scrollbar-width: thin; padding: 4px 6px; border: 0; border-bottom: 1px solid #9fa48a; }
+  .outpost-ledger .outpost-tab { flex: none; min-height: 34px; padding: 5px 9px; font-size: 13px; }
+  .outpost-tab svg { display: none; }
+  .outpost-paper { flex: 1; padding: 12px 12px 0; }
+  .outpost-entry { gap: 9px; }
+  .outpost-item-mark { display: none; }
+  .outpost-controls { max-width: 36%; }
+  .outpost-ledger .outpost-act { padding: 5px 7px; }
+  .outpost-foot { padding: 5px 11px; }
+}
+@media (max-height: 430px) {
+  .outpost-ledger { height: calc(100dvh - 6px); }
+  .outpost-ledger .outpost-binding { padding-block: 6px; }
+  .outpost-port, .outpost-rep { display: none; }
+  .outpost-paper { padding-top: 8px; }
+}
+@media (max-width: 460px) {
+  .outpost-ledger .outpost-binding { gap: 8px; }
+  .outpost-ledger .outpost-close { flex: 0 0 34px; }
+  .outpost-entry { flex-wrap: wrap; gap: 7px; padding: 10px 0; }
+  .outpost-entry-body { flex: 1 1 100%; }
+  .outpost-controls { max-width: 100%; justify-content: flex-start; }
+  .outpost-disabled { flex: 1 1 auto; align-self: center; text-align: left; }
+  .outpost-foot { flex-wrap: wrap; gap: 2px 8px; }
+}
