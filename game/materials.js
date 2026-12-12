@@ -1,4 +1,4 @@
-import { weatherDensity, exposeToRain } from './surface-library.js';
+import { weatherDensity, exposeToRain, coastalRain } from './surface-library.js';
 
 // Procedural surface upgrades shared by the tower, island and props.
 // - height -> tangent-space normal maps
@@ -74,7 +74,7 @@ const WEATHER_PARS = /* glsl */`
 ${WEATHER_VARYINGS}
 uniform float uMossAmount;
 uniform float uSaltAmount;
-uniform float uWetAmount;
+uniform float uWetAmount,uRainFilm;
 uniform float uRustAmount;
 
 uniform sampler2D uWeatherDensity;
@@ -93,7 +93,9 @@ const WEATHER_COLOR = /* glsl */`
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.50, 0.48, 0.40), wSalt * 0.20);
 
   float wWet = (1.0 - smoothstep(0.3, 3.0, vWPos.y)) * uWetAmount;
-  diffuseColor.rgb *= 1.0 - wWet * 0.28;
+  float puddle=smoothstep(.35,.68,weather.g*.65+weather.b*.35)*wUp;
+  wWet=clamp(wWet+uWetAmount*uRainFilm*(.32+.94*puddle),0.,1.);
+  diffuseColor.rgb *= 1.0 - wWet * (.29+.23*puddle);
 
 
   float wRust = smoothstep(0.52, 0.86, weather.b) * uRustAmount;
@@ -102,7 +104,7 @@ const WEATHER_COLOR = /* glsl */`
 
 const WEATHER_ROUGH = /* glsl */`
   roughnessFactor = mix(roughnessFactor, 0.96, wMoss * 0.75);
-  roughnessFactor = mix(roughnessFactor, 0.52, wWet * 0.65);
+  roughnessFactor *= 1.-wWet*(.16+.48*puddle);
   roughnessFactor = mix(roughnessFactor, 0.84, wRust * 0.55);
 `;
 
@@ -119,6 +121,7 @@ export function applyWeathering(material, options = {}) {
   };
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uWeatherDensity = weatherDensity;
+    shader.uniforms.uRainFilm = rainFinish===undefined ? {value:0} : coastalRain;
     shader.uniforms.uMossAmount = { value: settings.moss };
     shader.uniforms.uSaltAmount = { value: settings.salt };
     shader.uniforms.uWetAmount = { value: settings.wet };

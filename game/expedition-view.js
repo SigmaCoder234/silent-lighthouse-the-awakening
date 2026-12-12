@@ -17,7 +17,7 @@ const boatFinishes = {
   cloth:['cloth','#a3a890'], metal:['iron','#939e9c'], gold:['bronze','#d3ac69'],
   rope:['rope','#c1ab84'],
 };
-const wetFinishes={wood:.39,paint:.31,metal:.34};
+const wetFinishes={wood:.39,paint:.31,metal:.34,gold:.28,darkWood:.38,oar:.43,newOar:.40};
 const materials = Object.fromEntries(Object.entries(boatFinishes).map(([slot,[family,color,variant]])=>{
   const lacquered=Object.hasOwn(wetFinishes,slot);
   const material=getSurfaceMaterial(THREE,family,{color,variant,standard:lacquered});
@@ -64,7 +64,14 @@ const hullSections = [[.36, .70, -.24], [.76, .85, -.04], [.80, .89, .08],
 
 function continuousHull() {
   const section = outline().getPoints(12);
-  const levels = hullSections;
+  // Additional colour stops lie on the original straight panels. The
+  // simulation and the water mask continue to share the six hull sections.
+  const levels=hullSections.flatMap((panel,i)=>{
+    const next=hullSections[i+1];
+    if(!next)return [panel];
+    const stops=[.018,.052,.149,.158,.268,.275,.315].filter(y=>y>panel[2]&&y<next[2]);
+    return [panel,...stops.map(y=>panel.map((v,k)=>THREE.MathUtils.lerp(v,next[k],(y-panel[2])/(next[2]-panel[2]))))];
+  });
   const positions = [], indices = [], uv = [];
   const count = section.length;
   const arc = [0];
@@ -102,11 +109,14 @@ function continuousHull() {
   const pigment = [];
   for (let i=0;i<positions.length;i+=3) {
     const height=positions[i+1];
-    const bottom=1-THREE.MathUtils.smoothstep(height,-.19,.12);
-    const stripe=height>.23&&height<.35, cap=height>=.35;
-    const salt=.03*Math.sin(positions[i+2]*9+height*4);
-    pigment.push(stripe?.76:cap?.32:.27+.19*bottom+salt, stripe?.52:cap?.30:.47-.20*bottom+salt,
-      stripe?.19:cap?.24:.42-.21*bottom+salt);
+    const z=positions[i+2],x=positions[i];
+    const tide=1-THREE.MathUtils.smoothstep(height+.009*Math.sin(12*z+4*x),-.04,.08);
+    const stripe=height>.272&&height<.31;
+    const seam=(Math.abs(height-.149)<.001 || Math.abs(height-.268)<.001)?.52:1;
+    const wear=THREE.MathUtils.smoothstep(height,.18,.32)*Math.exp(-((z-.25)**2)*24);
+    const salt=.046*Math.sin(z*9+height*4)+.19*wear;
+    pigment.push(stripe?.91:seam*(.19-.08*tide+salt),stripe?.61:seam*(.46-.31*tide+salt),
+      stripe?.27:seam*(.42-.25*tide+salt*.67));
   }
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(pigment,3));
   return new THREE.Mesh(geometry, finish);
@@ -173,6 +183,14 @@ function makeBoat() {
   for (const [side, sign] of [['left',1],['right',-1]]) {
     const swivel = cylinder(.042,.055,.125,'metal',sign*.55,.355,.25);
     boat.add(swivel);
+    // Worn bearing plates and flush fasteners stay with the hull when
+    // the player upgrades the oars. The pin remains at the old pivot.
+    boat.add(box(.095,.012,.31,'metal',sign*.557,.364,.25));
+    for(const z of [.125,.375,-.59,.52]){
+      boat.add(cylinder(.015,.018,.009,'gold',sign*(z<0||z>.45?.448:.552),z<0||z>.45?.307:.373,z));
+    }
+    const collar=torus(.049,.009,'gold',sign*.55,.397,.25);
+    collar.rotation.x=Math.PI/2;boat.add(collar);
     const pivot = new THREE.Group();
     pivot.position.set(sign*.55,.423,.25);
     const shaft = box(1.39,.047,.054,'oar',sign*.29,0,0);

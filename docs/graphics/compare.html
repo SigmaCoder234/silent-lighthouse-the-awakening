@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тихий маяк · Сравнение графики</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(12px,3vw,42px);max-width:1450px;background:#10181d;color:#d9e5e8;font:16px/1.5 system-ui,sans-serif}
+header,nav,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font:400 clamp(24px,4vw,48px) Georgia,serif;margin:0}
+small,footer{color:#a7bdc8}small{text-transform:uppercase;letter-spacing:.13em}
+nav{margin:20px auto 16px}select,button{background:#203039;color:inherit;font:inherit;border:1px solid #435866;padding:.42em .68em;border-radius:4px}
+button{cursor:pointer}button:hover,select:hover{border-color:#dbca9c}label{display:flex;gap:10px;align-items:center}
+a{color:#dbca9c;text-underline-offset:4px}figure{position:relative;margin:0;background:#0b1115;aspect-ratio:16/9}
+img{position:absolute;width:100%;height:100%;display:block}#before{clip-path:inset(0 50% 0 0)}
+#cursor{position:absolute;width:1px;left:50%;top:0;bottom:0;background:#ffe8b1;box-shadow:0 0 0 1px #0005}
+.tag{position:absolute;top:.8em;padding:.22em .72em;background:#0a151be0;color:white;font-size:14px}
+.l{left:.8em}.r{right:.8em}input{width:100%;accent-color:#dbca9c;cursor:ew-resize}
+#still{touch-action:pan-y;cursor:ew-resize}#range{margin:12px 0}
+.bar{justify-content:space-between}footer{margin-top:24px;border-top:1px solid #34444c;padding:14px 0;font-size:14px}
+video{width:100%;display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+[hidden]{display:none!important}.videoNav{display:flex;gap:12px;align-items:center;margin-top:12px}
+@media(max-width:700px){.pair{grid-template-columns:1fr}#shot{max-width:100%}body{font-size:14px}}
+</style>
+<header><h1>Тихий маяк · Пробуждение</h1><small>Графика &nbsp; / &nbsp; 1280 × 720</small></header>
+<nav>
+<label>Профиль <select id="quality"><option value="high">High</option><option value="balanced">Balanced</option><option value="exam">Exam</option><option value="off">High · шейдеры выкл.</option></select></label>
+<select id="shot" aria-label="Ракурс"></select>
+<button id="prev" aria-label="Предыдущий кадр">←</button><button id="next" aria-label="Следующий кадр">→</button>
+</nav>
+<section id="photos">
+<figure id="still">
+<img id="after" alt="Обновлённая версия"><img id="before" alt="Исходная версия">
+<div id="cursor"></div><span class="tag l">До</span><span class="tag r">После</span>
+</figure>
+<input id="range" type="range" value="50" aria-label="Граница сравнения">
+</section>
+<section id="movies" hidden>
+<div class="pair"><figure><video muted playsinline id="old"></video><span class="tag l">До</span></figure>
+<figure><video muted playsinline id="new"></video><span class="tag r">После</span></figure></div>
+<div class="videoNav"><button id="play">Пуск</button><input id="seek" type="range" max="1" step=".001" value="0" aria-label="Позиция видео"></div>
+</section>
+<div class="bar"><a id="left">Открыть исходник</a><span id="hint"></span><a id="right">Открыть результат</a></div>
+<footer>Одинаковые камеры, погода и фаза луча. Seed 20241115 · DPR 1 · масштаб 100% · FOV 75°. Для видео выберите High и один из двух последних пунктов списка. Записи идут с фиксированным шагом 15 кадров/с. <a href="../graphics-upgrade-report.md">Отчёт</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const shots={night:'Маяк ночью',day:'Пасмурный день',dusk:'Закат',storm:'Шторм',dock:'Мокрый настил',hull:'Корпус лодки',fittings:'Оснащение и вёсла',harbor:'Порт',stairs:'Лестница',bench:'Мастерская',lantern:'Фонарная комната',far:'Сосновая бухта вдали',middle:'Подход к острову',near:'Рыбацкий пирс',blind:'Слепой',rooted:'Корневой',diver:'Водолаз',below:'Появление Бездны',rise:'Двадцатое утро',heart:'Сердце Бездны',coast:'▶ Побережье · 16 с',creatures:'▶ Существа и финал · 20 с'};
+const q=$('quality'),shot=$('shot'),old=$('old'),fresh=$('new'),range=$('range');
+function list(){
+ const key=shot.value;
+ shot.replaceChildren();
+ for(const [id,title] of Object.entries(shots)){
+  if((q.value==='exam'||q.value==='off')&&id!=='night')continue;
+  if(title.startsWith('▶')&&q.value!=='high')continue;
+  shot.add(new Option(title,id));
+ }
+ if([...shot.options].some(o=>o.value===key))shot.value=key;
+ show();
+}
+function pause(){old.pause();fresh.pause();$('play').textContent='Пуск'}
+function show(){
+ pause();
+ const k=shot.value,video=shots[k].startsWith('▶'),file='/'+q.value+'/'+k+(video?'.mp4':'.jpg');
+ $('photos').hidden=video;$('movies').hidden=!video;
+ const a=$('left').href='before'+file,b=$('right').href='after'+file;
+ if(video){old.src=a;fresh.src=b;$('seek').value=0}
+ else{$('before').src=a;$('after').src=b}
+ $('hint').textContent=video?'Синхронный просмотр':'Перетаскивайте границу';
+ $('prev').disabled=$('next').disabled=shot.length===1;
+}
+function split(){
+ $('cursor').style.left=range.value+'%';
+ $('before').style.clipPath='inset(0 '+(100-range.value)+'% 0 0)';
+}
+range.oninput=split;
+$('still').onpointerdown=e=>{e.preventDefault();$('still').setPointerCapture(e.pointerId);drag(e)};
+$('still').onpointermove=drag;
+function drag(e){
+ if(!$('still').hasPointerCapture(e.pointerId))return;
+ const rect=$('still').getBoundingClientRect();
+ range.value=100*(e.clientX-rect.x)/rect.width;split();
+}
+function step(n){shot.selectedIndex=(shot.selectedIndex+n+shot.length)%shot.length;show()}
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+$('play').onclick=async()=>{
+ if(!old.paused){pause();return}
+ if(old.ended||fresh.ended)old.currentTime=fresh.currentTime=0;
+ try{await Promise.all([old.play(),fresh.play()]);$('play').textContent='Пауза'}catch{pause();$('hint').textContent='Откройте MP4 по ссылкам ниже'}
+};
+old.ontimeupdate=()=>{
+ if(!old.duration)return;
+ $('seek').value=old.currentTime/old.duration;
+ if(!old.paused&&Math.abs(fresh.currentTime-old.currentTime)>.09)fresh.currentTime=old.currentTime;
+};
+old.onended=fresh.onended=pause;
+$('seek').oninput=e=>{if(old.duration)fresh.currentTime=old.currentTime=old.duration*e.target.value};
+q.onchange=list;shot.onchange=show;list();
+</script>
+</html>

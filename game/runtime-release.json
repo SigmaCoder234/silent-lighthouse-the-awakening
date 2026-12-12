@@ -3,8 +3,8 @@
   "entry": "index.html",
   "files": {
     "archipelago-view.js": {
-      "bytes": 56636,
-      "sha256": "80eca08dab06ccfc453565370a8808046f96fba655286851a77e5185824ae1ca"
+      "bytes": 56562,
+      "sha256": "c95ecf8fc0cf9948cd665a8cf1994f15e0e1de2d6a914596baf7d4526acbec53"
     },
     "archipelago.js": {
       "bytes": 30626,
@@ -31,8 +31,8 @@
       "sha256": "e5984682383b61a5687213a342aed14080d7062115890cd9b82fb14e845592d3"
     },
     "assets/surfaces/coast-tiles.bin.gz": {
-      "bytes": 1494410,
-      "sha256": "134c2ccd40b60f5fbb6e17128e0c7fe07cdf5b2e51176890e499144ca1eb0840"
+      "bytes": 3126213,
+      "sha256": "30a62fc155f195c9c0ce255741b81deccc09ac6fe477934f337b2af125ea3ec4"
     },
     "awakening-boss.js": {
       "bytes": 6308,
@@ -43,24 +43,24 @@
       "sha256": "e2748f1806e28b394d39daf51ff6403bc75147b971e1c5000792c842f0a7b1d2"
     },
     "awakening-creature-view.js": {
-      "bytes": 21741,
-      "sha256": "1b4632513c325fbb5657bcf7cf4bf0cdc2d9e4bbde248472e396031f5def3c69"
+      "bytes": 25844,
+      "sha256": "b24edb9653ad2246612d0c9278f8b9e77365985135d46d67c9ab55af47565e3a"
     },
     "awakening-finale.js": {
       "bytes": 14081,
       "sha256": "2e368e06577532edde0f953d1dac2702674eef1494b181c540829650489addd6"
     },
     "awakening-heart-art.js": {
-      "bytes": 2867,
-      "sha256": "94482cdf1d6b4f4c8e409db7f7052f54bbbc1537da0bd4054c886e38e05ba54c"
+      "bytes": 2873,
+      "sha256": "d9787e2836571b93bf10cb234fb0e4e9df809dc1c5713726f547447907ea73da"
     },
     "awakening-island-art.js": {
       "bytes": 11400,
-      "sha256": "952c9e34efe8fe3910d7cacf49d6fcd62dd9e472c7b8721d4197ae92eb3496f6"
+      "sha256": "403c11938ebce935d27ae8afdb091396f015292cc8a8ea9bba72b34fec5aeeb8"
     },
     "awakening-island-view.js": {
-      "bytes": 15385,
-      "sha256": "9e285cf2647f8ceb966a7e4ed9100762c1a9ed973a08cb15f4b27608c1d6f377"
+      "bytes": 15818,
+      "sha256": "00139589c542be888dfd31fa7bbc2bf97ca355711c811c7bed67a6d319e90008"
     },
     "awakening-island.js": {
       "bytes": 2194,
@@ -119,8 +119,8 @@
       "sha256": "baa789e83506c36ebdee7d0fcddc39c577c68ab67aa7a8110cb77fb769c2d8f9"
     },
     "expedition-view.js": {
-      "bytes": 28395,
-      "sha256": "e976ba23231a1296a70cf712a2423fb73ff3b8c104bf9bc1f3d1456d2161adb4"
+      "bytes": 29561,
+      "sha256": "9c0a166548395153c7f7621bdb4b68b6d4a45c8722e8528b9adb937ab9722681"
     },
     "expedition.js": {
       "bytes": 45764,
@@ -131,12 +131,12 @@
       "sha256": "14ce4e8fadf1bb95d246bbdc54b85e0fa30f38f40a7209e0bcf89de09bf4a72d"
     },
     "game.js": {
-      "bytes": 242367,
-      "sha256": "3fb6b95f5f1caf894084736ac9743744d8ea318144a120936cf916699929a4a6"
+      "bytes": 242911,
+      "sha256": "b06c908001f03d009087270cc9f23f9600144ba7f6109e224c43e331ea1f689a"
     },
     "graphics-options.js": {
-      "bytes": 3943,
-      "sha256": "9a4a2767fd11257452dfd588cf0e8052cd6a2daadb86880634897c0cb1dc53d0"
+      "bytes": 3955,
+      "sha256": "591737da199b9c038c9aca887d3d351902a99a4bb29a88d1426d52cb5ac18699"
     },
     "harbor-art-format.js": {
       "bytes": 1300,
@@ -147,8 +147,8 @@
       "sha256": "3e30a4ec73b3a04856d08eee14631cf421cb668c47fd5aa93ade9f42abba7046"
     },
     "harbor-art.js": {
-      "bytes": 19680,
-      "sha256": "25ffcd3380fa6e205c5b65caba0b095342bf2f82a783fab6c38eabf01d215621"
+      "bytes": 19851,
+      "sha256": "e42b3096fc7329912c20118898926d220f1d98144b93e79c56d6401b634a49c2"
     },
     "harbor-audio-prep.js": {
       "bytes": 693,
@@ -171,8 +171,8 @@
       "sha256": "e19b319ab830d1cbf7a0ea541240e970cf623ace08a4a133456d93b7a749b697"
     },
     "island-landmark.js": {
-      "bytes": 3638,
-      "sha256": "2dc5b31ca2f62d0ebac0fb3920315670c55db4a82c8c78de2c907251c41384ea"
+      "bytes": 6789,
+      "sha256": "daae8cfff925be8a706fb043e621a1e773fe6cd5d81435e0e3abf156e3db2863"
     },
     "island-missions.js": {
       "bytes": 10244,
@@ -191,20 +191,20 @@
       "sha256": "6aed5ee7b2472bc2e07fe9bc270444c41fb4b0135d39f9f1fc19067f9ca5770d"
     },
     "marine-shaft.js": {
-      "bytes": 8752,
-      "sha256": "82e2273f72d5cbbdcf7bf6c0a3496d0f34d87d1b949f398deebb431bfd0ef3ba"
+      "bytes": 10064,
+      "sha256": "ac5b57c2b4688b59450f3da9bd5629e29679868c0d5a2f31708b668f7c443985"
     },
     "materials.js": {
-      "bytes": 7931,
-      "sha256": "9b22ecc6de3ab6b27f1f689795ca61453f93602255fe5f1b5775ed3c1fa2fa58"
+      "bytes": 8165,
+      "sha256": "ae3c102a5daf6bfbe8a6c2159970ea9c0fc22bee01d360f827e657175907376f"
     },
     "native-coastal-layout.js": {
       "bytes": 309,
       "sha256": "73667565c7772794e040a5197a62de9f2e83b880f8611fd1d99eeec2ae99d2ee"
     },
     "ocean.js": {
-      "bytes": 33288,
-      "sha256": "75d5c462f073b073923c0052aad6ef2737c3a39c106d460587befb0f070b6274"
+      "bytes": 35168,
+      "sha256": "2f07b7bccc078655a97655ce971302682a8f1309d9dcd7f556ce25fbf9206241"
     },
     "outpost-catalog.js": {
       "bytes": 12076,
@@ -231,12 +231,12 @@
       "sha256": "f68a5856af8e9f050910466e3b080bc68be72949712ba1357843202a230403fe"
     },
     "postfx.js": {
-      "bytes": 24454,
-      "sha256": "e8f36906acd85e4f7ea2a562d6d7cec074c46e71908068deef9ef0793430e37e"
+      "bytes": 25605,
+      "sha256": "0a24a59aedad925bea59c47136f2f3d4a8dd43c692da76dbf0a88928a9620df7"
     },
     "procedural-textures.js": {
-      "bytes": 5504,
-      "sha256": "0e59d0de94c96d62388d1c0f34a48c78d4f6e30d2b210078dfe8aed4895d7b7a"
+      "bytes": 5677,
+      "sha256": "0954498daa19adb742a75d51c3b8365b13500baa582418dbd8e7dd0807babf52"
     },
     "program-readiness.js": {
       "bytes": 18087,
@@ -275,8 +275,8 @@
       "sha256": "fa68f5cc702a61a4f935bc291b636a8be48f5bcb9f174a23decc95f02c9707a9"
     },
     "sky.js": {
-      "bytes": 11417,
-      "sha256": "539f40b3defceda06bcc35d880e7fc46d2f55b749d128ec824e50f24b4901e0d"
+      "bytes": 11531,
+      "sha256": "803b8045ad28da1384cb3e9d09e4ba6b2d69da1c28f2ad2319965fcf5f6eb7dd"
     },
     "squad-equipment.js": {
       "bytes": 12919,
@@ -287,8 +287,8 @@
       "sha256": "075bc178e9efab5b625ca27cbc236c06b5a685d137f152c8991cfff55315e53a"
     },
     "squad-view.js": {
-      "bytes": 7325,
-      "sha256": "e8a796f04b6a95528ba87b202e75f10e50e3d1a2f5ee5e2eefc7b15784616a91"
+      "bytes": 7588,
+      "sha256": "d8cc3f7ac12f0b31501a36728dd1b107ac337306a8fefa517d687d405d6a0bbb"
     },
     "static-transforms.js": {
       "bytes": 660,
@@ -303,16 +303,16 @@
       "sha256": "00f6da45ff7595d43bd75a15edc44385882ea36857ccf8ac20ce5274d87d543b"
     },
     "stylized-surfaces.js": {
-      "bytes": 18407,
-      "sha256": "d05e013980a61f328cafff5fa055734e6450436d54b059ba662abd6bea9e7358"
+      "bytes": 20025,
+      "sha256": "4e3d5d92e8ab1aae09c260071d4efba4594fc5b5d437b9e3248a436d36d73b12"
     },
     "surface-library.js": {
-      "bytes": 8551,
-      "sha256": "97c477e1b430e1bec7e5d624c51048e37de9c33852f80d6e33e4d06a6c63fef3"
+      "bytes": 8767,
+      "sha256": "9ae50d258cbdca5813f03331d6be3828489e25d26977945a08f18de859419cfc"
     },
     "surface-pack.js": {
-      "bytes": 1979,
-      "sha256": "e918aae1fd43d9b5c534be189fd882e064f09707e93635bb8c7788b3a8f07638"
+      "bytes": 2036,
+      "sha256": "cd94ecd843bbd03c2687f35782e3796beb5ad6cd7a6a972f55d2bd0fbc03fb41"
     },
     "survival-view.js": {
       "bytes": 28652,
@@ -339,20 +339,20 @@
       "sha256": "aa193754f1824d8c9bf6b336cdb2e8acb1170f8a4ebefb83dbc252c5de135c97"
     },
     "tower-masonry.js": {
-      "bytes": 4018,
-      "sha256": "facece6a7ce7ce0e34822c1ff629eb315904fb9ca9e19a7e86bbf9bf7575c50e"
+      "bytes": 4378,
+      "sha256": "36ff828880cf7ec0073f3641bd0d85bf1b0efee56b82749ce707abd47e57844d"
     },
     "tower-occlusion.js": {
-      "bytes": 2915,
-      "sha256": "086150f6c8ca2498980e3eca9756bc0a533f29581ba79d56e353ae541d5cf2db"
+      "bytes": 4310,
+      "sha256": "5d10882884385003cd965de9eee495c3b3413b3737a7a781cd9530089b948566"
     },
     "tower-rendering.js": {
       "bytes": 2120,
       "sha256": "cb0886fb26e81f2fe14eb99cf43557dfe7ad1ac0e1d15be9869a34ba3f282629"
     },
     "tower-view.js": {
-      "bytes": 59195,
-      "sha256": "f559e05bbf281050e931ff93c134635ddb7ce32f0ec03454094baf0eb7b6aff4"
+      "bytes": 61446,
+      "sha256": "d72f8c793b3473bbbe2d3c445e14573702c4cd2f5f52ea8ecf3973aaeb3e96e7"
     },
     "vendor/three-0.160.0.js": {
       "bytes": 1272972,

@@ -34,10 +34,12 @@ function map(THREE, data, width, height, color = false, anisotropy = 4) {
 }
 
 export function createSurfaceMaps(THREE, family, variant = 'default') {
-  const {color, normal, size, roughness, metalness, strength} = packedTile(family,variant) ?? renderSurfaceTile(family,variant);
+  const {color, normal, finish, size, roughness, metalness, strength} = packedTile(family,variant) ?? renderSurfaceTile(family,variant);
   return {
     color: map(THREE, color, size, size, true),
-    normal: normal ? map(THREE, normal, size, size) : null,
+    // Broad masks can use trilinear filtering. Reserve grazing-angle taps for the grain.
+    finish: finish ? map(THREE,finish,size,size,false,1) : null,
+    normal: normal ? map(THREE, normal, size, size, false, 2) : null,
     roughness, metalness, strength,
   };
 }

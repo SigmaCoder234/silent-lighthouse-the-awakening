@@ -47,6 +47,10 @@ function pose(v,actor,field,eye) {
   if(!v.near.visible)return;
   v.phase=(v.phase??actor.pace)+(actor.walking?delta*6.4:0);
   const stride=actor.walking?Math.sin(v.phase)*.40:0;
+  // Match the arc of the boots to the ground without moving the group
+  // used by proximity culling or changing the pose of a downed actor.
+  v.near.position.y=down?0:-.78*(1-Math.cos(stride));
+  v.near.rotation.z=actor.walking&&!down?.018*Math.cos(v.phase):0;
   v.legs[0].rotation.x=stride;v.legs[1].rotation.x=-stride;
   v.arms[0].rotation.x=field.weapon==='carbine'?-1.19:-.1-stride;
   v.arms[1].rotation.x=field.weapon==='carbine'?-1.04-(actor.flash>0?.13:0):-.12+stride;

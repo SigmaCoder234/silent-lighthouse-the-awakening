@@ -40,7 +40,8 @@ function armorPlate(T){
       positions.push(...platePoint(t,u));
       uv.push((u+1)*.65,t*2);
       const shade=.61+.27*t+.12*(1-Math.abs(u))+.13*Math.cos(t*11*Math.PI);
-      colors.push(shade,shade*(.77+.22*t),shade*(.75+.23*t));
+      const ridge=Math.max(0,Math.cos(t*11*Math.PI+u*.44))**4;
+      colors.push(shade*(.81+.16*ridge),shade*(.75+.24*t+.41*ridge),shade*(.84+.24*t+.37*ridge));
       if(i<across && j<rows){
         const n=j*(across+1)+i;
         indices.push(n,n+across+1,n+1,n+1,n+across+1,n+across+2);
@@ -77,7 +78,7 @@ function library(T){
   const m={basalt:surface('#a093a0'),salt:surface('#d0c3aa'),metal:surface('#a6aeb2',.52,{metalness:.33}),
     rust:surface('#c59378'),canvas:surface('#d5b999',.96,{side:T.DoubleSide,vertexColors:true}),
     dark:surface('#242833'),flesh:surface('#d6a0a4',.49,{emissive:'#78303c',emissiveIntensity:.42}),
-    shell:surface('#d8c8bc',.70,{vertexColors:true,side:T.DoubleSide,emissive:'#503442',emissiveIntensity:.35}),
+    shell:surface('#b7c8c0',.70,{vertexColors:true,side:T.DoubleSide,emissive:'#422c3b',emissiveIntensity:.27}),
     timber:surface('#bba38a'),boards:surface('#93aaa8'),masonry:surface('#b5abb0'),brass:surface('#bb986e'),paper:surface('#e4d7b6'),
     rope:surface('#9f8d75'),paving:surface('#9a9392'),flags:surface('#c4bcb0'),
     root:surface('#987078',.75),scar:surface('#d99e83',.61,{emissive:'#803e38',emissiveIntensity:.26}),pulse:lamp('#ffab84'),
@@ -90,6 +91,7 @@ function library(T){
     bindSurface(m[id],family,'awakening.'+id,['rust','boards','root','timber'].includes(id)?'weathered':'default');
   }
   for(const [id,wet] of [['basalt',.30],['shelf',.26],['paving',.38],['flags',.42],['masonry',.46],['shell',.36]])exposeToRain(m[id],wet);
+  m.flesh.roughness=.38;
   const value={g,m};cache.set(T,value);return value;
 }
 
@@ -249,8 +251,13 @@ export function updateAwakeningView(v,e,eye){
   const open=dead?.82+.22*collapse:exposed?.88:b?.phase===3?.34:b?.phase===2?.18+broken*.17:.04;
   const progress=v.frameTime===undefined?1:1-Math.exp(-7*Math.max(0,clock-v.frameTime));
   v.aperture=(v.aperture??open)+(open-(v.aperture??open))*progress;v.frameTime=clock;
+  // The ribs curl down and recede at full extension. From eye height
+  // a simple outward tilt left the vulnerable core behind the near plate.
+  const t=Math.max(0,Math.min(1,(v.aperture-.40)/.46)),unfurl=t*t*(3-2*t);
   for(const [i,shell] of v.shells.entries()){
-    shell.rotation.z=-v.aperture*(.94+.14*Math.sin(i))+.025*Math.sin(elapsed*1.2+i);
+    shell.rotation.z=-v.aperture*(.94+.14*Math.sin(i))*(1-unfurl)
+      -(1.81+.05*Math.sin(i))*unfurl+.025*Math.sin(elapsed*1.2+i);
+    shell.scale.setScalar(1-.41*unfurl);
     v.seams[i].visible=collapse<.28+i*.08;
   }
   v.core.scale.setScalar(dead?Math.max(.09,1-collapse*.92):heartbeat);
@@ -275,7 +282,7 @@ export function updateAwakeningView(v,e,eye){
   const h=b?.hazard;
   v.warning.visible=!!h && !dead;
   if(h){
-    v.warning.position.set(h.x,h.y+.068,h.z);v.warning.scale.set(h.radius,1,h.radius);
+    v.warning.position.set(h.x,h.y+.155,h.z);v.warning.scale.set(h.radius,1,h.radius);
     const k=1-.60*Math.max(0,h.remaining)/h.delay;v.pulse.scale.set(k,1,k);
   }
   const adds=(r?.status==='ruins'?r.skirmish:b)?.adds;

@@ -166,7 +166,7 @@ void main() {
         smoothstep(.52,.84,veil) * smoothstep(.0,.28,d.y) * (.13 + uCloud * .16));
     }
     float optical = smoothstep(threshold - .05, threshold + .15, density);
-    float altitude = smoothstep(-.012, .13, d.y);
+    float altitude = smoothstep(.008, .22, d.y);
     vec3 belly = mix(uHorizon * vec3(.54,.62,.72), uHorizon * vec3(.14,.25,.38), uStorm);
     vec3 rim = mix(uHorizon * 1.24, uSunColor, .18 + .54 * pow(sd, 4.0));
     rim = mix(rim, uHorizon*vec3(.54,.74,1.04), uStorm*.81);
@@ -179,7 +179,9 @@ void main() {
     // Broad intracloud illumination stays localized behind the offshore squall.
     float flashPatch = max(0., dot(d, marineStormLight()));
     cloud += vec3(.42,.52,.70) * uLightning * pow(flashPatch, 6.) * (.45 + density);
-    col = mix(col, cloud, optical * altitude * mix(.79,.98,uCloud));
+    col = mix(col, cloud, optical * altitude * mix(.76,.94,uCloud));
+    float lowHaze=(1.-smoothstep(.015,.26,d.y))*(.26+.4*uStorm);
+    col=mix(col,uHorizon*(.80+.20*base),lowHaze);
     if(uLightning>.08 && flashPatch>.96 && d.y>.035 && d.y<.24) {
       float x=dot(d,normalize(vec3(.85,0.,.48)));
       float y=d.y;

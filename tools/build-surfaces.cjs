@@ -21,14 +21,14 @@ function append(bytes) {
 }
 for (const family of surfaceIds) {
   for (const variant of surfaceVariants) {
-    const {size, roughness, metalness, strength, color, normal} = renderSurfaceTile(family, variant);
+    const {size, roughness, metalness, strength, color, normal, finish} = renderSurfaceTile(family, variant);
     entries[family + '/' + variant] = {
-      size, roughness, metalness, strength, color:append(color), normal:append(normal),
+      size, roughness, metalness, strength, color:append(color), normal:append(normal), finish:append(finish),
     };
   }
 }
 const header = Buffer.from(JSON.stringify(entries));
-const prefix = Buffer.from('SLT1\0\0\0\0');
+const prefix = Buffer.from('SLT2\0\0\0\0');
 prefix.writeUInt32LE(header.length, 4);
 const pack = Buffer.concat([prefix, header, ...chunks]);
 const tiles = decodeSurfacePack(pack.buffer.slice(pack.byteOffset, pack.byteOffset + pack.length));

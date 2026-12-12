@@ -1,0 +1,4175 @@
+{
+  "method": "Zero-balance new campaigns, live world rock map and hull collisions, neutral fixed weather, physical boat and walking inputs, one optional Pine survey per 360-second morning. No granted money or equipment. Nights use the actual director, 0.1-second steps, aim only and no lighthouse maintenance. A forced failed attempt after landing verifies rollback of supplies, pay and personnel. Each day is loaded through storage, and the final ending is reloaded. Headless economic simulation, without rendering, ordinary coastal monster AI or player difficulty measurements.",
+  "runs": [
+    {
+      "id": "solo",
+      "initialBalance": 0,
+      "closing": 73,
+      "prepared": {},
+      "base": {
+        "upgrades": [],
+        "reserveCharge": 0,
+        "fieldMedic": null,
+        "personalCartridges": 3
+      },
+      "days": [
+        {
+          "day": 1,
+          "opening": 0,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "advance",
+              "delta": 44,
+              "message": "Выдан аванс береговой службы · +44 мон."
+            },
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": -38,
+              "message": "Палубный карабин · покупка оформлена"
+            },
+            {
+              "type": "harborUpgrade",
+              "id": "oars",
+              "delta": -30
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 46.15,
+            "returnedAt": 53.05,
+            "fuelStart": 2.4,
+            "fuelLeft": 0.69
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 0,
+          "unpaid": []
+        },
+        {
+          "day": 2,
+          "opening": 0,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 0,
+          "unpaid": []
+        },
+        {
+          "day": 3,
+          "opening": 0,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "sell",
+              "id": "oil",
+              "delta": 1,
+              "message": "Излишки переданы торговому судну · +1 мон."
+            }
+          ],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 1,
+          "unpaid": []
+        },
+        {
+          "day": 4,
+          "opening": 1,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 1,
+          "unpaid": []
+        },
+        {
+          "day": 5,
+          "opening": 1,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.69,
+            "fuelLeft": 0.83
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 25,
+          "unpaid": []
+        },
+        {
+          "day": 6,
+          "opening": 25,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 25,
+          "unpaid": []
+        },
+        {
+          "day": 7,
+          "opening": 25,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 25,
+          "unpaid": []
+        },
+        {
+          "day": 8,
+          "opening": 25,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 25,
+          "unpaid": []
+        },
+        {
+          "day": 9,
+          "opening": 25,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 25,
+          "unpaid": []
+        },
+        {
+          "day": 10,
+          "opening": 25,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.83,
+            "fuelLeft": 0.98
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 49,
+          "unpaid": []
+        },
+        {
+          "day": 11,
+          "opening": 49,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 49,
+          "unpaid": []
+        },
+        {
+          "day": 12,
+          "opening": 49,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 49,
+          "unpaid": []
+        },
+        {
+          "day": 13,
+          "opening": 49,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 49,
+          "unpaid": []
+        },
+        {
+          "day": 14,
+          "opening": 49,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 49,
+          "unpaid": []
+        },
+        {
+          "day": 15,
+          "opening": 49,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.98,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 73,
+          "unpaid": []
+        },
+        {
+          "day": 16,
+          "opening": 73,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 73,
+          "unpaid": []
+        },
+        {
+          "day": 17,
+          "opening": 73,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 73,
+          "unpaid": []
+        },
+        {
+          "day": 18,
+          "opening": 73,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 73,
+          "unpaid": []
+        },
+        {
+          "day": 19,
+          "opening": 73,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 73,
+          "unpaid": []
+        },
+        {
+          "day": 20,
+          "opening": 73,
+          "wages": 0,
+          "transactions": [],
+          "denied": [],
+          "closing": 73
+        }
+      ],
+      "finale": {
+        "kind": "normal",
+        "participants": 0,
+        "rescued": [],
+        "missing": [],
+        "savedWounded": [],
+        "gearUsed": 0,
+        "personalShots": 1,
+        "personalHits": 1,
+        "retryPreservedBalanceAndEquipment": true,
+        "endingReloaded": true
+      }
+    },
+    {
+      "id": "equipped_pair",
+      "initialBalance": 0,
+      "closing": 140,
+      "prepared": {
+        "mechanic": {
+          "health": 100,
+          "selected": true,
+          "weapon": "carbine",
+          "condition": 100,
+          "ammo": 12,
+          "medical": 1,
+          "armor": true,
+          "lamp": false,
+          "result": null
+        },
+        "guard": {
+          "health": 100,
+          "selected": true,
+          "weapon": "carbine",
+          "condition": 100,
+          "ammo": 12,
+          "medical": 1,
+          "armor": true,
+          "lamp": false,
+          "result": null
+        }
+      },
+      "base": {
+        "upgrades": [],
+        "reserveCharge": 0,
+        "mechanicTask": "off",
+        "mechanicCycles": 0,
+        "fieldMedic": null,
+        "personalCartridges": 0
+      },
+      "days": [
+        {
+          "day": 1,
+          "opening": 0,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "advance",
+              "delta": 44,
+              "message": "Выдан аванс береговой службы · +44 мон."
+            },
+            {
+              "type": "hire",
+              "id": "guard",
+              "delta": -18,
+              "message": "Вера Штиль принят. Текущая вахта оплачена."
+            },
+            {
+              "type": "hire",
+              "id": "mechanic",
+              "delta": -16,
+              "message": "Лида Орлова принят. Текущая вахта оплачена."
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "guard",
+              "delta": -7,
+              "message": "Перевязочный пакет · куплено ×1"
+            },
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "guard",
+              "delta": -17,
+              "message": "Спасательный бронежилет · куплено ×1"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": -7,
+              "message": "Перевязочный пакет · куплено ×1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 46.15,
+            "returnedAt": 53.05,
+            "fuelStart": 2.4,
+            "fuelLeft": 0.69
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 3,
+          "unpaid": []
+        },
+        {
+          "day": 2,
+          "opening": 3,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": -17,
+              "message": "Спасательный бронежилет · куплено ×1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.69,
+            "fuelLeft": 0.83
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 10,
+          "unpaid": [
+            "mechanic",
+            "guard"
+          ]
+        },
+        {
+          "day": 3,
+          "opening": 10,
+          "wages": 8,
+          "transactions": [
+            {
+              "type": "sell",
+              "id": "oil",
+              "delta": 1,
+              "message": "Излишки переданы торговому судну · +1 мон."
+            },
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.83,
+            "fuelLeft": 0.98
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 27,
+          "unpaid": []
+        },
+        {
+          "day": 4,
+          "opening": 27,
+          "wages": 8,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": -32,
+              "message": "Палубный карабин · куплено ×1"
+            },
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "guard",
+              "delta": -9,
+              "message": "Патроны · куплено ×6"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.98,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 2,
+          "unpaid": []
+        },
+        {
+          "day": 5,
+          "opening": 2,
+          "wages": 0,
+          "transactions": [],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 2,
+          "unpaid": [
+            "mechanic",
+            "guard"
+          ]
+        },
+        {
+          "day": 6,
+          "opening": 2,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "sell",
+              "id": "oil",
+              "delta": 2,
+              "message": "Излишки переданы торговому судну · +2 мон."
+            },
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "guard",
+              "delta": -9,
+              "message": "Патроны · куплено ×6"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 1.12,
+            "fuelLeft": 1.26
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 19,
+          "unpaid": [
+            "mechanic",
+            "guard"
+          ]
+        },
+        {
+          "day": 7,
+          "opening": 19,
+          "wages": 8,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "mechanic",
+              "delta": -32,
+              "message": "Палубный карабин · куплено ×1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 46.15,
+            "returnedAt": 53.05,
+            "fuelStart": 1.26,
+            "fuelLeft": 0.55
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 3,
+          "unpaid": []
+        },
+        {
+          "day": 8,
+          "opening": 3,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "mechanic",
+              "delta": -9,
+              "message": "Патроны · куплено ×6"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.55,
+            "fuelLeft": 0.7
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 18,
+          "unpaid": [
+            "mechanic",
+            "guard"
+          ]
+        },
+        {
+          "day": 9,
+          "opening": 18,
+          "wages": 8,
+          "transactions": [
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "mechanic",
+              "delta": -9,
+              "message": "Патроны · куплено ×6"
+            },
+            {
+              "type": "sell",
+              "id": "oil",
+              "delta": 1,
+              "message": "Излишки переданы торговому судну · +1 мон."
+            },
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.7,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 26,
+          "unpaid": []
+        },
+        {
+          "day": 10,
+          "opening": 26,
+          "wages": 8,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 18,
+          "unpaid": []
+        },
+        {
+          "day": 11,
+          "opening": 18,
+          "wages": 8,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "harborUpgrade",
+              "id": "oars",
+              "delta": -30
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 4,
+          "unpaid": []
+        },
+        {
+          "day": 12,
+          "opening": 4,
+          "wages": 4,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 24,
+          "unpaid": [
+            "guard"
+          ]
+        },
+        {
+          "day": 13,
+          "opening": 24,
+          "wages": 8,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 40,
+          "unpaid": []
+        },
+        {
+          "day": 14,
+          "opening": 40,
+          "wages": 8,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 56,
+          "unpaid": []
+        },
+        {
+          "day": 15,
+          "opening": 56,
+          "wages": 8,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 48,
+          "unpaid": []
+        },
+        {
+          "day": 16,
+          "opening": 48,
+          "wages": 8,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "commission",
+              "id": "outfit",
+              "delta": 36
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 100,
+          "unpaid": []
+        },
+        {
+          "day": 17,
+          "opening": 100,
+          "wages": 8,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 116,
+          "unpaid": []
+        },
+        {
+          "day": 18,
+          "opening": 116,
+          "wages": 8,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 132,
+          "unpaid": []
+        },
+        {
+          "day": 19,
+          "opening": 132,
+          "wages": 8,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 148,
+          "unpaid": []
+        },
+        {
+          "day": 20,
+          "opening": 148,
+          "wages": 8,
+          "transactions": [],
+          "denied": [],
+          "closing": 140
+        }
+      ],
+      "finale": {
+        "kind": "best",
+        "participants": 2,
+        "rescued": [
+          "guard",
+          "mechanic"
+        ],
+        "missing": [],
+        "savedWounded": [],
+        "gearUsed": 24,
+        "personalShots": 0,
+        "personalHits": 0,
+        "retryPreservedBalanceAndEquipment": true,
+        "endingReloaded": true
+      }
+    },
+    {
+      "id": "all_hands",
+      "initialBalance": 0,
+      "closing": 54,
+      "prepared": {
+        "mechanic": {
+          "health": 100,
+          "selected": true,
+          "weapon": "prybar",
+          "condition": 100,
+          "ammo": 0,
+          "medical": 1,
+          "armor": true,
+          "lamp": false,
+          "result": null
+        },
+        "keeper": {
+          "health": 100,
+          "selected": true,
+          "weapon": "prybar",
+          "condition": 100,
+          "ammo": 0,
+          "medical": 1,
+          "armor": true,
+          "lamp": true,
+          "result": null
+        },
+        "guard": {
+          "health": 100,
+          "selected": true,
+          "weapon": "carbine",
+          "condition": 100,
+          "ammo": 12,
+          "medical": 1,
+          "armor": true,
+          "lamp": false,
+          "result": null
+        },
+        "porter": {
+          "health": 100,
+          "selected": true,
+          "weapon": "prybar",
+          "condition": 100,
+          "ammo": 0,
+          "medical": 1,
+          "armor": true,
+          "lamp": false,
+          "result": null
+        }
+      },
+      "base": {
+        "upgrades": [],
+        "reserveCharge": 0,
+        "mechanicTask": "off",
+        "mechanicCycles": 0,
+        "fieldMedic": null,
+        "personalCartridges": 0
+      },
+      "days": [
+        {
+          "day": 1,
+          "opening": 0,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "advance",
+              "delta": 44,
+              "message": "Выдан аванс береговой службы · +44 мон."
+            },
+            {
+              "type": "hire",
+              "id": "guard",
+              "delta": -18,
+              "message": "Вера Штиль принят. Текущая вахта оплачена."
+            },
+            {
+              "type": "hire",
+              "id": "porter",
+              "delta": -12,
+              "message": "Яков Ким принят. Текущая вахта оплачена."
+            },
+            {
+              "type": "hire",
+              "id": "keeper",
+              "delta": -13,
+              "message": "Глеб Рощин принят. Текущая вахта оплачена."
+            },
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "hire",
+              "id": "mechanic",
+              "delta": -16,
+              "message": "Лида Орлова принят. Текущая вахта оплачена."
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "guard",
+              "delta": -7,
+              "message": "Перевязочный пакет · куплено ×1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "hire",
+              "id": "mechanic",
+              "delta": 0,
+              "message": "Не хватает на найм и вахту"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "lamp",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "lamp",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 46.15,
+            "returnedAt": 53.05,
+            "fuelStart": 2.4,
+            "fuelLeft": 0.69
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 2,
+          "unpaid": []
+        },
+        {
+          "day": 2,
+          "opening": 2,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "guard",
+              "delta": -17,
+              "message": "Спасательный бронежилет · куплено ×1"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "porter",
+              "delta": -7,
+              "message": "Перевязочный пакет · куплено ×1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "lamp",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "lamp",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.69,
+            "fuelLeft": 0.83
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 2,
+          "unpaid": [
+            "mechanic",
+            "keeper",
+            "guard",
+            "porter"
+          ]
+        },
+        {
+          "day": 3,
+          "opening": 2,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "sell",
+              "id": "oil",
+              "delta": 1,
+              "message": "Излишки переданы торговому судну · +1 мон."
+            },
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "porter",
+              "delta": -12,
+              "message": "Монтировка · куплено ×1"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "keeper",
+              "delta": -12,
+              "message": "Монтировка · куплено ×1"
+            },
+            {
+              "type": "sell",
+              "id": "oil",
+              "delta": 1,
+              "message": "Излишки переданы торговому судну · +1 мон."
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "lamp",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "lamp",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.83,
+            "fuelLeft": 0.98
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 4,
+          "unpaid": [
+            "mechanic",
+            "keeper",
+            "guard",
+            "porter"
+          ]
+        },
+        {
+          "day": 4,
+          "opening": 4,
+          "wages": 4,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": -17,
+              "message": "Спасательный бронежилет · куплено ×1"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "keeper",
+              "delta": -7,
+              "message": "Перевязочный пакет · куплено ×1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "lamp",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "lamp",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.98,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 0,
+          "unpaid": [
+            "keeper",
+            "guard",
+            "porter"
+          ]
+        },
+        {
+          "day": 5,
+          "opening": 0,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "keeper",
+              "delta": -17,
+              "message": "Спасательный бронежилет · куплено ×1"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": -7,
+              "message": "Перевязочный пакет · куплено ×1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "lamp",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "lamp",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 1.12,
+            "fuelLeft": 1.26
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 0,
+          "unpaid": [
+            "mechanic",
+            "keeper",
+            "guard",
+            "porter"
+          ]
+        },
+        {
+          "day": 6,
+          "opening": 0,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "sell",
+              "id": "oil",
+              "delta": 2,
+              "message": "Излишки переданы торговому судну · +2 мон."
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "lamp",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 2,
+          "unpaid": [
+            "mechanic",
+            "keeper",
+            "guard",
+            "porter"
+          ]
+        },
+        {
+          "day": 7,
+          "opening": 2,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "lamp",
+              "role": "keeper",
+              "delta": -8,
+              "message": "Сигнальный фонарь · куплено ×1"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": -12,
+              "message": "Монтировка · куплено ×1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "lamp",
+              "role": "keeper",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 46.15,
+            "returnedAt": 53.05,
+            "fuelStart": 1.26,
+            "fuelLeft": 0.55
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 6,
+          "unpaid": [
+            "mechanic",
+            "keeper",
+            "guard",
+            "porter"
+          ]
+        },
+        {
+          "day": 8,
+          "opening": 6,
+          "wages": 4,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": -17,
+              "message": "Спасательный бронежилет · куплено ×1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.55,
+            "fuelLeft": 0.7
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 9,
+          "unpaid": [
+            "keeper",
+            "guard",
+            "porter"
+          ]
+        },
+        {
+          "day": 9,
+          "opening": 9,
+          "wages": 7,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.7,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 26,
+          "unpaid": [
+            "guard",
+            "porter"
+          ]
+        },
+        {
+          "day": 10,
+          "opening": 26,
+          "wages": 14,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": -32,
+              "message": "Палубный карабин · куплено ×1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "carbine",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 4,
+          "unpaid": []
+        },
+        {
+          "day": 11,
+          "opening": 4,
+          "wages": 4,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "guard",
+              "delta": -9,
+              "message": "Патроны · куплено ×6"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 15,
+          "unpaid": [
+            "keeper",
+            "guard",
+            "porter"
+          ]
+        },
+        {
+          "day": 12,
+          "opening": 15,
+          "wages": 14,
+          "transactions": [],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 1,
+          "unpaid": []
+        },
+        {
+          "day": 13,
+          "opening": 1,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "guard",
+              "delta": -9,
+              "message": "Патроны · куплено ×6"
+            }
+          ],
+          "denied": [
+            {
+              "type": "squadBuy",
+              "id": "ammo",
+              "role": "guard",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 16,
+          "unpaid": [
+            "mechanic",
+            "keeper",
+            "guard",
+            "porter"
+          ]
+        },
+        {
+          "day": 14,
+          "opening": 16,
+          "wages": 14,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 26,
+          "unpaid": []
+        },
+        {
+          "day": 15,
+          "opening": 26,
+          "wages": 14,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "harborUpgrade",
+              "id": "oars",
+              "delta": -30
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 6,
+          "unpaid": []
+        },
+        {
+          "day": 16,
+          "opening": 6,
+          "wages": 4,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "commission",
+              "id": "outfit",
+              "delta": 36
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 62,
+          "unpaid": [
+            "keeper",
+            "guard",
+            "porter"
+          ]
+        },
+        {
+          "day": 17,
+          "opening": 62,
+          "wages": 14,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 72,
+          "unpaid": []
+        },
+        {
+          "day": 18,
+          "opening": 72,
+          "wages": 14,
+          "transactions": [],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 58,
+          "unpaid": []
+        },
+        {
+          "day": 19,
+          "opening": 58,
+          "wages": 14,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 0.84,
+            "fuelLeft": 0.84
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 68,
+          "unpaid": []
+        },
+        {
+          "day": 20,
+          "opening": 68,
+          "wages": 14,
+          "transactions": [],
+          "denied": [],
+          "closing": 54
+        }
+      ],
+      "finale": {
+        "kind": "best",
+        "participants": 4,
+        "rescued": [
+          "guard",
+          "mechanic",
+          "keeper",
+          "porter"
+        ],
+        "missing": [],
+        "savedWounded": [],
+        "gearUsed": 12,
+        "personalShots": 0,
+        "personalHits": 0,
+        "retryPreservedBalanceAndEquipment": true,
+        "endingReloaded": true
+      }
+    },
+    {
+      "id": "base_supply",
+      "initialBalance": 0,
+      "closing": 122,
+      "prepared": {
+        "mechanic": {
+          "health": 100,
+          "selected": true,
+          "weapon": "prybar",
+          "condition": 100,
+          "ammo": 0,
+          "medical": 1,
+          "armor": true,
+          "lamp": false,
+          "result": null
+        },
+        "porter": {
+          "health": 100,
+          "selected": true,
+          "weapon": "prybar",
+          "condition": 100,
+          "ammo": 0,
+          "medical": 2,
+          "armor": true,
+          "lamp": false,
+          "result": null
+        }
+      },
+      "base": {
+        "upgrades": [
+          "stationDynamo"
+        ],
+        "reserveCharge": 0,
+        "mechanicTask": "generator",
+        "mechanicCycles": 2,
+        "fieldMedic": "porter",
+        "personalCartridges": 6
+      },
+      "days": [
+        {
+          "day": 1,
+          "opening": 0,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "advance",
+              "delta": 44,
+              "message": "Выдан аванс береговой службы · +44 мон."
+            },
+            {
+              "type": "buy",
+              "id": "parts",
+              "delta": -11,
+              "message": "Ремонтная заплата · покупка оформлена"
+            },
+            {
+              "type": "buy",
+              "id": "parts",
+              "delta": -11,
+              "message": "Ремонтная заплата · покупка оформлена"
+            },
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "upgrade",
+              "id": "stationDynamo",
+              "delta": -28,
+              "message": "Станционная динамо-машина · установлено"
+            },
+            {
+              "type": "chargeStation",
+              "delta": 0,
+              "message": "Динамо зарядила резерв · 1/1"
+            },
+            {
+              "type": "hire",
+              "id": "mechanic",
+              "delta": -16,
+              "message": "Лида Орлова принят. Текущая вахта оплачена."
+            },
+            {
+              "type": "assign",
+              "id": "mechanic",
+              "task": "generator",
+              "delta": 0,
+              "message": "Лида Орлова · Обслуживать динамо"
+            }
+          ],
+          "denied": [
+            {
+              "type": "upgrade",
+              "id": "stationDynamo",
+              "delta": 0,
+              "message": "Не хватает 6 мон."
+            },
+            {
+              "type": "hire",
+              "id": "porter",
+              "delta": 0,
+              "message": "Не хватает на найм и вахту"
+            },
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 36 мон."
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 46.15,
+            "returnedAt": 53.05,
+            "fuelStart": 2.4,
+            "fuelLeft": 0.69
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 2,
+          "unpaid": []
+        },
+        {
+          "day": 2,
+          "opening": 2,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "hire",
+              "id": "porter",
+              "delta": -12,
+              "message": "Яков Ким принят. Текущая вахта оплачена."
+            },
+            {
+              "type": "squadMedic",
+              "role": "porter",
+              "delta": 0,
+              "message": "Санитар будет подходить к раненым с перевязками"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": -12,
+              "message": "Монтировка · куплено ×1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "hire",
+              "id": "porter",
+              "delta": 0,
+              "message": "Не хватает на найм и вахту"
+            },
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 36 мон."
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 24 мон."
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "locker",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.69,
+            "fuelLeft": 0.83
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 2,
+          "unpaid": [
+            "mechanic"
+          ]
+        },
+        {
+          "day": 3,
+          "opening": 2,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "chargeStation",
+              "delta": 0,
+              "message": "Динамо зарядила резерв · 1/1"
+            },
+            {
+              "type": "sell",
+              "id": "oil",
+              "delta": 1,
+              "message": "Излишки переданы торговому судну · +1 мон."
+            },
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": -17,
+              "message": "Спасательный бронежилет · куплено ×1"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": -7,
+              "message": "Перевязочный пакет · куплено ×1"
+            },
+            {
+              "type": "sell",
+              "id": "oil",
+              "delta": 1,
+              "message": "Излишки переданы торговому судну · +1 мон."
+            }
+          ],
+          "denied": [
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 36 мон."
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "mechanic",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "locker",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 11 мон."
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "locker",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.83,
+            "fuelLeft": 0.98
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 4,
+          "unpaid": [
+            "mechanic",
+            "porter"
+          ]
+        },
+        {
+          "day": 4,
+          "opening": 4,
+          "wages": 4,
+          "transactions": [
+            {
+              "type": "chargeStation",
+              "delta": 0,
+              "message": "Динамо зарядила резерв · 1/1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 38 мон."
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "locker",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 0,
+          "unpaid": [
+            "porter"
+          ]
+        },
+        {
+          "day": 5,
+          "opening": 0,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "porter",
+              "delta": -12,
+              "message": "Монтировка · куплено ×1"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "locker",
+              "delta": -7,
+              "message": "Перевязочный пакет · куплено ×1"
+            },
+            {
+              "type": "squadIssue",
+              "id": "medical",
+              "role": "porter",
+              "delta": 0,
+              "message": "Перевязочный пакет · выдано ×1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 38 мон."
+            },
+            {
+              "type": "squadBuy",
+              "id": "prybar",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "locker",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 14 мон."
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            }
+          ],
+          "trip": {
+            "elapsed": 59.4,
+            "returnedAt": 66.3,
+            "fuelStart": 0.98,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 5,
+          "unpaid": [
+            "mechanic",
+            "porter"
+          ]
+        },
+        {
+          "day": 6,
+          "opening": 5,
+          "wages": 4,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": -17,
+              "message": "Спасательный бронежилет · куплено ×1"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "locker",
+              "delta": -7,
+              "message": "Перевязочный пакет · куплено ×1"
+            },
+            {
+              "type": "squadIssue",
+              "id": "medical",
+              "role": "porter",
+              "delta": 0,
+              "message": "Перевязочный пакет · выдано ×1"
+            }
+          ],
+          "denied": [
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 37 мон."
+            },
+            {
+              "type": "squadBuy",
+              "id": "armor",
+              "role": "porter",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "squadBuy",
+              "id": "medical",
+              "role": "locker",
+              "delta": 0,
+              "message": "Не хватает монет"
+            },
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 13 мон."
+            }
+          ],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 1.12,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 1,
+          "unpaid": [
+            "porter"
+          ]
+        },
+        {
+          "day": 7,
+          "opening": 1,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 37 мон."
+            },
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 13 мон."
+            }
+          ],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 1.12,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 25,
+          "unpaid": [
+            "mechanic",
+            "porter"
+          ]
+        },
+        {
+          "day": 8,
+          "opening": 25,
+          "wages": 7,
+          "transactions": [],
+          "denied": [
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 20 мон."
+            }
+          ],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 18,
+          "unpaid": []
+        },
+        {
+          "day": 9,
+          "opening": 18,
+          "wages": 7,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "harborUpgrade",
+              "id": "oars",
+              "delta": -30
+            }
+          ],
+          "denied": [
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 27 мон."
+            },
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 3 мон."
+            }
+          ],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 1.12,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 5,
+          "unpaid": []
+        },
+        {
+          "day": 10,
+          "opening": 5,
+          "wages": 4,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 37 мон."
+            },
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 13 мон."
+            }
+          ],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 1.12,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 25,
+          "unpaid": [
+            "porter"
+          ]
+        },
+        {
+          "day": 11,
+          "opening": 25,
+          "wages": 7,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": -38,
+              "message": "Палубный карабин · покупка оформлена"
+            }
+          ],
+          "denied": [
+            {
+              "type": "buy",
+              "id": "carbine",
+              "delta": 0,
+              "message": "Не хватает 20 мон."
+            },
+            {
+              "type": "buy",
+              "id": "cartridges",
+              "delta": 0,
+              "message": "Не хватает 5 мон."
+            }
+          ],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 1.12,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 4,
+          "unpaid": []
+        },
+        {
+          "day": 12,
+          "opening": 4,
+          "wages": 4,
+          "transactions": [],
+          "denied": [
+            {
+              "type": "buy",
+              "id": "cartridges",
+              "delta": 0,
+              "message": "Не хватает 9 мон."
+            }
+          ],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 0,
+          "unpaid": [
+            "porter"
+          ]
+        },
+        {
+          "day": 13,
+          "opening": 0,
+          "wages": 0,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            },
+            {
+              "type": "buy",
+              "id": "cartridges",
+              "delta": -9,
+              "message": "Патроны карабина · покупка оформлена"
+            }
+          ],
+          "denied": [
+            {
+              "type": "buy",
+              "id": "cartridges",
+              "delta": 0,
+              "message": "Не хватает 9 мон."
+            }
+          ],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 1.12,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 15,
+          "unpaid": [
+            "mechanic",
+            "porter"
+          ]
+        },
+        {
+          "day": 14,
+          "opening": 15,
+          "wages": 7,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 1.12,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 32,
+          "unpaid": []
+        },
+        {
+          "day": 15,
+          "opening": 32,
+          "wages": 7,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 1.12,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 49,
+          "unpaid": []
+        },
+        {
+          "day": 16,
+          "opening": 49,
+          "wages": 7,
+          "transactions": [
+            {
+              "type": "commission",
+              "id": "outfit",
+              "delta": 36
+            }
+          ],
+          "denied": [],
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 78,
+          "unpaid": []
+        },
+        {
+          "day": 17,
+          "opening": 78,
+          "wages": 7,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 1.12,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 95,
+          "unpaid": []
+        },
+        {
+          "day": 18,
+          "opening": 95,
+          "wages": 7,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 1.12,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 112,
+          "unpaid": []
+        },
+        {
+          "day": 19,
+          "opening": 112,
+          "wages": 7,
+          "transactions": [
+            {
+              "type": "accept",
+              "id": "survey-pine",
+              "delta": 0,
+              "message": "Принят заказ · Проверить рыбацкий пирс"
+            },
+            {
+              "type": "claim",
+              "delta": 24,
+              "message": "Заказ сдан · +24 мон. · +1 репутация"
+            }
+          ],
+          "denied": [],
+          "trip": {
+            "elapsed": 72.7,
+            "returnedAt": 79.6,
+            "fuelStart": 1.12,
+            "fuelLeft": 1.12
+          },
+          "night": {
+            "reason": "lifeboatLate",
+            "seconds": 480,
+            "rescued": 0,
+            "actualPayout": 0
+          },
+          "closing": 129,
+          "unpaid": []
+        },
+        {
+          "day": 20,
+          "opening": 129,
+          "wages": 7,
+          "transactions": [],
+          "denied": [],
+          "closing": 122
+        }
+      ],
+      "finale": {
+        "kind": "best",
+        "participants": 2,
+        "rescued": [
+          "mechanic",
+          "porter"
+        ],
+        "missing": [],
+        "savedWounded": [],
+        "gearUsed": 0,
+        "personalShots": 1,
+        "personalHits": 1,
+        "retryPreservedBalanceAndEquipment": true,
+        "endingReloaded": true
+      }
+    }
+  ]
+}

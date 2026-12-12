@@ -90,7 +90,9 @@ function boards(u, v, seed, rows = 7, seams = true) {
   const warp = across + sweep + .21*Math.exp(-radius*radius*9);
   const fibre = field(u,warp,12,23,seed^619);
   const split = bound((.09-Math.abs(fract(warp*14+.32*salt)-.5))*12)*bound((salt-.44)*4);
-  const relief = .15*(fibre-.5) - .18*split + .05*(salt-.5);
+  const latewood=field(u,warp,29,71,seed^472);
+  const check=bound((.042-Math.abs(fract(9*warp+.11*latewood)-.5))*28)*bound((fibre-.54)*5);
+  const relief=.19*(fibre-.5)-.20*split+.082*(salt-.5)+.12*(latewood-.5)-.14*check;
   return [lerp(.48,.89+tone*.20+.052*summer-.125*strand-(knot?.17:0)+.094*raised+relief+
     (across>.89&&across<.955?.085:0),bevel),.56*(1-bevel),bevel*(knot?.70:.90+relief-.12*strand)];
 }
@@ -171,10 +173,10 @@ function cliffFracture(u,v,seed) {
   const mica=bound((grain-.68)*5)*bound((erosion-.42)*3);
   const shade=.77+.29*face.tone+.14*(fold-.35)+.14*(erosion-.45)+.084*(grain-.5)+.09*along
     +(spall?.085:0)-.24*split+.095*lip+.44*vein-.12*hair-.17*fissure+.14*mica;
-  return [Math.round(shade*40)/40,.22*oxide+.09*vein+.04*face.mineral,.68-.26*split+.09*lip];
+  return [Math.round(shade*40)/40,.22*oxide+.09*vein+.04*face.mineral,.68-.26*split+.09*lip+.12*grain-.075*fissure+.065*vein];
 }
 
-const fracturedSlate = [cliffFracture,'#535e64','#ac8969',512,.96,0];
+const fracturedSlate = [cliffFracture,'#535e64','#ac8969',512,.96,0,.68];
 
 function coating(u, v, seed, limit = .72) {
   const body = field(u, v, 4, 5, seed);
@@ -288,7 +290,7 @@ const recipes = Object.freeze({
   veneer: [veneer,'#c7a57c','#775e47',256,.92,0],
   ceramic: [ceramic,'#bdc9bf','#656c69',256,.71,.01],
   hazard: [hazard,'#d7ad59','#373b39',128,.9,.03],
-  masonry: [ashlar, palette.masonry, '#4b5150', 256, .94, 0, .16],
+  masonry: [ashlar, palette.masonry, '#4b5150', 256, .94, 0, .46],
   dressed: [plaster, '#898d86', '#59615b', 128, .95, 0],
   brick: [(u,v,s)=>ashlar(u,v,s,10,7), '#dba791', '#8e8175', 256, .97, 0],
   ground: [coastalSoil, '#e5e1d3', '#989071', 256, .99, 0],
@@ -298,13 +300,13 @@ const recipes = Object.freeze({
   slate: [stoneBands, palette.darkStone, '#51604f', 256, .96, 0],
   plaster: [plaster, palette.plaster, '#827b69', 256, .94, 0, .68],
   oak: [(u,v,s)=>boards(u,v,s,4,false), '#a6825f', palette.darkWood, 256, .81, 0, .44],
-  deck: [boards, '#a68563', palette.darkWood, 256, .82, 0, .29],
-  'painted-board': [paintedBoards,'#adbdac','#886d52',128,.72,.01],
+  deck: [boards, '#a68563', palette.darkWood, 256, .82, 0, .66],
+  'painted-board': [paintedBoards,'#adbdac','#886d52',256,.72,.01,.46],
   bark: [stoneBands, '#645246', '#3e4134', 128, .99, 0],
   iron: [(u,v,s)=>coating(u,v,s,.63), '#8a9599', palette.rust, 128, .57, .39, .50],
-  bronze: [coating, '#bda367', '#527b70', 128, .41, .52, .48],
-  enamel: [(u,v,s)=>coating(u,v,s,.76), '#e3dfca', '#857259', 128, .54, .12],
-  hull: [(u,v,s)=>coating(u,v,s,.69), '#a1aaa5', palette.rust, 256, .64, .18],
+  bronze: [coating, '#bda367', '#527b70', 128, .49, .73, .48],
+  enamel: [(u,v,s)=>coating(u,v,s,.76), '#e3dfca', '#857259', 128, .54, .12, .32],
+  hull: [(u,v,s)=>coating(u,v,s,.69), '#a1aaa5', palette.rust, 256, .64, .18, .43],
   glass: [seaGlass, '#edf0e7', '#9caeaa', 64, .24, .03],
   pitch: [rubber, '#bbb6a1', '#838177', 64, .83, 0],
   porcelain: [paper, '#f4e4c2', '#b6a58c', 64, .62, 0],
@@ -329,7 +331,10 @@ function parameters(id, variant) {
   if (!Object.hasOwn(recipes, id)) throw new Error('Unknown surface family: ' + id);
   if (!surfaceVariants.includes(variant)) throw new Error('Unknown surface variant: ' + variant);
   const recipe = id==='slate' && variant==='weathered' ? fracturedSlate : recipes[id];
-  const [sample, color, accent, size, roughness, metalness, strength = 0] = recipe;
+  const [sample, color, accent, baseSize, roughness, metalness, strength = 0] = recipe;
+  // At the berth a single tile fills most of the view. Keep the larger
+  // grid local to those planks, including their countersunk nail heads.
+  const size=id==='deck' && variant==='weathered'?512:baseSize;
   const seed = [...id + '/' + variant].reduce((value, char) => Math.imul(value ^ char.charCodeAt(0), 0x01000193), SURFACE_SEED);
   return {sample, color:rgb(color), accent:rgb(accent), size, roughness, metalness, strength, seed, variant};
 }
@@ -339,23 +344,47 @@ export function surfaceSample(id, u, v, variant = 'default') {
   return sample(fract(u), fract(v), seed);
 }
 
+const timber=new Set(['deck','oak','painted-board']);
+const alloys=new Set(['iron','bronze','hull','enamel']);
+const porous=new Set(['flags','masonry','plaster']);
+
 export function renderSurfaceTile(id, variant = 'default') {
   const settings = parameters(id, variant);
   const {sample, size, seed, roughness, metalness, strength} = settings;
   const color = new Uint8ClampedArray(size * size * 4);
   const heights = strength ? new Float32Array(size * size) : null;
   const aged = variant === 'weathered';
+  const wood=timber.has(id),metal=alloys.has(id);
+  const finish=wood || metal || porous.has(id) || id==='slate' && aged ? new Uint8Array(color.length) : null;
   // Broad painted bands carry the weathering; the small palette leaves room in the
   // existing download budget for fasteners and chips without reducing tile resolution.
   const tones=coastalPigments.has(id)?28:64, accents=coastalPigments.has(id)?12:24;
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      const [value, accent, height] = sample((x + .5) / size, (y + .5) / size, seed);
+      const u=(x+.5)/size,v=(y+.5)/size;
+      const [value,accent,height]=sample(u,v,seed);
       const i = y * size + x;
       // Hand-mixed pigment bands keep the brushwork coherent at gameplay
       // distance and let the offline byte pack share long runs of equal color.
-      const shade=Math.round(value*tones)/tones;
+      let shade=Math.round(value*tones)/tones;
       const cover=Math.round((aged?Math.min(.95,accent*1.6):accent)*accents)/accents;
+      if(finish){
+        // Use the same height and pigment samples as the relief. Salt and
+        // oxidised areas scatter light. Pools and burnished edges catch it.
+        const streak=field(u,v,wood?5:27,wood?31:4,seed^207);
+        const pool=field(u,v,6,6,seed^924);
+        const cavity=bound((.83-height)*1.7);
+        const film=bound((.61*pool+.39*streak+.23*cavity-.44)*4);
+        const grain=bound((value-.83)*3);
+        const gloss=metal ? (.55*grain+.31*streak)*(1-bound(cover*1.6)) :
+          (.68*film+.23*cavity+.09*grain)*(wood?1:.64);
+        const dark=metal?.055:wood&&aged?.22:.11;
+        shade*=1-dark*film;
+        finish[i*4]=255;
+        finish[i*4+1]=Math.round(31*(1-gloss*(metal?.56:wood?.61:.52)))*8;
+        finish[i*4+2]=metal ? Math.round(31*(1-.88*bound(cover*1.35)))*8 : 255;
+        finish[i*4+3]=255;
+      }
       for (let channel = 0; channel < 3; channel++) {
         color[i * 4 + channel] = lerp(settings.color[channel] * shade, settings.accent[channel], cover);
       }
@@ -379,6 +408,6 @@ export function renderSurfaceTile(id, variant = 'default') {
       }
     }
   }
-  return {color:new Uint8Array(color.buffer), normal:normal && new Uint8Array(normal.buffer),
+  return {color:new Uint8Array(color.buffer), finish, normal:normal && new Uint8Array(normal.buffer),
     size, seed, roughness, metalness, strength};
 }

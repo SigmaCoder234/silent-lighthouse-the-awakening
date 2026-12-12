@@ -55,7 +55,7 @@ function createGameServer(root) {
        name.split('/').some(part=>part.startsWith('.') || part==='development')) throw Error('Invalid release path '+name);
     const bytes=fs.readFileSync(path.join(root,...name.split('/')));
     if(bytes.length!==stamp.bytes || createHash('sha256').update(bytes).digest('hex')!==stamp.sha256)
-      throw Error('Release content changed: '+name+'. Regenerate with tools/native-asset-release.cjs --write');
+      throw Error('Release content changed: '+name+'. In a trusted source checkout run node tools/verify-release.cjs --write '+name);
     files.set('/'+name,bytes);
   }
   const html=files.get('/'+release.entry).toString('utf8');

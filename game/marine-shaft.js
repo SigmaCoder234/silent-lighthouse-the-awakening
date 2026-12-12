@@ -39,25 +39,35 @@ export function bindBeamFootprint(material,water) {
       uniform float uTime,uRichWater,uSurfaceDetail;
       uniform sampler2D uWaveNormal;
       uniform vec3 uLampPos;
+      uniform mat4 uWorldToHull;
+      uniform vec2 uBoatCenter;
       varying vec3 vWaterReceiver;
       varying vec2 vReceiverSlope;
       ${harborShadow}`)
       .replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
         if(harborBlocks(uLampPos,vWaterReceiver)>.5) discard;
+        // The hull is a moving occluder, even during a tight turn. Intersect
+        // the light ray with the gunwale plane in the boat's rolling frame.
+        if(distance(uBoatCenter,vWaterReceiver.xz)<3.){
+          vec3 a=(uWorldToHull*vec4(uLampPos,1.)).xyz;
+          vec3 b=(uWorldToHull*vec4(vWaterReceiver,1.)).xyz;
+          vec2 cut=mix(b.xz,a.xz,clamp((.36-b.y)/max(.001,a.y-b.y),0.,1.));
+          diffuseColor.a*=smoothstep(.85,1.12,length((cut-vec2(0.,.16))/vec2(.65,1.55)));
+        }
         if(uRichWater>.5 && uSurfaceDetail>.5) {
           vec4 wave=texture2D(uWaveNormal,vWaterReceiver.xz*.107+vec2(.012,-.009)*uTime);
           vec2 slope=vReceiverSlope+(wave.rg*2.-1.)*.3;
           vec3 n=normalize(vec3(-slope.x,1.,-slope.y));
           vec3 lamp=normalize(uLampPos-vWaterReceiver),eye=normalize(cameraPosition-vWaterReceiver);
           float glint=pow(max(0.,dot(n,normalize(lamp+eye))),57.);
-          diffuseColor.a*=.24+.32*wave.b+1.55*glint;
+          diffuseColor.a*=.15+.54*wave.b+1.65*glint;
         }`);
   };
   material.customProgramCacheKey=()=> 'maritime-beam-footprint-v1';
 }
 
-const shaftFunctions=/* glsl */`
-  varying vec3 vShaftWorld;
+export const shaftFunctions=/* glsl */`
+  uniform float uShaftRays[30];
   uniform vec3 uShaftOrigin;
   uniform vec2 uShaftForward;
   // horizontal spread, vertical spread, vertical slope, length
@@ -73,11 +83,11 @@ const shaftFunctions=/* glsl */`
 
   // Intersection of a view ray with the positive half of an elliptical cone,
   // bounded by its lens and by this pixel's fog-truncated far surface.
-  float integratedShaft() {
-    vec3 toSurface=vShaftWorld-cameraPosition;
+  float integratedShaft(vec3 eye,vec3 hit) {
+    vec3 toSurface=hit-eye;
     float farT=length(toSurface);
     vec3 ray=toSurface/max(.0001,farT);
-    vec3 e=beamSpace(cameraPosition-uShaftOrigin),d=beamSpace(ray);
+    vec3 e=beamSpace(eye-uShaftOrigin),d=beamSpace(ray);
     float low=0.,high=farT;
     if(abs(d.z)>.00001) {
       vec2 ends=(vec2(uShaftNear,uShaftSize.w)-e.z)/d.z;
@@ -105,11 +115,21 @@ const shaftFunctions=/* glsl */`
     if(high<=low)return 0.;
     float middle=.5*(low+high);
     vec3 mean=e+d*middle;
-    vec3 midWorld=cameraPosition+ray*middle;
+    vec3 midWorld=eye+ray*middle;
     float radius=length(mean.xy)/max(.001,mean.z);
-    float radial=1.-smoothstep(.20,1.,radius);
-    float axial=mean.z/uShaftSize.w;
-    float falloff=(1.-smoothstep(.38,1.,axial))*(.90+.55*exp(-axial*9.))/(1.+.037*mean.z);
+    float radial=(1.-smoothstep(.05,.94,radius))*(1.-.44*radius);
+    float range=uShaftSize.w;
+    if(uShaftRays[0]>0.) {
+      float lane=clamp(.5-.5*atan(mean.x*uShaftSize.x,max(mean.z,.001))/atan(uShaftSize.x),0.,1.)*29.;
+      int bin=min(int(lane),28);
+      range=mix(uShaftRays[bin],uShaftRays[bin+1],lane-float(bin));
+    }
+    float travel=length(midWorld.xz-uShaftOrigin.xz);
+    float axial=travel/max(range,.01);
+    float phase=max(0.,-dot(ray.xz,uShaftForward));
+    float path=exp(-(.004+.007*uShaftDensity)*(travel+middle));
+    float falloff=(1.-smoothstep(.66,1.,axial))*(1.22+.66*exp(-axial*6.))*path
+      *(1.+.48*phase*phase)/(1.+.0017*mean.z*mean.z);
     float noise=1.;
     if(uShaftDetail>.5) {
       vec2 wind=vec2(uShaftClock*.004,-uShaftClock*.0029);
@@ -117,18 +137,23 @@ const shaftFunctions=/* glsl */`
       noise=.70+.62*texture2D(uShaftNoise,uv).r;
       if(uShaftDetail>1.5) noise*=.85+.29*texture2D(uShaftNoise,uv*2.7-wind*1.6).b;
     }
-    float lengthFactor=1.-exp(-(high-low)*.17);
+    float lengthFactor=1.-exp(-(high-low)*.24);
     return uShaftPower*(.48+uShaftDensity*.93)*lengthFactor*falloff*radial*noise*(1.-harborBlocks(uShaftOrigin,midWorld));
   }
 `;
 
-export function makeMarineShaft(T,color,segments=32) {
-  const uniforms={
+export function shaftUniforms(T) {
+  return {
+    uShaftRays:{value:new Float32Array(30)},
     uShaftOrigin:{value:new T.Vector3()},uShaftForward:{value:new T.Vector2(0,1)},
     uShaftSize:{value:new T.Vector4(.3,.12,0,32)},uShaftNear:{value:.04},
     uShaftPower:{value:0},uShaftDensity:{value:0},uShaftDetail:{value:0},
     uShaftClock:{value:0},uShaftNoise:weatherDensity,
   };
+}
+
+export function makeMarineShaft(T,color,segments=32) {
+  const uniforms=shaftUniforms(T);
   const material=new T.MeshBasicMaterial({color,opacity:.27,transparent:true,side:T.BackSide,
     depthTest:true,depthWrite:false,blending:T.AdditiveBlending,fog:false});
   material.userData.surfaceSlot='night.beamVolume';
@@ -137,8 +162,8 @@ export function makeMarineShaft(T,color,segments=32) {
     Object.assign(shader.uniforms,uniforms);
     shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vShaftWorld;')
       .replace('#include <project_vertex>','#include <project_vertex>\n vShaftWorld=(modelMatrix*vec4(transformed,1.)).xyz;');
-    shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\n'+shaftFunctions)
-      .replace('#include <alphatest_fragment>','#include <alphatest_fragment>\n diffuseColor.a*=integratedShaft();');
+    shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vShaftWorld;\n'+shaftFunctions)
+      .replace('#include <alphatest_fragment>','#include <alphatest_fragment>\n diffuseColor.a*=integratedShaft(cameraPosition,vShaftWorld);');
   };
   material.customProgramCacheKey=()=> 'maritime-elliptical-shaft-v1';
   const geometry=new T.BufferGeometry();
@@ -164,6 +189,8 @@ export function makeMarineShaft(T,color,segments=32) {
       uniforms.uShaftForward.value.set(dx,dz);
       uniforms.uShaftSize.value.set(spread,height,slope,length);
       uniforms.uShaftNear.value=near;
+      if(rays)uniforms.uShaftRays.value.set(rays);
+      else uniforms.uShaftRays.value[0]=0;
       uniforms.uShaftPower.value=power;
       uniforms.uShaftDensity.value=Math.min(1,.17+(env?.storm??0)*.48+(env?.rain??0)*.55);
       uniforms.uShaftDetail.value=!weatherDensity.value ? 0 : quality==='cinematic' ? 2 :

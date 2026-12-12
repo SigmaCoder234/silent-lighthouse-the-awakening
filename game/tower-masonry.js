@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import {TOWER,towerFloorY,towerWallRadius} from './tower-layout.js';
 
+import { bindSurface } from './surface-library.js';
+
 const turn=Math.PI*2;
 const windows=[[1.71,4.69],[2.53,4.42],[1.40,4.58]];
 const faces=[
@@ -33,6 +35,10 @@ function stoneFace() {
 export function masonryCourses() {
   const geometry=stoneFace(),material=new THREE.MeshLambertMaterial({color:'#e4e6d9',vertexColors:true,
     emissive:'#303937',emissiveIntensity:.23});
+  // Each instance is a single dressed block. Keep the irregular faces
+  // and use a grain tile without drawing a second set of mortar lines.
+  bindSurface(material,'dressed','tower.limestone','weathered');
+  material.color.set('#ffffff').multiplyScalar(3.1);
   material.name='Calcaire côtier';material.userData.surfaceSlot='tower.limestone';
   const unit=new THREE.Object3D(),color=new THREE.Color();
   return windows.map((openings,level)=>{
@@ -65,12 +71,12 @@ export function masonryCourses() {
       const {mid,y,width,height,r,row,i}=rowData[n];
       const noise=((i*43+row*71+level*37)%109)/109;
       unit.position.set(Math.sin(mid)*(r+.004),y,Math.cos(mid)*(r+.004));
-      unit.rotation.y=mid;unit.scale.set(width,height,.018+.022*noise);unit.updateMatrix();
+      unit.rotation.y=mid;unit.scale.set(width,height,.022+.033*noise);unit.updateMatrix();
       mesh.setMatrixAt(n,unit.matrix);
       // The ochre oxide daymark marks the approach in daylight and fog. Salt
       // lifts the paint on the seaward face; lower courses hold tide stains.
       const seaward=.5+.5*Math.cos(mid-.38);
-      const c=.76+.21*noise;
+      const c=.77+.19*noise-.09*Math.max(0,Math.sin(mid*11+level*.38))**8;
       if(level===1 && row<=3){
         const chalk=.11*noise+.055*seaward;
         color.setRGB(.37+chalk,.078+chalk*.67,.049+chalk*.55);

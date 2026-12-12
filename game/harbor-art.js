@@ -44,7 +44,8 @@ function shadeCladding(geometry) {
     if (!side && !end) continue;
     const eave=smooth(clamp((y-1.10)/(HARBOR.eaves-1.10),0,1));
     const wet=1-smooth(clamp(y/.72,0,1));
-    const gain=1-.39*eave-.33*wet;
+    const grain=.5+.5*Math.sin(17.7*(side?z:x)+3.6*Math.sin(x*5.8+z*2.7));
+    const gain=.93-.38*eave-.32*wet+.07*grain;
     color.setXYZ(i,color.getX(i)*gain, color.getY(i)*(gain+.04*eave), color.getZ(i)*(gain+.12*eave));
   }
 }
@@ -328,7 +329,8 @@ export function createHarborArt(T,scene,resources={}) {
         // Window fill becomes blue-grey at night, while the reserve circuit restores warm work light.
         const night=1-day;
         const warm=powerOn?night:0;
-        material.room.color.setRGB(day+.42*night+.39*warm,day+.46*night+.18*warm,day+.52*night-.11*warm);
+        material.room.color.setRGB(.97*day+.35*night+.48*warm,.98*day+.43*night+.22*warm,day+.52*night-.09*warm);
+        material.outside.color.setRGB(1-.24*night,1-.16*night,1-.10*night);
         material.fallback.color.setRGB(.22+.78*day,.26+.74*day,.31+.69*day);
         material.held.color.setRGB(.38+.62*day,.39+.61*day,.40+.60*day);
         lastDay=day;lastPower=powerOn;

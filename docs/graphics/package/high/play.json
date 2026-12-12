@@ -1,0 +1,267 @@
+[
+  {
+    "step": "walk",
+    "info": {
+      "before": {
+        "mode": "WALK",
+        "x": -0.49780533814274497,
+        "y": 6.55,
+        "z": 2.491884051713337,
+        "day": 1,
+        "cargo": []
+      },
+      "after": {
+        "mode": "WALK",
+        "x": -0.8822268462586266,
+        "y": 6.55,
+        "z": 2.8494383889795913,
+        "day": 1,
+        "cargo": []
+      }
+    }
+  },
+  {
+    "step": "tower-save",
+    "info": {
+      "before": {
+        "mode": "WALK",
+        "x": -0.8822268462586266,
+        "y": 6.55,
+        "z": 2.8494383889795913,
+        "day": 1,
+        "cargo": []
+      },
+      "receipt": "Рейс сохранён",
+      "after": {
+        "mode": "WALK",
+        "x": -0.8822268462586266,
+        "y": 6.55,
+        "z": 2.8494383889795913,
+        "day": 1,
+        "cargo": []
+      }
+    }
+  },
+  {
+    "step": "built-in",
+    "info": {
+      "self": true,
+      "labels": [
+        "PASS: unique ship ids — S1,S2,S3,S4,S5,S6",
+        "PASS: invariant rescued+wrecked+atSea+pending == total (240 s) — steps=14400, t=240.0s, rescued=4, wrecked=1, atSea=1, pending=0, outcome={\"win\":false,\"reason\":\"lifeboatLate\"}",
+        "PASS: oil stays within [0, capacity]",
+        "PASS: oil, spare wicks and boards never negative and never above capacity — bad checks=0; after flood wicks=9/9, boards=9/9, storage=30 л/30 л; after draining wicks=0, storage=20 л",
+        "PASS: beam direction does not change while Ольм is not on floor 4 or is repairing — steps away=469, steps repairing=120, changed=0, turns again when free=true",
+        "PASS: floor travel takes 1.5 s per floor (1 → 4 = 4.5 s) — 4→3: 1.50 s, 3→1: 3.00 s, 1→4: 4.50 s, 4→2: 3.00 s",
+        "PASS: repair interrupted by leaving keeps its progress — glass 1.00s → away 1.00s → finished after 1.00s more; winch 3.14 → away 3.14 → w 0.50→0.75",
+        "PASS: after refilling an empty lamp the light turns back on — went out=true, carried 5,0 л from 15,0 л, off until poured=true, on after pour=true, tank=5,0 л",
+        "PASS: wick count decreases exactly once per replacement — total wicks: start 2 → in hand 2 → pulled 2 → inserted 1 → lit 1",
+        "PASS: cancelling before step 2 does not consume a wick — after Esc: wicks 2/2, in hand=true, step kept=1; after leaving: wicks 2/2, closed=true; reopened at step 2",
+        "PASS: smoking stops only after step 3 — smoking after: early light=true, open+light=true, pull+light=true, insert=true, light=false",
+        "PASS: Ольм never holds two items — canister refused while holding a wick=true, wick refused while holding a canister=true, steps with two items in random play=0",
+        "PASS: restart gives identical initial state",
+        "PASS: night pacing (clock starts at 4:00, all ships spawn within 150 s, 55–65 m out at the edges) — spawned=6, dist=58.8/64.8/57.0/61.4/58.6/59.9",
+        "PASS: same seed + same commands = same final state",
+        "Self tests: 15/15 passed"
+      ]
+    }
+  },
+  {
+    "step": "profile",
+    "info": {
+      "quality": "balanced",
+      "shaders": "auto",
+      "prepareMs": 366.1000000014901,
+      "firstTwoFramesMs": 14.799999997019768,
+      "programs": 134,
+      "live": 134,
+      "shading": "diffuse",
+      "failed": false,
+      "adaptive": false,
+      "scale": 1,
+      "pixelRatio": 1,
+      "tex": 55
+    }
+  },
+  {
+    "step": "profile",
+    "info": {
+      "quality": "exam",
+      "shaders": "auto",
+      "prepareMs": 105.69999999925494,
+      "firstTwoFramesMs": 56.599999997764826,
+      "programs": 150,
+      "live": 150,
+      "shading": "basic",
+      "failed": false,
+      "adaptive": false,
+      "scale": 1,
+      "pixelRatio": 1,
+      "tex": 55
+    }
+  },
+  {
+    "step": "profile",
+    "info": {
+      "quality": "high",
+      "shaders": "off",
+      "prepareMs": 0.30000000074505806,
+      "firstTwoFramesMs": 14.300000000745058,
+      "programs": 150,
+      "live": 150,
+      "shading": "basic",
+      "failed": false,
+      "adaptive": false,
+      "scale": 1,
+      "pixelRatio": 1,
+      "tex": 55
+    }
+  },
+  {
+    "step": "profile",
+    "info": {
+      "quality": "high",
+      "shaders": "auto",
+      "prepareMs": 843.6000000014901,
+      "firstTwoFramesMs": 13.899999998509884,
+      "programs": 161,
+      "live": 161,
+      "shading": "standard",
+      "failed": false,
+      "adaptive": false,
+      "scale": 1,
+      "pixelRatio": 1,
+      "tex": 66
+    }
+  },
+  {
+    "step": "profile",
+    "info": {
+      "quality": "balanced",
+      "shaders": "auto",
+      "prepareMs": 8.399999998509884,
+      "firstTwoFramesMs": 18.800000000745058,
+      "programs": 161,
+      "live": 161,
+      "shading": "diffuse",
+      "failed": false,
+      "adaptive": true,
+      "scale": 1,
+      "pixelRatio": 1,
+      "tex": 55
+    }
+  },
+  {
+    "step": "profile",
+    "info": {
+      "quality": "high",
+      "shaders": "auto",
+      "prepareMs": 31.199999999254942,
+      "firstTwoFramesMs": 16.200000002980232,
+      "programs": 161,
+      "live": 161,
+      "shading": "standard",
+      "failed": false,
+      "adaptive": false,
+      "scale": 1,
+      "pixelRatio": 1,
+      "tex": 65
+    }
+  },
+  {
+    "step": "climb",
+    "info": {
+      "mode": "WALK",
+      "x": 0.7784017564415706,
+      "y": 9.95,
+      "z": 2.07133840289745,
+      "day": 1,
+      "cargo": []
+    }
+  },
+  {
+    "step": "descend",
+    "info": {
+      "mode": "WALK",
+      "x": 0.7817295164602589,
+      "y": 6.55,
+      "z": 2.0708340426878507,
+      "day": 1,
+      "cargo": []
+    }
+  },
+  {
+    "step": "pier",
+    "info": {
+      "mode": "EXPEDITION",
+      "x": 0.6398063644905356,
+      "y": 0.9,
+      "z": 12.715375693373295,
+      "day": 1,
+      "cargo": []
+    }
+  },
+  {
+    "step": "voyage",
+    "info": {
+      "x": 1.2968276659900229,
+      "z": 131.3481849439639,
+      "steps": 1955,
+      "maxTurn": 0.03193964566985881,
+      "peak": 3.796753227755904,
+      "dock": "pine:pier"
+    }
+  },
+  {
+    "step": "aim",
+    "info": "pine/fish/north"
+  },
+  {
+    "step": "aim",
+    "info": "pine/fish/fixture-0"
+  },
+  {
+    "step": "cargo-save",
+    "info": {
+      "before": {
+        "mode": "EXPEDITION",
+        "x": 0.9999999999999999,
+        "y": 0.9,
+        "z": 137.48555555555555,
+        "day": 1,
+        "cargo": [
+          {
+            "id": "pine/fish/fixture-0/oil",
+            "kind": "oil",
+            "count": 5,
+            "x": 1,
+            "y": 3.0450000000000004,
+            "z": 150.75,
+            "containerId": "pine/fish/fixture-0",
+            "container": "barrel"
+          }
+        ]
+      },
+      "receipt": "Рейс сохранён",
+      "after": {
+        "mode": "EXPEDITION",
+        "x": 0.9999999999999999,
+        "y": 0.9,
+        "z": 137.48555555555555,
+        "day": 1,
+        "cargo": [
+          {
+            "id": "pine/fish/fixture-0/oil",
+            "kind": "oil",
+            "count": 5,
+            "x": 1,
+            "y": 3.0450000000000004,
+            "z": 150.75,
+            "containerId": "pine/fish/fixture-0",
+            "container": "barrel"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,48 @@
+solo 73 {
+  kind: 'normal',
+  participants: 0,
+  rescued: [],
+  missing: [],
+  savedWounded: [],
+  gearUsed: 0,
+  personalShots: 1,
+  personalHits: 1,
+  retryPreservedBalanceAndEquipment: true,
+  endingReloaded: true
+}
+equipped_pair 140 {
+  kind: 'best',
+  participants: 2,
+  rescued: [ 'guard', 'mechanic' ],
+  missing: [],
+  savedWounded: [],
+  gearUsed: 24,
+  personalShots: 0,
+  personalHits: 0,
+  retryPreservedBalanceAndEquipment: true,
+  endingReloaded: true
+}
+all_hands 54 {
+  kind: 'best',
+  participants: 4,
+  rescued: [ 'guard', 'mechanic', 'keeper', 'porter' ],
+  missing: [],
+  savedWounded: [],
+  gearUsed: 12,
+  personalShots: 0,
+  personalHits: 0,
+  retryPreservedBalanceAndEquipment: true,
+  endingReloaded: true
+}
+base_supply 122 {
+  kind: 'best',
+  participants: 2,
+  rescued: [ 'mechanic', 'porter' ],
+  missing: [],
+  savedWounded: [],
+  gearUsed: 0,
+  personalShots: 1,
+  personalHits: 1,
+  retryPreservedBalanceAndEquipment: true,
+  endingReloaded: true
+}

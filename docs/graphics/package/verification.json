@@ -1,0 +1,14 @@
+{
+  "files": 94,
+  "url": "http://127.0.0.1:8784/",
+  "excluded": 3,
+  "images": 84,
+  "coast": [
+    16,
+    16
+  ],
+  "creatures": [
+    20,
+    20
+  ]
+}

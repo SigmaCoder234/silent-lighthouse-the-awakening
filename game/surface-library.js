@@ -6,6 +6,7 @@ const sharedMaterials = new WeakSet();
 let factory;
 const exposed = new Map();
 let rainfall = 0;
+export const coastalRain={value:0};
 
 // Only explicitly exposed finishes take on rain. Shared indoor timber keeps
 // its dry response. Changes affect standard material uniforms, not programs.
@@ -21,16 +22,20 @@ export function exposeToRain(material, wetRoughness) {
 export function setCoastalWetness(amount) {
   const next=Number.isFinite(amount)?Math.min(1,Math.max(0,amount)):0;
   if (Math.abs(next-rainfall)<.009 && next!==0 && next!==1 || next===rainfall) return;
-  rainfall=next;
+  rainfall=coastalRain.value=next;
   for (const [material,{dry,wet}] of exposed) material.roughness=dry+(wet-dry)*rainfall;
 }
 
-function apply(material, {color, normal, roughness, metalness, strength}) {
+function apply(material, {color, normal, finish, roughness, metalness, strength}) {
   material.map = color;
   material.normalMap = normal;
   material.bumpMap = null;
   material.normalScale?.setScalar(strength);
-  material.roughnessMap = material.metalnessMap = material.aoMap = null;
+  // The tower has its own UV1 occlusion atlas. Do not overwrite it on rebind.
+  if(material.isMeshStandardMaterial){
+    material.roughnessMap=finish??null;
+    material.metalnessMap=metalness>0 && finish ? finish : null;
+  }
   if ('roughness' in material) {
     const record=exposed.get(material);
     if(record)record.dry=roughness;

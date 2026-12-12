@@ -47,12 +47,12 @@ export function chippedPierStone(T){
 export function tideLedge(T){
   const outline=[[-.47,-.24],[-.26,-.46],[.14,-.50],[.46,-.30],[.49,.02],
     [.31,.40],[-.06,.48],[-.37,.35],[-.49,.10]];
-  const levels=[[0,1.02,'#35424c'],[.28,1,'#515a63'],[.34,1.05,'#8e98a0'],
+  const levels=[[0,1.02,'#243840'],[.28,1,'#48595e'],[.34,1.05,'#91aba3'],
     [.43,.91,'#495353'],[.66,.86,'#626569'],[.70,.92,'#abb0a4'],[.79,.81,'#697475'],[1,.65,'#a8a99a']];
   const positions=[],colors=[],uv=[],indices=[];
   const point=(i,j)=>{
     const [x,z]=outline[i],[y,r,color]=levels[j];
-    return [x*r+.10*y,y+.075*Math.sin(2.4*i-.6)*Math.min(1,y*4)-x*.18*y,z*r+.055*y,color];
+    return [x*r+.17*y,y+.075*Math.sin(2.4*i-.6)*Math.min(1,y*4)-x*.18*y,z*r+.055*y,color];
   };
   function face(a,b,c,light){
     const start=positions.length/3,ink=new T.Color();

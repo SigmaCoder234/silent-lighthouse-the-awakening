@@ -458,7 +458,7 @@ function buildStairs(THREE, tower, mat) {
       ];
       steps.quad(...cap(a - 0.003).reverse(), stairs.outer - stairs.inner, 0.145);
       steps.quad(...cap(b + 0.003), stairs.outer - stairs.inner, 0.145);
-      const ta=a+.008,tb=a+Math.min(.040,(b-a)/3),yy=tread+.003;
+      const ta=a+.008,tb=a+Math.min(.050,(b-a)/3),yy=tread+.004;
       worn.quad(polar(ta,stairs.inner+.15,yy,stairs.center),polar(ta,stairs.outer-.16,yy,stairs.center),
         polar(tb,stairs.outer-.16,yy,stairs.center),polar(tb,stairs.inner+.15,yy,stairs.center));
       for (const [r, width, anchorR] of [[stairs.inner + 0.026, 0.036, 0.30], [stairs.outer - 0.026, 0.047, 2.54]]) {
@@ -494,7 +494,7 @@ function buildStairs(THREE, tower, mat) {
 function buildLantern(THREE, tower, tools, mat) {
   const rail = batch(THREE, mat.dark, tower);
   const base = batch(THREE, mat.trim, tower);
-  const glazing = batch(THREE, mat.glass, tower);
+  const glazing = batch(THREE, mat.gallery, tower);
   const gate = Math.asin(lantern.galleryGateX / lantern.radius);
   const half = Math.asin(lantern.gateHalfWidth / lantern.radius);
   const threshold = (angle) => ((angle % TAU) + TAU) % TAU;
@@ -776,6 +776,7 @@ function buildApproach(THREE, outside, tools, mat, renderer) {
   const walls = batch(THREE, mat.path, outside);
   const parapet = batch(THREE, mat.trim, outside, true);
   const plank = batch(THREE, mat.pierDeck, outside, true);
+  const pierBands=batch(THREE,mat.cast,outside);
   const fascia = batch(THREE, mat.darkWood, outside);
   // Each cross section is shared by the treads, retaining walls and coping.
   // Round the two offset rails together so an inside corner cannot overlap the next flight.
@@ -863,11 +864,25 @@ function buildApproach(THREE, outside, tools, mat, renderer) {
   }
   for(const z of [11.05,12.58,14.18])for(const x of [-.90,1.10]){
     tools.cylinder(.087,.105,2.0,mat.darkWood,x,.44,z,8);
+    for(let i=0;i<8;i++){
+      const a=i*TAU/8,b=a+TAU/8;
+      const at=(t,h)=>[x+.096*Math.sin(t),h,z+.096*Math.cos(t)];
+      pierBands.quad(at(a,1.323),at(b,1.323),at(b,1.397),at(a,1.397),.18,.18,i*.18);
+    }
   }
+  for(let i=0;i<4;i++){
+    const a=TAU*(i+.35)/4,x=1.10+.083*Math.cos(a),z=14.18+.083*Math.sin(a);
+    addBar(THREE,pierBands,[x,1.57,z],[x,1.80,z],.009,false,false);
+  }
+  pierBands.finish().name='Обручи свай';
   walk.finish().name = 'Каменная тропа к маяку';
   walls.finish().name = 'Подпорная стена тропы';
   parapet.finish().name = 'Парапет тропы';
-  plank.finish().name = 'Дощатый настил у воды';
+  const pierTop=plank.finish();
+  pierTop.name='Дощатый настил у воды';
+  const pierUV=pierTop.geometry.attributes.uv;
+  // Seven planks in a 1.53 m repeat. Share the phase across the cargo landing.
+  for(let i=0;i<pierUV.count;i++)pierUV.setXY(i,pierUV.getX(i)*1.32,pierUV.getY(i)*2.22);
   fascia.finish().name = 'Торцы причала';
   for (const [segment,t] of [[1,.32],[2,.36],[path.length-3,.34]]) {
     const base=lerp(frames[segment],frames[segment+1],t);
@@ -878,6 +893,14 @@ function buildApproach(THREE, outside, tools, mat, renderer) {
     tools.box(0.118, 0.17, 0.24, mat.light, x, y + 0.018, z);
   }
   tools.label('МАЯК ←', 0.77, 0.22, -0.68, 1.66, 10.98);
+  // An oil lantern on the existing outer pile gives the boat a warm
+  // reference independent of the electric lights on the shop circuit.
+  const pilot=new THREE.PointLight('#ffbb73',3.65,5.9,1.82);
+  pilot.position.set(1.10,1.84,14.18);
+  renderer.wallLights.push(pilot);outside.add(pilot);
+  tools.cylinder(.063,.086,.16,mat.brass,1.10,1.505,14.18,8);
+  tools.cylinder(.074,.074,.20,mat.light,1.10,1.685,14.18,8);
+  tools.cylinder(.038,.106,.08,mat.cast,1.10,1.825,14.18,8);
   const pier = TOWER.home.post;
   tools.cylinder(0.14, 0.15, 1.62, mat.darkWood, pier.x, 0.82, pier.z, 8);
   for (const y of [1.18, 1.35]) {
@@ -896,7 +919,7 @@ function buildApproach(THREE, outside, tools, mat, renderer) {
   for (let i = 8; i < 12; i++) {
     const x = position.getX(i) + shedDeck.position.x;
     const z = position.getZ(i) + shedZ;
-    uv.setXY(i, x / SURFACE_TILE_METERS, z / SURFACE_TILE_METERS);
+    uv.setXY(i, x * 1.32 / SURFACE_TILE_METERS, z * 2.22 / SURFACE_TILE_METERS);
   }
   for (const x of [-2.94, -1.48]) {
     for (const z of [11.66, 13.18]) {
@@ -1073,10 +1096,11 @@ export function buildTower(THREE, materials, renderer) {
   mat.slab = materials.stone.clone();
   mat.slab.color.set('#b5b0a3');
   mat.pierDeck = materials.deck.clone();
-  mat.pierDeck.color.set('#d2d1c5');
+  mat.pierDeck.color.set('#b2bdbb');
+  mat.pierDeck.envMapIntensity=1.38;
   mat.cast = materials.metal.clone();
   mat.cast.color.set('#b1b3ab');
-  mat.worn = paint('#717775', { metalness: 0.22, roughness: 0.63 });
+  mat.worn = paint('#cab890', { metalness: .22,roughness:.63,emissive:'#735234',emissiveIntensity:.24 });
   mat.dark = paint('#637178', { metalness: 0.33, roughness: 0.73 });
   mat.darkWood = materials.wood.clone();
   mat.darkWood.color.set('#9b8c7a');
@@ -1112,6 +1136,20 @@ export function buildTower(THREE, materials, renderer) {
     transparent: true, opacity: 0.105, depthWrite: false, roughness: 0.08, metalness: 0.08,
     side: THREE.DoubleSide, envMapIntensity: 1.4,
   });
+  // A separately batched pane catches the burner behind the ironwork
+  // even when interior fixtures have been culled from the distant tower.
+  mat.gallery=mat.glass.clone();
+  mat.gallery.emissive.set('#ffca7e');mat.gallery.emissiveIntensity=0;
+  mat.gallery.onBeforeCompile=shader=>{
+    shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying float vPaneHeight;')
+      .replace('#include <begin_vertex>','#include <begin_vertex>\nvPaneHeight=position.y;');
+    shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying float vPaneHeight;')
+      .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+        float glassBand=abs(vPaneHeight-${TOWER.beamY.toFixed(3)});
+        totalEmissiveRadiance*=.13+1.36*exp(-2.3*glassBand*glassBand);`);
+  };
+  mat.gallery.customProgramCacheKey=()=> 'lantern-aperture';
+  renderer.galleryGlass=mat.gallery;
   mat.lens = paint('#e6c47c', {
     transparent: true, opacity: 0.58, depthWrite: false, roughness: 0.18, metalness: 0.14,
     side: THREE.DoubleSide,
