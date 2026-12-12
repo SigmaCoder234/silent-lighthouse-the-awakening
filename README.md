@@ -35,3 +35,7 @@
 ```sh
 node --test game/awakening-story-tests.cjs game/awakening-creature-tests.cjs game/awakening-graphics-tests.cjs game/awakening-finale-tests.cjs game/squad-tests.cjs
 ```
+
+### Береговые материалы
+
+После изменения рецептов в `game/stylized-surfaces.js` выполните `node tools/build-surfaces.cjs --write`. Команда пересобирает `game/assets/surfaces/coast-tiles.bin.gz` и обновляет в манифесте только записи для рецептов и архива. Запуск без `--write` сверяет распакованные карты с рецептами без записи на диск. Штатный сервер читает файлы один раз при старте, поэтому после сборки его нужно перезапустить.

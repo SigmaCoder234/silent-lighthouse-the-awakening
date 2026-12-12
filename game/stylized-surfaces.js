@@ -54,8 +54,11 @@ function ashlar(u, v, seed, rows = 5, cols = 4) {
   const pore=field(u,v,cols*5,rows*3,seed^799);
   const frost=bound((pore-.52)*4)*bound((.24-stone.y)*5);
   const spall=stone.id>.48 && stone.y<.14+.09*stone.id && Math.abs(stone.x-.27-stone.id*.37)<.05+.24*(1-stone.y*5);
-  return [lerp(.55,.88+.24*stone.id+facets+(highlight?.13:0)-(cleft?.23:0)+.125*frost+(spall?-.13:0),bevel),
-    (1-bevel)*.68+(spall?.25:0),bevel*(cleft?.66:spall?.70:1)];
+  const grit = field(u,v,cols*19,rows*15,seed^472);
+  const pits = bound((grit-.71)*6)*bound((.58-pore)*4);
+  const grain = .13*(grit-.5) + .11*(pore-.5) - .16*pits;
+  return [lerp(.55,.88+.24*stone.id+facets+(highlight?.13:0)-(cleft?.23:0)+.125*frost+(spall?-.13:0)+grain,bevel),
+    (1-bevel)*.68+(spall?.25:0),bevel*(cleft?.66:spall?.70:1+grain)];
 }
 
 function boards(u, v, seed, rows = 7, seams = true) {
@@ -82,8 +85,14 @@ function boards(u, v, seed, rows = 7, seams = true) {
   }
   const salt=field(u,v,11,rows,seed^13);
   const raised=bound((summer-.57)*2)*bound((salt-.42)*2.5);
-  return [lerp(.48,.89+tone*.20+.052*summer-.125*strand-(knot?.17:0)+.094*raised+
-    (across>.89&&across<.955?.085:0),bevel),.56*(1-bevel),bevel*(knot?.70:.90)];
+  // Thin fibres curve around knots. Break them into short streaks so
+  // adjacent boards don't read as a set of continuous parallel lines.
+  const warp = across + sweep + .21*Math.exp(-radius*radius*9);
+  const fibre = field(u,warp,12,23,seed^619);
+  const split = bound((.09-Math.abs(fract(warp*14+.32*salt)-.5))*12)*bound((salt-.44)*4);
+  const relief = .15*(fibre-.5) - .18*split + .05*(salt-.5);
+  return [lerp(.48,.89+tone*.20+.052*summer-.125*strand-(knot?.17:0)+.094*raised+relief+
+    (across>.89&&across<.955?.085:0),bevel),.56*(1-bevel),bevel*(knot?.70:.90+relief-.12*strand)];
 }
 
 function plaster(u, v, seed) {
@@ -91,7 +100,14 @@ function plaster(u, v, seed) {
   const wash=field(u,v,11,3,seed^321), lime=field(u,v,19,15,seed^912);
   const hairline=Math.abs(fract(4*u+v+.76*field(u,v,6,6,seed))-.5);
   const crack=bound((.019-hairline)*50)*bound((wash-.64)*5);
-  return [.94+.08*body+.035*lime-.07*crack,.15*bound((wash-.55)*2)+.32*crack,.74-.12*crack];
+  const sand=field(u,v,103,91,seed^109);
+  const grain=field(u,v,37,43,seed^229);
+  const worn=bound((wash*.42+grain*.38+sand*.20-.66)*8);
+  const fleck=bound((sand-.76)*7);
+  const chip=bound((grain-.64)*6)*fleck;
+  return [.91+.09*body+.075*lime+.074*(sand-.5)+.07*(grain-.5)-.14*crack-.18*chip,
+    .22*bound((wash-.50)*2)+.29*crack+.25*worn,
+    .62+.12*grain+.11*sand-.26*crack-.12*worn-.21*chip];
 }
 
 function stoneBands(u, v, seed) {
@@ -171,8 +187,10 @@ function coating(u, v, seed, limit = .72) {
   const streak=field(u,v,31,2,seed^210);
   const narrow=bound((streak-.63)*4)*bound((body-.41)*2.3);
   const pale=bound((streak-.58)*7)-bound((streak-.66)*7);
-  return [.90+.15*body+feather*.16+(scratch?.14:0)-.14*narrow+.075*pale*edge,
-    bound(.87*oxide+.07*run+.34*narrow),.74-.28*oxide-.08*narrow-(scratch?.09:0)];
+  const pitting=field(u,v,71,67,seed^623);
+  const grain=(pitting-.5)*(.09+.19*oxide);
+  return [.90+.15*body+feather*.16+(scratch?.14:0)-.14*narrow+.075*pale*edge+grain,
+    bound(.87*oxide+.07*run+.34*narrow),.74-.28*oxide-.08*narrow-(scratch?.09:0)+grain];
 }
 
 function sailcloth(u,v,seed) {
@@ -274,17 +292,17 @@ const recipes = Object.freeze({
   dressed: [plaster, '#898d86', '#59615b', 128, .95, 0],
   brick: [(u,v,s)=>ashlar(u,v,s,10,7), '#dba791', '#8e8175', 256, .97, 0],
   ground: [coastalSoil, '#e5e1d3', '#989071', 256, .99, 0],
-  flags: [(u,v,s)=>ashlar(u,v,s,4,3), '#5a6261', '#383e41', 256, .97, 0],
+  flags: [(u,v,s)=>ashlar(u,v,s,4,3), '#707979', '#40474a', 256, .91, 0, .48],
   ledge: [stoneBands, '#6d7166', palette.moss, 256, .97, 0],
   scree: [patchwork, palette.sand, '#646256', 256, .99, 0],
   slate: [stoneBands, palette.darkStone, '#51604f', 256, .96, 0],
-  plaster: [plaster, palette.plaster, '#827b69', 256, .97, 0],
-  oak: [(u,v,s)=>boards(u,v,s,4,false), '#a6825f', palette.darkWood, 128, .84, 0],
+  plaster: [plaster, palette.plaster, '#827b69', 256, .94, 0, .68],
+  oak: [(u,v,s)=>boards(u,v,s,4,false), '#a6825f', palette.darkWood, 256, .81, 0, .44],
   deck: [boards, '#a68563', palette.darkWood, 256, .82, 0, .29],
   'painted-board': [paintedBoards,'#adbdac','#886d52',128,.72,.01],
   bark: [stoneBands, '#645246', '#3e4134', 128, .99, 0],
-  iron: [(u,v,s)=>coating(u,v,s,.63), '#8a9599', palette.rust, 128, .62, .39],
-  bronze: [coating, '#bda367', '#527b70', 128, .46, .52],
+  iron: [(u,v,s)=>coating(u,v,s,.63), '#8a9599', palette.rust, 128, .57, .39, .50],
+  bronze: [coating, '#bda367', '#527b70', 128, .41, .52, .48],
   enamel: [(u,v,s)=>coating(u,v,s,.76), '#e3dfca', '#857259', 128, .54, .12],
   hull: [(u,v,s)=>coating(u,v,s,.69), '#a1aaa5', palette.rust, 256, .64, .18],
   glass: [seaGlass, '#edf0e7', '#9caeaa', 64, .24, .03],

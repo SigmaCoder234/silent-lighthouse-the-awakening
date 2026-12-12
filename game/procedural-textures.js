@@ -21,13 +21,13 @@ function noise(u, v, nx, ny = nx) {
   );
 }
 
-function map(THREE, data, width, height, color = false) {
+function map(THREE, data, width, height, color = false, anisotropy = 4) {
   const texture = new THREE.DataTexture(data, width, height);
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
   texture.magFilter = THREE.LinearFilter;
   texture.minFilter = THREE.LinearMipmapLinearFilter;
   texture.generateMipmaps = true;
-  texture.anisotropy = 4;
+  texture.anisotropy = anisotropy;
   if (color) texture.colorSpace = THREE.SRGBColorSpace;
   texture.needsUpdate = true;
   return texture;
@@ -43,7 +43,7 @@ export function createSurfaceMaps(THREE, family, variant = 'default') {
 }
 
 export function createWeatherMaps(THREE) {
-  const size = 128;
+  const size = 256;
   const density = new Uint8Array(size * size * 4);
   const water = new Uint8Array(density.length);
   const cells=16, sites=[];
@@ -55,11 +55,19 @@ export function createWeatherMaps(THREE) {
     density[i] = 255 * (.74 * noise(u,v,5,7) + .26 * noise(u,v,15,19));
     density[i+1] = 255 * Math.min(1, .16 + .71 * noise(u,v,11,13) + .36 * noise(u,v,27,25));
     density[i+2] = 255 * noise(u,v,8,9);
-    density[i+3] = water[i+3] = 255;
+    // Fine cloud breaks in the unused alpha channel. All frequencies close
+    // on the tile, including the distortion, so drifting banks have no seam.
+    const wx=u+.047*noise(u,v,6,9), wy=v+.035*noise(u,v,8,5);
+    density[i+3]=255*(.45*noise(wx,wy,21,24)+.34*noise(wx,wy,45,57)+.21*noise(wx,wy,97,103));
     const phase = 2*Math.PI*(u*2+v*5+.89*noise(u,v,3,5)+.28*noise(u,v,9,7));
     const second = 2*Math.PI*(u*4-v*3+.52*noise(u,v,4,3));
-    water[i] = 128+32*Math.sin(phase)+22*Math.sin(second);
-    water[i+1] = 128+45*Math.sin(phase)-17*Math.sin(second);
+    // Short, oblique wave trains ride the larger swell. Keep the two
+    // slope channels centred, so distant mip levels converge to flat water.
+    const ripples=2*Math.PI*(u*11+v*24+1.6*noise(u,v,6,8)+.53*noise(u,v,15,19));
+    const facets=2*Math.PI*(u*37-v*13+1.9*noise(u,v,13,16));
+    const fine=noise(u,v,83,97)-.5;
+    water[i] = 128+29*Math.sin(phase)+19*Math.sin(second)+14*Math.sin(ripples)+26*Math.sin(facets)+36*fine;
+    water[i+1] = 128+37*Math.sin(phase)-16*Math.sin(second)+31*Math.sin(ripples)-11*Math.sin(facets)-37*fine;
     // Ocean reads normal XY only. Pack cellular foam edges and distance from a
     // droplet centre alongside those normals in the existing repeating tile.
     const px=(u+.040*(noise(u,v,7,5)-.5))*cells;
@@ -82,7 +90,9 @@ export function createWeatherMaps(THREE) {
     water[i+2]=255*Math.min(1,creamer*(.28+.58*fringe)+bubble*(.12+.68*breakUp));
     water[i+3]=255*Math.min(1,radial);
   }
-  return { density: map(THREE,density,size,size), water: map(THREE,water,size,size) };
+  // The ocean shader already fades high frequencies by their projected
+  // footprint. Limit filtering on these frequently sampled noise fields.
+  return { density: map(THREE,density,size,size,false,1), water: map(THREE,water,size,size,false,2) };
 }
 
 export function createCoastalReflection(THREE, strength) {

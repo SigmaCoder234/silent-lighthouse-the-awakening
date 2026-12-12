@@ -2670,7 +2670,7 @@ class Renderer {
       this.roomFill.position.set(normal.x*(radius-.32),windowY,normal.y*(radius-.32));
       this.roomFill.visible = !outside;
       this.roomFill.color.copy(this.hue(env.night>.7?'#8eb8df':'#b8d5e0'));
-      this.roomFill.intensity = (5.7-3.1*env.night)*(1-.32*env.storm);
+      this.roomFill.intensity = (8.2-5.3*env.night)*(1-.38*env.storm);
       this.windowCentre??=new THREE.Vector3();
       this.windowCentre.set(normal.x*radius,windowY,normal.y*radius);
       const incident=normal.x*direction.x+normal.y*direction.z;
@@ -2858,30 +2858,30 @@ class Renderer {
     env.storm=storm;
     env.sunGlow=(1-storm*.68)*(1-night);
     env.cloud=clamp(.42+.24*warm+.57*storm-.13*night,.18,1);
-    env.zenith.set('#426d89').lerp(this.hue('#575b77'),warm).lerp(this.hue('#0b1528'),night);
-    env.horizon.set('#b2c9ca').lerp(this.hue('#f3af7b'),warm).lerp(this.hue('#324858'),night);
+    env.zenith.set('#326080').lerp(this.hue('#50557a'),warm).lerp(this.hue('#0b1528'),night);
+    env.horizon.set('#aac6ca').lerp(this.hue('#ffa467'),warm).lerp(this.hue('#324858'),night);
     env.ground.set('#40514c').lerp(this.hue('#0d1d23'),night);
     env.sunColor.set('#ffefd2').lerp(this.hue('#ffac69'),warm).lerp(this.hue('#b6d2f3'),night);
     env.zenith.lerp(this.hue('#24394c'),storm*(.70-.49*night));
     env.horizon.lerp(this.hue('#63818b'),storm*(.80-.65*night));
     env.sunColor.lerp(this.hue('#c3d6e0'),storm*.67);
-    env.deep.set('#18394a').lerp(this.hue('#234554'),warm*.35).lerp(this.hue('#0f2330'),night);
-    env.shallow.set('#457674').lerp(this.hue('#566d61'),warm*.5).lerp(this.hue('#274452'),night);
+    env.deep.set('#123548').lerp(this.hue('#234554'),warm*.35).lerp(this.hue('#0f2330'),night);
+    env.shallow.set('#40827e').lerp(this.hue('#566d61'),warm*.5).lerp(this.hue('#274452'),night);
     env.foam.set('#d1ded7').lerp(this.hue('#8daeb9'),night);
     env.exposure=(1.03+.25*night+.04*storm)*(this.exposure??1);
     env.fogNear=mix(49,CONFIG.render.sceneFogNear,night)-storm*18;
     env.fogFar=mix(269,CONFIG.render.sceneFogFar,night)-storm*(104-66*night);
     env.fogColor.copy(env.horizon).multiplyScalar(.82);
-    this.ambient.intensity=(1.20-.61*night-.15*warm)*(1-.24*storm);
+    this.ambient.intensity=(1.07-.43*night-.19*warm)*(1-.24*storm);
     this.ambient.color.set('#ccdee5').lerp(this.hue('#b0bfd8'),warm*.72).lerp(this.hue('#89adca'),night);
     this.ambient.groundColor.set('#68746e').lerp(this.hue('#425260'),night);
-    this.sun.intensity=(2.76*day+.62*night-.62*warm)*(1-storm*.61);
+    this.sun.intensity=(2.95*day+.70*night-.67*warm)*(1-storm*.61);
     this.sun.color.set('#fff0d6').lerp(this.hue('#ffac66'),warm).lerp(this.hue('#afcbea'),night);
     this.sun.position.copy(env.sunDir).lerp(env.moonDir,ease(night,.28,.90)).normalize().multiplyScalar(110).add(this.sun.target.position);
     for(const light of this.wallLights){
       light.userData.nightIntensity??=light.intensity;
       const task=light.userData.workFloor!==undefined;
-      light.intensity=light.userData.nightIntensity*((task ? .86 : .40)+warm*.20+(task ? .32 : .71)*night);
+      light.intensity=light.userData.nightIntensity*((task ? 1.05 : .50)+warm*.24+(task ? .23 : .61)*night);
     }
 
     this.scene.background.copy(env.horizon).multiplyScalar(0.92);
@@ -2969,8 +2969,10 @@ class Renderer {
       const dx=eye.x-source.x,dz=eye.z-source.z;
       const facing=Math.max(0,(dx*Math.cos(beam.angle)+dz*Math.sin(beam.angle))/Math.max(.01,Math.hypot(dx,dz)));
       this.lampGlow.position.set(source.x,this.layout?.beamY ?? R.lighthouseHeight,source.z);
-      this.lampGlow.scale.setScalar(4.8);
-      this.lampGlow.material.opacity=on ? (.31+.47*facing**4)*flicker : 0;
+      // Keep the glass ridges readable within arm's reach of the burner.
+      const exterior=THREE.MathUtils.smoothstep(eye.distanceTo(this.lampGlow.position),2,7);
+      this.lampGlow.scale.setScalar(2.2+2.6*exterior);
+      this.lampGlow.material.opacity=on ? (.18+.13*exterior+.47*facing**4)*flicker : 0;
     }
     if (!on) return;
 

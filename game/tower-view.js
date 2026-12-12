@@ -691,6 +691,10 @@ function buildWorkstations(THREE, tower, tools, mat, renderer) {
   renderer.lampGlass.name = 'Линза Френеля';
   renderer.lampGlass.userData.towerKitModule = 'optical-glass';
   tools.cylinder(0.41, 0.40, 0.11, mat.copper, lamp.x, TOWER.beamY + 0.51, lamp.z, 20);
+  for (const sign of [-1,1]) {
+    const collar=tools.cylinder(.43,.43,.042,mat.brass,lamp.x,TOWER.beamY+sign*.435,lamp.z,24);
+    collar.userData.towerKitModule='optics';
+  }
   for (let i = 0; i < 3; i++) {
     const a = (i / 3 + 0.25) * TAU;
     tools.cylinder(0.023, 0.025, 1.01, mat.copper, lamp.x + Math.sin(a) * 0.43,
@@ -938,28 +942,44 @@ function addWorkLights(THREE, tools, tower, mat, renderer) {
     [-1.6, towerFloorY(1) + 2.28, 2.66], [-1.48, towerFloorY(2) + 2.28, 2.52],
     [-1.48, towerFloorY(3) + 2.28, 2.40], [-1.73, top + 2.52, 2.48],
     [-1.05, towerFloorY(1) + 1.83, 4.56],
+    [1.06, towerFloorY(1) + 2.02, 4.68, true],
   ];
-  for (const [x, y, z] of lit) {
+  for (const [x, y, z, entrance] of lit) {
+    const first = tower.children.length;
     const radius = Math.hypot(x,z);
-    const wall = towerWallRadius(y) - (radius > towerWallRadius(y) ? .02 : TOWER.wallDepth-.02);
-    const mount = [x*wall/radius,y+.11,z*wall/radius];
+    // The shell tapers. Place the backplate using the wall radius at
+    // bracket height, with clearance for the faceted interior and stonework.
+    const mountY = y+.32, exterior = radius>towerWallRadius(mountY);
+    const wall = towerWallRadius(mountY) + (exterior ? .034 : -TOWER.wallDepth-.026);
+    const mount = [x*wall/radius,mountY,z*wall/radius];
     const plate = tools.box(.17,.25,.085,mat.cast,...mount);
     plate.rotation.y = Math.atan2(x,z);
-    tools.strut(mount,[x,y+.11,z],.05,mat.dark);
-    tools.box(0.18, 0.32, 0.14, mat.dark, x, y, z);
-    tools.box(0.118, 0.19, 0.15, mat.light, x, y, z + 0.046);
-    const light = new THREE.PointLight('#ffddba', 3.8, 6.4, 1.90);
-    light.position.set(x + 0.19, y - 0.07, z - 0.25);
-    renderer.wallLights.push(light);
-    tower.add(light);
+    tools.strut(mount,[x,mountY,z],.05,mat.dark);
+    tools.cylinder(.025,.025,.17,mat.brass,x,y+.24,z,8);
+    // A brass rain cap, frosted chimney and wire cage share the existing
+    // floor batches and the same pooled point light.
+    tools.cylinder(.061,.128,.077,mat.cast,x,y+.139,z,12);
+    tools.cylinder(.075,.075,.221,mat.light,x,y-.009,z,12);
+    tools.cylinder(.093,.081,.052,mat.brass,x,y-.144,z,12);
+    for(let i=0;i<4;i++) {
+      const angle=i*TAU/4+.37;
+      tools.cylinder(.008,.008,.232,mat.dark,x+.083*Math.sin(angle),y-.009,z+.083*Math.cos(angle),5);
+    }
+    for (const mesh of tower.children.slice(first)) {
+      mesh.userData.towerKitModule = exterior ? 'masonry' : 'furniture';
+    }
+    if (entrance) {
+      // The entrance light also guides the approach in daylight fog.
+      renderer.doorLight = new THREE.PointLight('#ffbe7a', 5.1, 9.0, 1.8);
+      renderer.doorLight.position.set(x, y-.16, z+.34);
+      tower.add(renderer.doorLight);
+    } else {
+      const light = new THREE.PointLight('#ffc88f', 4.1, 6.4, 1.90);
+      light.position.set(x + 0.19, y - 0.07, z - 0.25);
+      renderer.wallLights.push(light);
+      tower.add(light);
+    }
   }
-  // lantern beside the entrance, spilling warm light onto the path
-  tools.box(0.15, 0.40, 0.13, mat.dark, 1.06, towerFloorY(1) + 2.02, 4.63);
-  tools.box(0.10, 0.24, 0.14, mat.light, 1.06, towerFloorY(1) + 2.02, 4.70);
-  const doorLight = new THREE.PointLight('#ffd1a1', 5.1, 9.0, 1.8);
-  doorLight.position.set(1.06, towerFloorY(1) + 1.86, 5.02);
-  renderer.doorLight = doorLight;
-  tower.add(doorLight);
 
   // These fittings use the same material batches and pooled light slots as the
   // existing wall lights. Position the emitter under its metal reflector.
@@ -1124,6 +1144,10 @@ export function buildTower(THREE, materials, renderer) {
     if (family) bindSurface(material,family,(role in materials ? 'coast.' : 'tower.')+role,
       wornTowerSurfaces.has(role) ? 'weathered' : 'default');
   }
+  // The shared glass recipe is clear. The thick optical rings hold a
+  // tighter highlight than the salt-stained window panes.
+  mat.lens.roughness=.12;
+  mat.lens.envMapIntensity=1.35;
   const tools = towerTools(THREE, tower);
   const structures = [
     ['masonry', () => buildShell(THREE, tower, tools, mat)],

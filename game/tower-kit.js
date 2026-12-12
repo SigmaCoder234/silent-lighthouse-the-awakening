@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {TOWER,towerWallRadius} from './tower-layout.js';
 import {levelForDistance,isRoomOccluded} from './tower-rendering.js';
 import {masonryCourses} from './tower-masonry.js';
+import {towerOcclusion,towerLightUV} from './tower-occlusion.js';
 import {fixSceneryTransforms} from './static-transforms.js';
 import {watchFloorMark} from './coastal-service-marks.js';
 
@@ -71,11 +72,20 @@ function batchArchitecture(renderer) {
     }
   }
   const entries=[];
+  const occlusion=towerOcclusion(THREE);
   for(const cell of cells.values()){
     const geometry=new THREE.BufferGeometry();
     geometry.setAttribute('position',new THREE.Float32BufferAttribute(cell.position,3));
     geometry.setAttribute('normal',new THREE.Float32BufferAttribute(cell.normal,3));
     geometry.setAttribute('uv',new THREE.Float32BufferAttribute(cell.uv,2));
+    if(cell.material.userData.towerMaterial==='lime' ||
+        (cell.role==='decks' && ['slab','deck'].includes(cell.material.userData.towerMaterial))) {
+      const uv=[];
+      for(let i=0;i<cell.position.length;i+=3)
+        uv.push(...towerLightUV(cell,cell.position[i],cell.position[i+1],cell.position[i+2]));
+      geometry.setAttribute('uv1',new THREE.Float32BufferAttribute(uv,2));
+      cell.material.aoMap=occlusion;
+    }
     geometry.setIndex(cell.indices);geometry.computeBoundingBox();geometry.computeBoundingSphere();
     const mesh=new THREE.Mesh(geometry,cell.material);
     mesh.name=cell.role+' · '+cell.floor;

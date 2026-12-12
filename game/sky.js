@@ -30,8 +30,8 @@ vec2 marineCloudUV(vec3 d, vec2 drift) {
 }
 
 float cloudBank(vec2 uv, sampler2D sheet) {
-  vec3 cells = texture2D(sheet, uv).rgb;
-  return cells.r * .72 + cells.b * .28;
+  vec4 cells = texture2D(sheet, uv);
+  return cells.r * .68 + cells.b * .32 + (cells.a - .5) * .38;
 }
 vec3 marineStormLight() {return normalize(vec3(.48,.23,-.85));}
 
@@ -147,27 +147,35 @@ void main() {
     float base = uCloudSheetReady > .5 ? cloudBank(uv, uCloudSheet) : fbm(uv * 4.0);
     float density = base;
     float threshold = mix(.68, .285, uCloud);
-    float edgeLight = .35;
     vec3 lightDir = mix(uSunDir, uMoonDir, uNight);
+    float edgeLight = .35;
+    vec4 curl = vec4(.5);
+    if (uCloudDetail > .25 && uCloudSheetReady > .5) {
+      curl = texture2D(uCloudSheet, uv * 2.73 + uDrift * .31);
+      density += (curl.a - .5) * .31 + (curl.g - .55) * .25;
+      float neighbor = cloudBank(uv + lightDir.xz * .039, uCloudSheet);
+      edgeLight = clamp(.54 + (base - neighbor) * 2.15 - (density - threshold) * 1.65, .04, .98);
+    }
     if (uCloudDetail > .5 && uCloudSheetReady > .5) {
-      vec3 billows = texture2D(uCloudSheet, uv * 2.73 + uDrift * .31).rgb;
+      vec3 billows = curl.rgb;
       float shreds = texture2D(uCloudSheet, uv*vec2(4.37,7.23)+billows.rb*.09-uDrift*.64).b;
-      density += (billows.g - .58) * .32 + (shreds-.5)*.11;
-      // Sample towards the light to shade the sunlit edges separately from the belly.
-      float neighbor = cloudBank(uv + lightDir.xz * .030, uCloudSheet);
-      edgeLight = clamp(.52 + (base - neighbor) * 3.2 - (density - threshold) * 1.8
-        + (billows.r-.5)*.23+(shreds-.5)*.17, .06, .95);
+      density += (shreds-.5)*.15;
+      edgeLight = clamp(edgeLight + (billows.r-.5)*.23+(shreds-.5)*.17, .04, .98);
       float veil = texture2D(uCloudSheet, d.xz / (max(d.y,.0) + .30) * vec2(.35,.07) - uDrift * .30).b;
       col = mix(col, mix(uHorizon * 1.22, uHorizon * .72, uNight),
         smoothstep(.52,.84,veil) * smoothstep(.0,.28,d.y) * (.13 + uCloud * .16));
     }
-    float optical = smoothstep(threshold - .06, threshold + .19, density);
+    float optical = smoothstep(threshold - .05, threshold + .15, density);
     float altitude = smoothstep(-.012, .13, d.y);
     vec3 belly = mix(uHorizon * vec3(.54,.62,.72), uHorizon * vec3(.14,.25,.38), uStorm);
     vec3 rim = mix(uHorizon * 1.24, uSunColor, .18 + .54 * pow(sd, 4.0));
     rim = mix(rim, uHorizon*vec3(.54,.74,1.04), uStorm*.81);
     rim = mix(rim, uHorizon * .90 + vec3(.09,.13,.20) * pow(md, 10.0), uNight);
-    vec3 cloud = mix(belly, rim, edgeLight);
+    // A warm fringe catches the grazing sun. At night the same edge
+    // faces the moon and the optically thick underside stays dark.
+    float silver = pow(mix(sd,md,uNight), 9.) * (1.-uStorm);
+    vec3 cloud = mix(belly * mix(.81,.55,uNight), rim, edgeLight);
+    cloud += mix(uSunColor,vec3(.11,.18,.27),uNight) * silver * (1.-optical) * .95;
     // Broad intracloud illumination stays localized behind the offshore squall.
     float flashPatch = max(0., dot(d, marineStormLight()));
     cloud += vec3(.42,.52,.70) * uLightning * pow(flashPatch, 6.) * (.45 + density);
@@ -238,7 +246,8 @@ export function createSky(THREE_REF = THREE,renderer) {
     uniforms,
     setQuality(options) {
       uniforms.uCloudsOn.value = options.clouds === false ? 0 : 1;
-      uniforms.uCloudDetail.value = ['high', 'ultra', 'cinematic'].includes(options.profile ?? options.tier) ? 1 : 0;
+      uniforms.uCloudDetail.value = ['high', 'ultra', 'cinematic'].includes(options.profile ?? options.tier) ? 1 :
+        (options.profile ?? options.tier) === 'medium' ? .5 : 0;
     },
     setDensity(texture) {
       uniforms.uCloudSheet.value=texture; uniforms.uCloudSheetReady.value=1;

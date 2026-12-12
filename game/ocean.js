@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { MARINE_SKY, marineDerivativeOptions } from './sky.js';
 import { ABYSS_SITE } from './awakening-island.js';
+import { HARBOR } from './harbor-art-layout.js';
 
 export const MARINE_SWELL = /* glsl */`
 uniform float uTime;
@@ -22,8 +23,24 @@ vec3 swell(vec2 point, float footprint) {
 }
 `;
 
+// Match the wave mesh and the projected beam to the boat's rolling
+// waterline. The simulation owns the pose, including when bob is disabled.
+export const HULL_SWELL = /* glsl */`
+uniform vec2 uBoatCenter;
+uniform mat4 uWorldToHull;
+float hullSwell(vec3 world, float height) {
+  vec2 delta = world.xz-uBoatCenter;
+  if (dot(delta,delta) > 16.) return height;
+  vec3 local = (uWorldToHull * vec4(world.x, height, world.z, 1.)).xyz;
+  vec2 gap = max(abs(local.xz-vec2(0.,.16))-vec2(.72,1.63),0.);
+  float weight = 1.-smoothstep(.0,1.45,length(gap));
+  return height + weight*(clamp(local.y,-.16,.19)-local.y);
+}
+`;
+
 const VERT = /* glsl */`
 ${MARINE_SWELL}
+${HULL_SWELL}
 attribute float sampleSpacing;
 varying vec3 vWorld;
 
@@ -31,7 +48,7 @@ void main() {
   vec4 world = modelMatrix * vec4(position, 1.0);
   world.xz += cameraPosition.xz;
   float fade = 1.0 - smoothstep(130.0, 360.0, length(position.xz));
-  world.y += swell(world.xz, sampleSpacing).x * fade;
+  world.y += hullSwell(world.xyz, swell(world.xz, sampleSpacing).x * fade);
   vWorld = world.xyz;
   gl_Position = projectionMatrix * viewMatrix * world;
 }
@@ -229,21 +246,27 @@ ${HULL_MASK}
     // At this distance the fog already replaces the water color with the sky.
     color = skyAt(-V);
   } else {
-    vec3 waves = swell(point, footprint);
-    float detailFade = 1.0 - smoothstep(0.06, 0.33, footprint);
+    // Beyond the resolvable swell, fade the three periodic wave trains
+    // into the irregular wind field rather than repeating parallel stripes.
+    vec3 waves = swell(point, footprint) * (1.-.74*smoothstep(.33,2.4,footprint));
+    // Filter the shortest ripples first. Grazing pixels cover a long
+    // strip of sea but still resolve variation across the strip.
+    float detailFade = 1.0 - smoothstep(0.10, 0.65, footprint);
     vec2 chop = waves.yz * .12;
     float foamLace=.42, impact=0.;
     if(uSurfaceDetail>.5){
       vec4 field=texture2D(uWaveNormal,point*.107+vec2(.012,-.009)*uTime);
       vec2 ribbon=field.rg*2.-1.;
       foamLace=field.b;
-      if (uWaterDetail>.5 && detailFade>.01) {
+      // Crosswind only needs the second fine sample near the observer.
+      float crossFade = uWaterDetail>.5 ? detailFade : 1.-smoothstep(.025,.14,footprint);
+      if (crossFade>.01) {
         vec2 crossUV=vec2(point.y*.18+point.x*.054,-point.x*.135+point.y*.041)+ribbon*.068;
         vec4 crossField=texture2D(uWaveNormal,crossUV+vec2(-.017,.014)*uTime);
         vec2 crossWind=crossField.rg*2.-1.;
-        ribbon+=vec2(-crossWind.y,crossWind.x)*(.32+.20*uStorm);
-        foamLace=max(foamLace,crossField.b*.62);
-        if (uRain>.02) {
+        ribbon+=vec2(-crossWind.y,crossWind.x)*(.48+.19*uStorm)*crossFade;
+        foamLace=max(foamLace,crossField.b*.62*crossFade);
+        if (uWaterDetail>.5 && uRain>.02) {
           float age=fract(uTime*1.41+dot(point,vec2(.21,-.18)));
           impact=(1.-smoothstep(.028,.12,abs(crossField.a-age*.75)))*(1.-age)*uRain*detailFade;
           ribbon+=crossWind*impact*.91;
@@ -267,7 +290,12 @@ ${HULL_MASK}
           }
         }
       }
-      chop+=ribbon*.33*detailFade*(.42+.85*uStorm+.18*uRain);
+      chop+=ribbon*.40*detailFade*(.56+.61*uStorm+.15*uRain);
+      // A broad, oblique swell breaks up the horizontal bands beyond
+      // the fine normal map's footprint, without changing buoyancy.
+      vec2 swellUV=mat2(.026,.015,-.012,.021)*point+vec2(.006,-.008)*uTime;
+      vec2 longWind=texture2D(uWaveNormal,swellUV).rg*2.-1.;
+      chop+=longWind*(.16+.06*uStorm)*(1.-smoothstep(.35,4.,footprint));
     }
     vec3 N = normalize(vec3(-waves.y - chop.x, 1.0, -waves.z - chop.y));
 
@@ -325,10 +353,18 @@ ${HULL_MASK}
     reflectedWeight *= mix(1.0, 0.72, uStorm);
     reflectedWeight *= 1.-.74*shadow;
     color = mix(water, reflectedSky * vec3(0.65, 0.74, 0.84), fresnel * reflectedWeight);
+    // The sea has no shadow sampler. Attenuate reflected skylight beneath
+    // the pier with a soft footprint taken from the actual harbor plan.
+    vec2 pier = abs(point-vec2(${HARBOR.x.toFixed(3)},${HARBOR.z.toFixed(3)}))
+      - vec2(${(HARBOR.width/2).toFixed(3)},${(HARBOR.depth/2).toFixed(3)});
+    float shelter = 1.-smoothstep(-.4,1.35,max(pier.x,pier.y)+N.x*.63);
+    color *= 1.-.62*shelter;
     color+=uSkyHorizon * impact*(.018+.016*(1.-uNight));
 
     float sun = max(dot(reflection, uSunDir), 0.0);
     float sunGlint = pow(sun, mix(95.0, 54.0, uStorm)) * .42 + pow(sun, 25.0) * 0.026;
+    float sparkle=pow(sun,mix(640.,206.,uStorm))*detailFade;
+    sunGlint+=sparkle*(1.9-1.3*uStorm);
     color += uSunColor * sunGlint * (1.0 - uNight) * (1.0 - uStorm * 0.74) * uSunGlow;
     float moon = max(dot(reflection, uMoonDir), 0.0);
     color += vec3(.34,.48,.69) * (pow(moon, 132.)*.72+pow(moon,29.)*.09) * uNight * (1.0 - uStorm * 0.82);
@@ -355,12 +391,23 @@ ${HULL_MASK}
     float foam = smoothstep(0.43, 0.65, pattern + breaking * .19 + whitecap * .13)
       * max(breaking * 0.55, whitecap) * (1.0 - smoothstep(0.35, 2.2, footprint));
     float brokenRim=smoothstep(.23,.71,foamLace);
-    float froth=.085+.64*brokenRim+.20*smoothstep(.64,.77,pattern);
+    float froth=.16+.64*brokenRim+.20*smoothstep(.64,.77,pattern);
     foam *= mix(froth,.32,smoothstep(.04,.40,footprint));
     // On a storm crest the churned foam widens on its windward edge; the same physical
     // swell phase and existing lace sample drive the change without another texture fetch.
     float spindrift=uStorm*lip*brokenRim*smoothstep(.57,.77,pattern)*(1.-smoothstep(.11,.42,footprint));
-    foam = max(foam+spindrift*.21,wakeFoam(point, pattern)*(.35+.57*brokenRim));
+    float wash=(1.-smoothstep(.18,2.9,shoalDistance))*smoothstep(.34,.81,pattern+.14*swash);
+    color*=1.-.33*(1.-smoothstep(.12,1.8,shoalDistance));
+    foam = max(foam+spindrift*.21+wash*(.14+.44*brokenRim),wakeFoam(point, pattern)*(.35+.57*brokenRim));
+    // Local contact at the hull. Transform with the same rolling frame
+    // as the cutout so both the dark water and the froth follow the boat.
+    if(dot(toBoat,toBoat)<5.) {
+      vec3 local=(uWorldToHull*vec4(vWorld,1.)).xyz;
+      float edge=length((local.xz-vec2(0.,.12))/vec2(.54,1.43));
+      float contact=1.-smoothstep(.91,1.42,edge);
+      color*=1.-contact*.45;
+      foam=max(foam,contact*(.06+.37*brokenRim)*smoothstep(.24,.62,pattern));
+    }
     // Narrow surface boils outline the submerged fins; the moving body stays below the foam.
     float pressure=passing*(1.-passing)*4.*smoothstep(.32,.68,pattern);
     foam=max(foam,max(pressure*.19,emergence.y*.78));

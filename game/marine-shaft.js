@@ -1,6 +1,6 @@
 import { weatherDensity } from './surface-library.js';
 import { HARBOR } from './harbor-art-layout.js';
-import { MARINE_SWELL } from './ocean.js';
+import { MARINE_SWELL, HULL_SWELL } from './ocean.js';
 
 const harborShadow=/* glsl */`
   float harborBlocks(vec3 origin,vec3 p) {
@@ -17,18 +17,22 @@ export function bindBeamFootprint(material,water) {
   material.userData.surfaceSlot='night.beamSurface';
   material.userData.surfaceFamily='water';
   material.onBeforeCompile=shader=>{
-    for(const name of ['uTime','uStorm','uRichWater','uLampPos','uWaveNormal','uSurfaceDetail']) {
+    for(const name of ['uTime','uStorm','uRichWater','uLampPos','uWaveNormal','uSurfaceDetail','uBoatCenter','uWorldToHull']) {
       shader.uniforms[name]=water[name];
     }
     shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
       ${MARINE_SWELL}
+      ${HULL_SWELL}
       uniform float uRichWater;
       varying vec3 vWaterReceiver;
       varying vec2 vReceiverSlope;`)
       .replace('#include <begin_vertex>',`#include <begin_vertex>
         vec3 p=(modelMatrix*vec4(transformed,1.)).xyz;
         vec3 wave=vec3(0.);
-        if(uRichWater>.5)wave=swell(p.xz,0.);
+        if(uRichWater>.5) {
+          wave=swell(p.xz,0.);
+          wave.x=hullSwell(p,wave.x);
+        }
         transformed.y+=wave.x;
         vWaterReceiver=p+vec3(0.,wave.x,0.);vReceiverSlope=wave.yz;`);
     shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
