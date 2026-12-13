@@ -19,8 +19,8 @@
       "sha256": "768a84f683f3a689885d8b771a899579a0b1e6814c9ab7e0cee27d9538d7ae9f"
     },
     "assets/environment/title-coast.webp": {
-      "bytes": 71648,
-      "sha256": "cde9ce109269ffcd711aaa733fcaa4def4c935933303cd9e68219c342de0aac5"
+      "bytes": 260690,
+      "sha256": "539aa47f63f1f3a35bfe3e991d8d13f6d732ae47a118a44c73253bd72a16ea8b"
     },
     "assets/harbor/harbor-atlas.png": {
       "bytes": 33171,
@@ -131,8 +131,8 @@
       "sha256": "14ce4e8fadf1bb95d246bbdc54b85e0fa30f38f40a7209e0bcf89de09bf4a72d"
     },
     "game.js": {
-      "bytes": 242911,
-      "sha256": "b06c908001f03d009087270cc9f23f9600144ba7f6109e224c43e331ea1f689a"
+      "bytes": 242995,
+      "sha256": "511bb367bbdf869cd710bc2a0d488f7a02c073dbedba6a1f44b3a89c63562fbd"
     },
     "graphics-options.js": {
       "bytes": 3955,
@@ -163,8 +163,8 @@
       "sha256": "42710746c8e994f278e31b408f14e05cc13a881f290d1b1f73ef07cc6fa362c8"
     },
     "index.html": {
-      "bytes": 28051,
-      "sha256": "a60e1e3cc19cc01f334a495cf0d0fb869f3c7d8b337929a49d76f2b00ea2ed21"
+      "bytes": 29337,
+      "sha256": "93c66a478550348835508cc16fac144e7db156adaf49940bf4fccf70d062e5f4"
     },
     "instrument-markings.js": {
       "bytes": 4143,
@@ -299,8 +299,8 @@
       "sha256": "ad56fd02b90ba51ec61116820d81d20ab7daba8c716409d927d13e69ff6eca43"
     },
     "style.css": {
-      "bytes": 33696,
-      "sha256": "00f6da45ff7595d43bd75a15edc44385882ea36857ccf8ac20ce5274d87d543b"
+      "bytes": 37150,
+      "sha256": "242fb4aa7bed5fe6826e6e7ecf7013e04f1006cee5bd92a4931b999d5a237bb2"
     },
     "stylized-surfaces.js": {
       "bytes": 20025,

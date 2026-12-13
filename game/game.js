@@ -3775,8 +3775,10 @@ class GameEngine {
     text.textContent = total > 1 ? label + ' · ' + done + ' / ' + total : label;
     bar.max = total || 1;
     bar.value = done;
+    const ready = done === total && label === 'Маяк готов';
+    bar.parentElement.classList.toggle('is-ready', ready);
     const live = document.getElementById('graphics-pending');
-    if (live) { live.hidden = this.mode === 'MENU' || done === total && label === 'Маяк готов'; live.textContent = text.textContent; }
+    if (live) { live.hidden = this.mode === 'MENU' || ready; live.textContent = text.textContent; }
   }
 
   async boot() {
