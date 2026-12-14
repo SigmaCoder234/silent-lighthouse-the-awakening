@@ -3781,6 +3781,30 @@ class GameEngine {
     if (live) { live.hidden = this.mode === 'MENU' || ready; live.textContent = text.textContent; }
   }
 
+  async createGraphics() {
+    // Defer a single retry to allow the browser's GPU process to restart.
+    // Probe on the actual rendering canvas. Three reuses its existing context
+    // and keeps the r160 opaque renderer defaults (including clear alpha).
+    for (const powerPreference of ['high-performance', 'default']) {
+      const fallback = powerPreference === 'default';
+      if (fallback) {
+        this.loadStatus('Повторное подключение графики', 0, 1);
+        await new Promise(resolve => setTimeout(resolve, 900));
+      }
+      const canvas = document.createElement('canvas');
+      const options = {powerPreference, stencil: !fallback, antialias: false};
+      const attributes = {...options, alpha: true};
+      const types = fallback ? ['webgl2', 'webgl', 'experimental-webgl'] : ['webgl2'];
+      for (const type of types) {
+        let gl;
+        try { gl = canvas.getContext(type, attributes); }
+        catch (error) { console.warn('Создание ' + type, error); }
+        if (gl && !gl.isContextLost()) return new THREE.WebGLRenderer({canvas,...options});
+      }
+    }
+    return null;
+  }
+
   async boot() {
     // Let the menu bind keyboard/mouse actions and paint before building WebGL.
     await paint();
@@ -3788,8 +3812,18 @@ class GameEngine {
     this.loadStatus('Оснащение маяка',0,1);
     let finishContractPaint;
     try {
+      const graphics = await this.createGraphics();
+      if (!graphics) {
+        this.bootFailed = 'webgl';
+        const warning = document.getElementById('gpu-acceleration-warning');
+        warning.textContent = 'Для игры нужен WebGL 2. Проверьте графическое ускорение в настройках браузера и перезапустите его. Можно открыть игру в другом браузере.';
+        warning.hidden = false;
+        document.getElementById('campaign-checkpoint').hidden = !this.campaign.storageNotice;
+        document.getElementById('btn-start').textContent = 'Проверить снова';
+        this.loadStatus('WebGL недоступен', 0, 1);
+        return false;
+      }
       const tiles=preloadSurfaceTiles().catch(error=>console.warn('Береговые материалы будут построены из рецептов:',error));
-      const graphics=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
       await Promise.all([tiles,paint()]);
       this.renderer = new Renderer(document.getElementById('canvas-host'),document.getElementById('labels'),graphics,this.ui.settings);
       this.renderer.performanceDebugger=this.performanceDebugger;
@@ -3815,8 +3849,25 @@ class GameEngine {
   }
 
   async requestVoyage() {
-    if (this.bootFailed) { window.location.reload(); return; }
     if (this.startRequested) return;
+    if (this.bootFailed === 'webgl') {
+      // The world, input and downloaded resources are already available.
+      // No renderer, simulation loop or campaign was started on this path.
+      this.bootFailed = false;
+      const button = document.getElementById('btn-start');
+      button.disabled = true;
+      button.textContent = 'Проверяем графику…';
+      document.getElementById('gpu-acceleration-warning').hidden = true;
+      try {
+        this.ready = this.boot();
+        if (await this.ready) {
+          this.hud.updateCampaign(this.campaign);
+          document.getElementById('campaign-checkpoint').hidden = false;
+        }
+      } finally { button.disabled = false; }
+      return;
+    }
+    if (this.bootFailed) { window.location.reload(); return; }
     this.startRequested = true;
     const start=document.getElementById('btn-start');
     start.setAttribute('aria-busy','true');
