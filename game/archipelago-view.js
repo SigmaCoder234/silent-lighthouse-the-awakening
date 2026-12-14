@@ -153,12 +153,7 @@ const colors = {
   wave: '#9eafb4', amber: '#ffd49a', rust: '#a8816b', ink: '#495356',
   plaster: '#d7d6bf', roof: '#5e746b', glass: '#7c9a98', bark: '#ab987e',
 };
-const terrainBands = {
-  pine:['#738366','#596d50','#636b51','#817c61','#aeaa86','#535a53'],
-  quarantine:['#818675','#686e61','#7f6d5f','#897c6b','#a6a08b','#4f5b5c'],
-  breakwater:['#686b62','#595e56','#586064','#4a555e','#747b79','#424e56'],
-  abyss:['#ac9d9c','#9da6a0','#889895','#a49e95','#c0bbb0','#687882'],
-};
+import {coastalFacets,terrainBands} from './island-landmark.js';
 
 const standard = (color, special = {}) => new THREE.MeshStandardMaterial({ color, roughness: .85, ...special });
 let library;
@@ -341,6 +336,11 @@ function* terrain(group, island) {
     }
     if(wedge%8===7)yield 'terrain wedges';
   }
+  coastalFacets(island,(a,b,c,hex)=>{
+    const shade=new THREE.Color(hex);
+    vertices.push(...a,...b,...c);
+    for(let k=0;k<3;k++)pigment.push(shade.r,shade.g,shade.b);
+  });
   const surface = faces(vertices, pigment);
   const uv = surface.getAttribute('uv');
   for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*1.25,uv.getY(i)*1.25);

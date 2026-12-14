@@ -33,6 +33,23 @@ export function excludeHarborInterior(material) {
   material.customProgramCacheKey=()=>baseKey+'-harbor-fog-room-v1';
 }
 
+// The shop shares a baked, unlit atlas with its interior. Tint only the
+// outward-facing cladding, leaving the indoor lamp pools and signs intact.
+function shadeCladding(geometry) {
+  const {position, normal, color} = geometry.attributes;
+  for (let i=0; i<position.count; i++) {
+    const x=position.getX(i), y=position.getY(i), z=position.getZ(i);
+    const side=x*normal.getX(i)>HARBOR.width/2-.13;
+    const end=z*normal.getZ(i)>HARBOR.depth/2-.13;
+    if (!side && !end) continue;
+    const eave=smooth(clamp((y-1.10)/(HARBOR.eaves-1.10),0,1));
+    const wet=1-smooth(clamp(y/.72,0,1));
+    const grain=.5+.5*Math.sin(17.7*(side?z:x)+3.6*Math.sin(x*5.8+z*2.7));
+    const gain=.93-.38*eave-.32*wet+.07*grain;
+    color.setXYZ(i,color.getX(i)*gain, color.getY(i)*(gain+.04*eave), color.getZ(i)*(gain+.12*eave));
+  }
+}
+
 function realizeGeometry(T,entry) {
   const geometry=new T.BufferGeometry();
   geometry.name='port/'+entry.id;
@@ -40,6 +57,7 @@ function realizeGeometry(T,entry) {
     ['position',entry.positions,3,false],['normal',entry.normals,3,true],
     ['color',entry.colors,3,true],['uv',entry.uv,2,true],
   ])geometry.setAttribute(name,new T.BufferAttribute(array,size,normalized));
+  if(entry.id==='shop-shell') shadeCladding(geometry);
   geometry.setIndex(new T.BufferAttribute(entry.indices,1));
   geometry.boundingBox=new T.Box3(new T.Vector3(...entry.min),new T.Vector3(...entry.max));
   geometry.boundingSphere=geometry.boundingBox.getBoundingSphere(new T.Sphere());
@@ -107,6 +125,8 @@ function buildCells(T,kit,group,geometryFor,mat) {
       mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();
     }
     cells.get(first.cell).add(tag(mesh,first.id));
+    if(first.cell==='exterior') mesh.castShadow=true;
+    if(!dimmable && ['exterior','bridge','dock'].includes(first.cell)) mesh.receiveShadow=true;
     if(!dimmable)lit.push(mesh);
   }
   const islandBounds={};
@@ -309,7 +329,8 @@ export function createHarborArt(T,scene,resources={}) {
         // Window fill becomes blue-grey at night, while the reserve circuit restores warm work light.
         const night=1-day;
         const warm=powerOn?night:0;
-        material.room.color.setRGB(day+.42*night+.39*warm,day+.46*night+.18*warm,day+.52*night-.11*warm);
+        material.room.color.setRGB(.97*day+.35*night+.48*warm,.98*day+.43*night+.22*warm,day+.52*night-.09*warm);
+        material.outside.color.setRGB(1-.24*night,1-.16*night,1-.10*night);
         material.fallback.color.setRGB(.22+.78*day,.26+.74*day,.31+.69*day);
         material.held.color.setRGB(.38+.62*day,.39+.61*day,.40+.60*day);
         lastDay=day;lastPower=powerOn;

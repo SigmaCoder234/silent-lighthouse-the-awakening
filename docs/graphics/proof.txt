@@ -1,0 +1,8 @@
+high 20 pairs, 4 paired benchmarks
+balanced 20 pairs, 1 paired benchmarks
+exam 1 pairs, 1 paired benchmarks
+off 1 pairs, 1 paired benchmarks
+before coast 240 distinct decoded frames, H.264, 1280x720, 15 fps
+after coast 240 distinct decoded frames, H.264, 1280x720, 15 fps
+before creatures 300 distinct decoded frames, H.264, 1280x720, 15 fps
+after creatures 300 distinct decoded frames, H.264, 1280x720, 15 fps

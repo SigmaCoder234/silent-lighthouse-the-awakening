@@ -1,6 +1,6 @@
 // Both the shell and its branching seams use the same anatomical surface.
 export function platePoint(t,u){
-  const arch=Math.sin(Math.PI*t),rib=.075*Math.cos(t*11*Math.PI);
+  const arch=Math.sin(Math.PI*t),rib=.098*Math.cos(t*11*Math.PI+u*.44);
   const width=(.08+Math.pow(arch,.63)*1.23)*(1+.055*Math.sin(t*23+u*4));
   return [-t*1.15+.57*Math.sin(t*Math.PI)-.82*(1-u*u)*arch-rib*arch,
     3.55*t-.28*u*u*arch,u*width+.19*t*t];
@@ -10,8 +10,8 @@ export function platePoint(t,u){
 // Shading and taper follow the vessel along the surface, even on Low.
 export function vascularNetwork(T,organ){
   const points=[],colors=[],idx=[],sides=5;
-  const dark=new T.Color(organ==='plate'?'#774745':'#a83f43');
-  const lit=new T.Color(organ==='plate'?'#eb9572':'#ffb37c'),shade=new T.Color();
+  const dark=new T.Color(organ==='plate'?'#523f48':'#a83f43');
+  const lit=new T.Color(organ==='plate'?'#e79d7b':'#ffb37c'),shade=new T.Color();
   function vessel(curve,radius,strength,steps){
     const path=Array.from({length:steps+1},(_,i)=>new T.Vector3(...curve(i/steps)));
     const start=points.length/3,outer=new T.Vector3(),side=new T.Vector3(),axis=new T.Vector3(),v=new T.Vector3();

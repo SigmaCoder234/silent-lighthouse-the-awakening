@@ -3,6 +3,7 @@
 // Written without three/examples so the project keeps its single vendored module.
 
 import * as THREE from 'three';
+import { shaftFunctions, shaftUniforms } from './marine-shaft.js';
 
 const QUAD_VERT = /* glsl */`
 varying vec2 vUv;
@@ -70,6 +71,8 @@ precision highp float;
 varying vec2 vUv;
 
 uniform sampler2D tScene;
+uniform vec3 uBeamRadiance;
+${shaftFunctions}
 uniform sampler2D tBloom0;
 uniform sampler2D tBloom1;
 uniform sampler2D tBloom2;
@@ -218,11 +221,11 @@ float coastalFog(vec2 uv, float depth) {
   for (int i = 0; i < 8; i++) {
     if (i >= samples) break;
     vec3 p = eye + ray * distanceToEye * (float(i) + .5) / float(samples);
-    float bank = exp(-max(0.0, p.y - .7) * .28);
-    float drift = .75 + .25 * sin(dot(p.xz, vec2(.069, .027)) + uClock * .075 + .65 * sin(p.z * .113));
+    float bank = exp(-max(0.0, p.y - 1.15) * .38);
+    float drift = .72 + .28 * sin(dot(p.xz, vec2(.095, .039)) + uClock * .063 + 1.18 * sin(p.z * .131+p.y*.74));
     optical += bank * drift + .10 * exp(-max(p.y, 0.0) * .043);
   }
-  optical *= distanceToEye * mix(.012, .021, uNight) / float(samples);
+  optical *= max(0.,distanceToEye-3.) * mix(.009, .014, uNight)*(1.+.56*uStorm) / float(samples);
   return (1.0 - exp(-optical)) * .78;
 }
 
@@ -235,7 +238,7 @@ void main() {
   if(uFxaa>.5)scene=fxaa(tScene,uv,1./uResolution,scene);
   bool air=uAtmosphere>.5 && uInterior<.5;
   bool contact=uAO>.5 && (uGrade>.5 || uInterior>.5);
-  if (air || contact || uFocus>.0 || uMotion>.0 || uWindowStrength>.0) {
+  if (air || uShaftPower>0. || contact || uFocus>.0 || uMotion>.0 || uWindowStrength>.0) {
     float depth=texture2D(tDepth,uv).r;
     if(uMotion>.0){
       vec4 last=uPreviousViewProjection*uCameraWorld*vec4(viewPosition(uv,depth),1.);
@@ -260,6 +263,12 @@ void main() {
       else if(uInterior>.5)scene*=nearbyOcclusion(uv,eyeDepth(depth));
     }
     if (air) scene=mix(scene,uFogTint,coastalFog(uv,depth));
+    if(uShaftPower>0.){
+      // Use the nearest opaque depth, including water, instead of the
+      // back of the bounding cone. The console retains its own mesh.
+      vec3 hit=(uCameraWorld*vec4(viewPosition(uv,depth),1.)).xyz;
+      scene+=uBeamRadiance*integratedShaft(uCameraWorld[3].xyz,hit);
+    }
     if(uWindowStrength>.0){
       vec3 hit=(uCameraWorld*vec4(viewPosition(uv,depth),1.)).xyz;
       scene+=uWindowColor*windowAir(hit)*uWindowStrength*.28;
@@ -408,6 +417,8 @@ export class PostFX {
       vertexShader: QUAD_VERT,
       fragmentShader: COMPOSITE_FRAG,
       uniforms: {
+        ...shaftUniforms(THREE),
+        uBeamRadiance:{value:new THREE.Color()},
         tScene: { value: this.sceneTarget.texture },
         tDepth: { value: this.sceneTarget.depthTexture ?? this.sceneTarget.texture },
         uInverseProjection: { value: new THREE.Matrix4() },
@@ -536,10 +547,18 @@ export class PostFX {
       return;
     }
 
-    renderer.setRenderTarget(this.sceneTarget);
-    renderer.render(scene, camera);
-
     const uniforms = this.compositeMaterial.uniforms;
+    const shaft=this.sceneTarget.depthTexture && settings.shaft;
+    if(shaft?.mesh.visible){
+      // Copy values, never mutate the console's uniform wrappers.
+      for(const name in shaft.uniforms)uniforms[name].value=shaft.uniforms[name].value;
+      uniforms.uBeamRadiance.value.copy(shaft.mesh.material.color).multiplyScalar(shaft.mesh.material.opacity);
+    }else uniforms.uShaftPower.value=0;
+    renderer.setRenderTarget(this.sceneTarget);
+    if(shaft?.mesh.visible){
+      shaft.mesh.visible=false;
+      try{renderer.render(scene,camera);}finally{shaft.mesh.visible=true;}
+    }else renderer.render(scene,camera);
     uniforms.uInverseProjection.value.copy(camera.projectionMatrixInverse);
     uniforms.uCameraWorld.value.copy(camera.matrixWorld);
     uniforms.uNear.value = camera.near;
@@ -555,7 +574,8 @@ export class PostFX {
       uniforms.uSaturation.value=settings.interior?1.07:1.085;
       uniforms.uLift.value=settings.interior ? .008 : .004;
     }else{
-      uniforms.uContrast.value=1.005;uniforms.uSaturation.value=.99;uniforms.uLift.value=.004;
+      uniforms.uContrast.value=1.035;uniforms.uSaturation.value=settings.interior?.98:.89;
+      uniforms.uLift.value=settings.interior?.018:.012;
     }
     uniforms.uStorm.value=settings.storm??0;
     uniforms.uWindowStrength.value=this.sceneTarget.depthTexture ? settings.windowStrength??0 : 0;

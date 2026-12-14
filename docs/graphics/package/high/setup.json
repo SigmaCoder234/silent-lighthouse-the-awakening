@@ -1,0 +1,184 @@
+{
+  "environment": {
+    "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "webgl2": true,
+    "acceleration": "hardware-reported"
+  },
+  "seed": 20241115,
+  "day": 1,
+  "mode": "MENU",
+  "settings": {
+    "sensitivity": 1,
+    "fov": 75,
+    "brightness": 1,
+    "bob": 1,
+    "renderScale": 1,
+    "ambient": 0.8,
+    "warning": 1,
+    "music": 0.3,
+    "quality": "high",
+    "shaders": "auto",
+    "effects": {},
+    "antialias": "auto",
+    "shadowSize": "auto",
+    "distance": "auto",
+    "detail": "auto",
+    "texture": "auto",
+    "fps": "120",
+    "textureSize": "auto",
+    "smallRange": "auto",
+    "lodRange": "auto",
+    "surfaceModel": "auto",
+    "toneMapping": "auto",
+    "waterQuality": "auto",
+    "drawDistance": "high",
+    "effectProfile": "auto",
+    "captions": true,
+    "reducedFlashes": false,
+    "showPerformance": false,
+    "detailedPerformance": false,
+    "visibilityOverlay": false,
+    "customDistances": {
+      "decor": 80,
+      "grass": 85,
+      "vegetation": 220,
+      "rocks": 300,
+      "furniture": 85,
+      "items": 100,
+      "npc": 150,
+      "enemies": 175,
+      "buildings": 400,
+      "islands": 650,
+      "shadows": 100,
+      "particles": 150,
+      "atmosphere": 340
+    },
+    "customDistanceEdited": false,
+    "dynamicOptimization": false,
+    "adaptiveResolution": false,
+    "adaptive": "off",
+    "targetFps": 60
+  },
+  "effects": {
+    "tier": "high",
+    "profile": "high",
+    "cinematic": false,
+    "shading": "standard",
+    "sky": true,
+    "clouds": true,
+    "weather": true,
+    "shadows": true,
+    "ao": true,
+    "bloom": true,
+    "reflections": true,
+    "normals": true,
+    "richWater": true,
+    "volume": true,
+    "fog": true,
+    "particles": true,
+    "post": true,
+    "lights": true,
+    "motionBlur": false,
+    "depthOfField": false,
+    "toneMapping": "aces",
+    "waterQuality": "high"
+  },
+  "buffer": [
+    1280,
+    720
+  ],
+  "camera": 75,
+  "boat": {
+    "x": 2.15,
+    "z": 12.75,
+    "heading": 0,
+    "mooredAt": "home",
+    "lookYaw": 0,
+    "speed": 0,
+    "turnRate": 0,
+    "oarTurn": 0,
+    "pulling": false,
+    "rowingSince": null,
+    "oars": {
+      "left": {
+        "drive": 0,
+        "manualAt": null,
+        "effort": 1
+      },
+      "right": {
+        "drive": 0,
+        "manualAt": null,
+        "effort": 1
+      }
+    },
+    "blockedFor": 0,
+    "lastStroke": -1000000000000,
+    "side": null,
+    "fuel": 2.4,
+    "reserveFuel": 0,
+    "hull": 100,
+    "engineOn": false,
+    "lightOn": false,
+    "deckSide": 0,
+    "deckAlong": -0.38
+  },
+  "islands": [
+    [
+      "pine",
+      1,
+      169,
+      45,
+      35,
+      {
+        "x": 0.9999999999999916,
+        "z": 133.78
+      }
+    ],
+    [
+      "quarantine",
+      232,
+      81,
+      75,
+      55,
+      {
+        "x": 156.53,
+        "z": 81
+      }
+    ],
+    [
+      "breakwater",
+      -260,
+      122,
+      100,
+      72.5,
+      {
+        "x": -159.78,
+        "z": 122
+      }
+    ]
+  ],
+  "story": {
+    "version": 1,
+    "awakened": false,
+    "rise": 0,
+    "commissions": [],
+    "stats": {
+      "seconds": 0,
+      "expeditions": 0,
+      "earned": 0,
+      "contracts": 0,
+      "hired": 0,
+      "kills": 0,
+      "gearUsed": 0
+    },
+    "run": null,
+    "anchor": null,
+    "ending": null,
+    "freeplay": false,
+    "announcedDay": 0
+  },
+  "light": 40,
+  "browser": "158.0.8127.108",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13500H"
+}

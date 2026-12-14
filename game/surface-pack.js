@@ -1,9 +1,9 @@
 // The payload contains the exact RGBA8 output of the authored surface recipes.
-// Identical normal maps share one range in the decompressed byte buffer.
+// SLT2 adds an optional linear roughness (G) / metalness (B) map.
 export function decodeSurfacePack(buffer) {
   const view=new DataView(buffer);
   const header=view.getUint32(4,true);
-  if (view.getUint32(0,true)!==0x31544c53 || header<16 || header>65536 || header+8>buffer.byteLength)
+  if (view.getUint32(0,true)!==0x32544c53 || header<16 || header>65536 || header+8>buffer.byteLength)
     throw Error('Неверный заголовок береговых материалов');
   const definitions=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,8,header)));
   const start=header+8;
@@ -18,7 +18,8 @@ export function decodeSurfacePack(buffer) {
         throw Error('Неполная карта поверхности '+key);
       return new Uint8Array(buffer,start+offset,length);
     };
-    result.set(key,{size,roughness,metalness,strength,color:pixels(entry.color),normal:entry.normal===null ? null : pixels(entry.normal)});
+    result.set(key,{size,roughness,metalness,strength,color:pixels(entry.color),normal:entry.normal===null ? null : pixels(entry.normal),
+      finish:entry.finish===null ? null : pixels(entry.finish)});
   }
   return result;
 }

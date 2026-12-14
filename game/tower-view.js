@@ -458,7 +458,7 @@ function buildStairs(THREE, tower, mat) {
       ];
       steps.quad(...cap(a - 0.003).reverse(), stairs.outer - stairs.inner, 0.145);
       steps.quad(...cap(b + 0.003), stairs.outer - stairs.inner, 0.145);
-      const ta=a+.008,tb=a+Math.min(.040,(b-a)/3),yy=tread+.003;
+      const ta=a+.008,tb=a+Math.min(.050,(b-a)/3),yy=tread+.004;
       worn.quad(polar(ta,stairs.inner+.15,yy,stairs.center),polar(ta,stairs.outer-.16,yy,stairs.center),
         polar(tb,stairs.outer-.16,yy,stairs.center),polar(tb,stairs.inner+.15,yy,stairs.center));
       for (const [r, width, anchorR] of [[stairs.inner + 0.026, 0.036, 0.30], [stairs.outer - 0.026, 0.047, 2.54]]) {
@@ -494,7 +494,7 @@ function buildStairs(THREE, tower, mat) {
 function buildLantern(THREE, tower, tools, mat) {
   const rail = batch(THREE, mat.dark, tower);
   const base = batch(THREE, mat.trim, tower);
-  const glazing = batch(THREE, mat.glass, tower);
+  const glazing = batch(THREE, mat.gallery, tower);
   const gate = Math.asin(lantern.galleryGateX / lantern.radius);
   const half = Math.asin(lantern.gateHalfWidth / lantern.radius);
   const threshold = (angle) => ((angle % TAU) + TAU) % TAU;
@@ -691,6 +691,10 @@ function buildWorkstations(THREE, tower, tools, mat, renderer) {
   renderer.lampGlass.name = 'Линза Френеля';
   renderer.lampGlass.userData.towerKitModule = 'optical-glass';
   tools.cylinder(0.41, 0.40, 0.11, mat.copper, lamp.x, TOWER.beamY + 0.51, lamp.z, 20);
+  for (const sign of [-1,1]) {
+    const collar=tools.cylinder(.43,.43,.042,mat.brass,lamp.x,TOWER.beamY+sign*.435,lamp.z,24);
+    collar.userData.towerKitModule='optics';
+  }
   for (let i = 0; i < 3; i++) {
     const a = (i / 3 + 0.25) * TAU;
     tools.cylinder(0.023, 0.025, 1.01, mat.copper, lamp.x + Math.sin(a) * 0.43,
@@ -772,6 +776,7 @@ function buildApproach(THREE, outside, tools, mat, renderer) {
   const walls = batch(THREE, mat.path, outside);
   const parapet = batch(THREE, mat.trim, outside, true);
   const plank = batch(THREE, mat.pierDeck, outside, true);
+  const pierBands=batch(THREE,mat.cast,outside);
   const fascia = batch(THREE, mat.darkWood, outside);
   // Each cross section is shared by the treads, retaining walls and coping.
   // Round the two offset rails together so an inside corner cannot overlap the next flight.
@@ -859,11 +864,25 @@ function buildApproach(THREE, outside, tools, mat, renderer) {
   }
   for(const z of [11.05,12.58,14.18])for(const x of [-.90,1.10]){
     tools.cylinder(.087,.105,2.0,mat.darkWood,x,.44,z,8);
+    for(let i=0;i<8;i++){
+      const a=i*TAU/8,b=a+TAU/8;
+      const at=(t,h)=>[x+.096*Math.sin(t),h,z+.096*Math.cos(t)];
+      pierBands.quad(at(a,1.323),at(b,1.323),at(b,1.397),at(a,1.397),.18,.18,i*.18);
+    }
   }
+  for(let i=0;i<4;i++){
+    const a=TAU*(i+.35)/4,x=1.10+.083*Math.cos(a),z=14.18+.083*Math.sin(a);
+    addBar(THREE,pierBands,[x,1.57,z],[x,1.80,z],.009,false,false);
+  }
+  pierBands.finish().name='Обручи свай';
   walk.finish().name = 'Каменная тропа к маяку';
   walls.finish().name = 'Подпорная стена тропы';
   parapet.finish().name = 'Парапет тропы';
-  plank.finish().name = 'Дощатый настил у воды';
+  const pierTop=plank.finish();
+  pierTop.name='Дощатый настил у воды';
+  const pierUV=pierTop.geometry.attributes.uv;
+  // Seven planks in a 1.53 m repeat. Share the phase across the cargo landing.
+  for(let i=0;i<pierUV.count;i++)pierUV.setXY(i,pierUV.getX(i)*1.32,pierUV.getY(i)*2.22);
   fascia.finish().name = 'Торцы причала';
   for (const [segment,t] of [[1,.32],[2,.36],[path.length-3,.34]]) {
     const base=lerp(frames[segment],frames[segment+1],t);
@@ -874,6 +893,14 @@ function buildApproach(THREE, outside, tools, mat, renderer) {
     tools.box(0.118, 0.17, 0.24, mat.light, x, y + 0.018, z);
   }
   tools.label('МАЯК ←', 0.77, 0.22, -0.68, 1.66, 10.98);
+  // An oil lantern on the existing outer pile gives the boat a warm
+  // reference independent of the electric lights on the shop circuit.
+  const pilot=new THREE.PointLight('#ffbb73',3.65,5.9,1.82);
+  pilot.position.set(1.10,1.84,14.18);
+  renderer.wallLights.push(pilot);outside.add(pilot);
+  tools.cylinder(.063,.086,.16,mat.brass,1.10,1.505,14.18,8);
+  tools.cylinder(.074,.074,.20,mat.light,1.10,1.685,14.18,8);
+  tools.cylinder(.038,.106,.08,mat.cast,1.10,1.825,14.18,8);
   const pier = TOWER.home.post;
   tools.cylinder(0.14, 0.15, 1.62, mat.darkWood, pier.x, 0.82, pier.z, 8);
   for (const y of [1.18, 1.35]) {
@@ -892,7 +919,7 @@ function buildApproach(THREE, outside, tools, mat, renderer) {
   for (let i = 8; i < 12; i++) {
     const x = position.getX(i) + shedDeck.position.x;
     const z = position.getZ(i) + shedZ;
-    uv.setXY(i, x / SURFACE_TILE_METERS, z / SURFACE_TILE_METERS);
+    uv.setXY(i, x * 1.32 / SURFACE_TILE_METERS, z * 2.22 / SURFACE_TILE_METERS);
   }
   for (const x of [-2.94, -1.48]) {
     for (const z of [11.66, 13.18]) {
@@ -938,28 +965,44 @@ function addWorkLights(THREE, tools, tower, mat, renderer) {
     [-1.6, towerFloorY(1) + 2.28, 2.66], [-1.48, towerFloorY(2) + 2.28, 2.52],
     [-1.48, towerFloorY(3) + 2.28, 2.40], [-1.73, top + 2.52, 2.48],
     [-1.05, towerFloorY(1) + 1.83, 4.56],
+    [1.06, towerFloorY(1) + 2.02, 4.68, true],
   ];
-  for (const [x, y, z] of lit) {
+  for (const [x, y, z, entrance] of lit) {
+    const first = tower.children.length;
     const radius = Math.hypot(x,z);
-    const wall = towerWallRadius(y) - (radius > towerWallRadius(y) ? .02 : TOWER.wallDepth-.02);
-    const mount = [x*wall/radius,y+.11,z*wall/radius];
+    // The shell tapers. Place the backplate using the wall radius at
+    // bracket height, with clearance for the faceted interior and stonework.
+    const mountY = y+.32, exterior = radius>towerWallRadius(mountY);
+    const wall = towerWallRadius(mountY) + (exterior ? .034 : -TOWER.wallDepth-.026);
+    const mount = [x*wall/radius,mountY,z*wall/radius];
     const plate = tools.box(.17,.25,.085,mat.cast,...mount);
     plate.rotation.y = Math.atan2(x,z);
-    tools.strut(mount,[x,y+.11,z],.05,mat.dark);
-    tools.box(0.18, 0.32, 0.14, mat.dark, x, y, z);
-    tools.box(0.118, 0.19, 0.15, mat.light, x, y, z + 0.046);
-    const light = new THREE.PointLight('#ffddba', 3.8, 6.4, 1.90);
-    light.position.set(x + 0.19, y - 0.07, z - 0.25);
-    renderer.wallLights.push(light);
-    tower.add(light);
+    tools.strut(mount,[x,mountY,z],.05,mat.dark);
+    tools.cylinder(.025,.025,.17,mat.brass,x,y+.24,z,8);
+    // A brass rain cap, frosted chimney and wire cage share the existing
+    // floor batches and the same pooled point light.
+    tools.cylinder(.061,.128,.077,mat.cast,x,y+.139,z,12);
+    tools.cylinder(.075,.075,.221,mat.light,x,y-.009,z,12);
+    tools.cylinder(.093,.081,.052,mat.brass,x,y-.144,z,12);
+    for(let i=0;i<4;i++) {
+      const angle=i*TAU/4+.37;
+      tools.cylinder(.008,.008,.232,mat.dark,x+.083*Math.sin(angle),y-.009,z+.083*Math.cos(angle),5);
+    }
+    for (const mesh of tower.children.slice(first)) {
+      mesh.userData.towerKitModule = exterior ? 'masonry' : 'furniture';
+    }
+    if (entrance) {
+      // The entrance light also guides the approach in daylight fog.
+      renderer.doorLight = new THREE.PointLight('#ffbe7a', 5.1, 9.0, 1.8);
+      renderer.doorLight.position.set(x, y-.16, z+.34);
+      tower.add(renderer.doorLight);
+    } else {
+      const light = new THREE.PointLight('#ffc88f', 4.1, 6.4, 1.90);
+      light.position.set(x + 0.19, y - 0.07, z - 0.25);
+      renderer.wallLights.push(light);
+      tower.add(light);
+    }
   }
-  // lantern beside the entrance, spilling warm light onto the path
-  tools.box(0.15, 0.40, 0.13, mat.dark, 1.06, towerFloorY(1) + 2.02, 4.63);
-  tools.box(0.10, 0.24, 0.14, mat.light, 1.06, towerFloorY(1) + 2.02, 4.70);
-  const doorLight = new THREE.PointLight('#ffd1a1', 5.1, 9.0, 1.8);
-  doorLight.position.set(1.06, towerFloorY(1) + 1.86, 5.02);
-  renderer.doorLight = doorLight;
-  tower.add(doorLight);
 
   // These fittings use the same material batches and pooled light slots as the
   // existing wall lights. Position the emitter under its metal reflector.
@@ -1053,10 +1096,11 @@ export function buildTower(THREE, materials, renderer) {
   mat.slab = materials.stone.clone();
   mat.slab.color.set('#b5b0a3');
   mat.pierDeck = materials.deck.clone();
-  mat.pierDeck.color.set('#d2d1c5');
+  mat.pierDeck.color.set('#b2bdbb');
+  mat.pierDeck.envMapIntensity=1.38;
   mat.cast = materials.metal.clone();
   mat.cast.color.set('#b1b3ab');
-  mat.worn = paint('#717775', { metalness: 0.22, roughness: 0.63 });
+  mat.worn = paint('#cab890', { metalness: .22,roughness:.63,emissive:'#735234',emissiveIntensity:.24 });
   mat.dark = paint('#637178', { metalness: 0.33, roughness: 0.73 });
   mat.darkWood = materials.wood.clone();
   mat.darkWood.color.set('#9b8c7a');
@@ -1092,6 +1136,20 @@ export function buildTower(THREE, materials, renderer) {
     transparent: true, opacity: 0.105, depthWrite: false, roughness: 0.08, metalness: 0.08,
     side: THREE.DoubleSide, envMapIntensity: 1.4,
   });
+  // A separately batched pane catches the burner behind the ironwork
+  // even when interior fixtures have been culled from the distant tower.
+  mat.gallery=mat.glass.clone();
+  mat.gallery.emissive.set('#ffca7e');mat.gallery.emissiveIntensity=0;
+  mat.gallery.onBeforeCompile=shader=>{
+    shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying float vPaneHeight;')
+      .replace('#include <begin_vertex>','#include <begin_vertex>\nvPaneHeight=position.y;');
+    shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying float vPaneHeight;')
+      .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+        float glassBand=abs(vPaneHeight-${TOWER.beamY.toFixed(3)});
+        totalEmissiveRadiance*=.13+1.36*exp(-2.3*glassBand*glassBand);`);
+  };
+  mat.gallery.customProgramCacheKey=()=> 'lantern-aperture';
+  renderer.galleryGlass=mat.gallery;
   mat.lens = paint('#e6c47c', {
     transparent: true, opacity: 0.58, depthWrite: false, roughness: 0.18, metalness: 0.14,
     side: THREE.DoubleSide,
@@ -1124,6 +1182,10 @@ export function buildTower(THREE, materials, renderer) {
     if (family) bindSurface(material,family,(role in materials ? 'coast.' : 'tower.')+role,
       wornTowerSurfaces.has(role) ? 'weathered' : 'default');
   }
+  // The shared glass recipe is clear. The thick optical rings hold a
+  // tighter highlight than the salt-stained window panes.
+  mat.lens.roughness=.12;
+  mat.lens.envMapIntensity=1.35;
   const tools = towerTools(THREE, tower);
   const structures = [
     ['masonry', () => buildShell(THREE, tower, tools, mat)],

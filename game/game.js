@@ -2561,9 +2561,9 @@ class Renderer {
       if(awakeningDawn) {
         const env=this.environment;
         const clear=riseWatch || story.rise<1 ? 1 : 1-THREE.MathUtils.smoothstep(expedition.elapsed,30,55);
-        env.fogNear=THREE.MathUtils.lerp(env.fogNear,138,clear);
-        env.fogFar=THREE.MathUtils.lerp(env.fogFar,385,clear);
-        env.horizon.lerp(this.hue('#e3b697'),.45*clear);
+        env.fogNear=THREE.MathUtils.lerp(env.fogNear,36,clear);
+        env.fogFar=THREE.MathUtils.lerp(env.fogFar,258,clear);
+        env.horizon.lerp(this.hue('#839ca8'),.69*clear);
         env.fogColor.copy(env.horizon).multiplyScalar(.82);
         env.deep.lerp(this.hue('#184253'),.55*clear);
         this.scene.background.copy(env.horizon).multiplyScalar(.92);
@@ -2579,6 +2579,7 @@ class Renderer {
       this.lampPoint.visible = false;
       this.lampMat.emissiveIntensity = 0;
       if (this.lampGlow) this.lampGlow.material.opacity = 0.10;
+      if(this.galleryGlass)this.galleryGlass.emissiveIntensity=0;
     }
     this.updateCreatures(world, realDt, clock);
     if (graphics.particles) this.updateSmoke(world, clock);
@@ -2670,18 +2671,18 @@ class Renderer {
       this.roomFill.position.set(normal.x*(radius-.32),windowY,normal.y*(radius-.32));
       this.roomFill.visible = !outside;
       this.roomFill.color.copy(this.hue(env.night>.7?'#8eb8df':'#b8d5e0'));
-      this.roomFill.intensity = (5.7-3.1*env.night)*(1-.32*env.storm);
+      this.roomFill.intensity = (8.2-3.1*env.night)*(1-.38*env.storm);
       this.windowCentre??=new THREE.Vector3();
       this.windowCentre.set(normal.x*radius,windowY,normal.y*radius);
       const incident=normal.x*direction.x+normal.y*direction.z;
-      this.windowStrength=!outside && windows && graphics.cinematic && graphics.volume && graphics.lights ?
+      this.windowStrength=!outside && windows && graphics.ao && graphics.volume && graphics.lights ?
         Math.max(0,incident)*(.53-.38*env.night)*(1-.7*env.storm) : 0;
       if(this.windowGlassGlow){
         this.windowGlassGlow.color.copy(outside?this.hue('#ffc484'):env.horizon);
-        this.windowGlassGlow.opacity=outside ? .16+.13*env.night : .075;
+        this.windowGlassGlow.opacity=outside ? .18+.36*env.night : .075;
       }
     }
-    if (this.volumeMesh?.material) this.volumeMesh.material.opacity = outside ? .46 : .23;
+    if (this.volumeMesh?.material) this.volumeMesh.material.opacity = outside ? .41 : .13;
     if (this.volumeMesh) this.volumeMesh.visible = this.volumeMesh.visible && graphics.volume;
     this.shaderManager.updateLights(this,world,expedition);
     const indoors=!outside || Boolean(expedition?.location().indoor);
@@ -2711,6 +2712,7 @@ class Renderer {
       return;
     }
     this.post.render(this.scene, this.camera, {
+      shaft:outside && ['high','ultra','cinematic'].includes(graphics.profile) ? this.lanternShaft : null,
       exposure: env.exposure*(graphics.cinematic ? (indoors?1.04:1-.23*env.night) : 1),
       time: clock,
       night: env.night,
@@ -2858,30 +2860,30 @@ class Renderer {
     env.storm=storm;
     env.sunGlow=(1-storm*.68)*(1-night);
     env.cloud=clamp(.42+.24*warm+.57*storm-.13*night,.18,1);
-    env.zenith.set('#426d89').lerp(this.hue('#575b77'),warm).lerp(this.hue('#0b1528'),night);
-    env.horizon.set('#b2c9ca').lerp(this.hue('#f3af7b'),warm).lerp(this.hue('#324858'),night);
+    env.zenith.set('#326080').lerp(this.hue('#50557a'),warm).lerp(this.hue('#101f29'),night);
+    env.horizon.set('#aac6ca').lerp(this.hue('#ffa467'),warm).lerp(this.hue('#526d7c'),night);
     env.ground.set('#40514c').lerp(this.hue('#0d1d23'),night);
     env.sunColor.set('#ffefd2').lerp(this.hue('#ffac69'),warm).lerp(this.hue('#b6d2f3'),night);
-    env.zenith.lerp(this.hue('#24394c'),storm*(.70-.49*night));
-    env.horizon.lerp(this.hue('#63818b'),storm*(.80-.65*night));
+    env.zenith.lerp(this.hue('#2a3a44'),storm*(.70-.49*night));
+    env.horizon.lerp(this.hue('#708890'),storm*(.80-.65*night));
     env.sunColor.lerp(this.hue('#c3d6e0'),storm*.67);
-    env.deep.set('#18394a').lerp(this.hue('#234554'),warm*.35).lerp(this.hue('#0f2330'),night);
-    env.shallow.set('#457674').lerp(this.hue('#566d61'),warm*.5).lerp(this.hue('#274452'),night);
+    env.deep.set('#163341').lerp(this.hue('#234554'),warm*.35).lerp(this.hue('#0f2330'),night);
+    env.shallow.set('#426b6c').lerp(this.hue('#566d61'),warm*.5).lerp(this.hue('#2b4149'),night);
     env.foam.set('#d1ded7').lerp(this.hue('#8daeb9'),night);
     env.exposure=(1.03+.25*night+.04*storm)*(this.exposure??1);
-    env.fogNear=mix(49,CONFIG.render.sceneFogNear,night)-storm*18;
+    env.fogNear=mix(32,23,night)-storm*10;
     env.fogFar=mix(269,CONFIG.render.sceneFogFar,night)-storm*(104-66*night);
     env.fogColor.copy(env.horizon).multiplyScalar(.82);
-    this.ambient.intensity=(1.20-.61*night-.15*warm)*(1-.24*storm);
-    this.ambient.color.set('#ccdee5').lerp(this.hue('#b0bfd8'),warm*.72).lerp(this.hue('#89adca'),night);
-    this.ambient.groundColor.set('#68746e').lerp(this.hue('#425260'),night);
-    this.sun.intensity=(2.76*day+.62*night-.62*warm)*(1-storm*.61);
+    this.ambient.intensity=(1.07-.27*night-.19*warm)*(1-.24*storm);
+    this.ambient.color.set('#ccdee5').lerp(this.hue('#b0bfd8'),warm*.72).lerp(this.hue('#9ab6c5'),night);
+    this.ambient.groundColor.set('#68746e').lerp(this.hue('#54626a'),night);
+    this.sun.intensity=(2.95*day+.70*night-.67*warm)*(1-storm*.61);
     this.sun.color.set('#fff0d6').lerp(this.hue('#ffac66'),warm).lerp(this.hue('#afcbea'),night);
     this.sun.position.copy(env.sunDir).lerp(env.moonDir,ease(night,.28,.90)).normalize().multiplyScalar(110).add(this.sun.target.position);
     for(const light of this.wallLights){
       light.userData.nightIntensity??=light.intensity;
       const task=light.userData.workFloor!==undefined;
-      light.intensity=light.userData.nightIntensity*((task ? .86 : .40)+warm*.20+(task ? .32 : .71)*night);
+      light.intensity=light.userData.nightIntensity*((task ? 1.05 : .50)+warm*.24+(task ? .23 : .61)*night);
     }
 
     this.scene.background.copy(env.horizon).multiplyScalar(0.92);
@@ -2960,7 +2962,7 @@ class Renderer {
     this.spot.visible = on;
     this.lampPoint.visible = on;
     this.lampMat.emissiveIntensity = on ? 3.8 * flicker : 0;
-    this.spot.intensity = R.spotIntensity * flicker;
+    this.spot.intensity = R.spotIntensity * flicker * 3.8;
     this.lampPoint.intensity = R.lampPointIntensity * flicker * (this.towerKit ? 0.36 : 1);
     this.lampPoint.distance = this.towerKit ? 12 : R.lampPointDistance;
     this.lampMat.color.set(on ? R.colors.lamp : '#555048');
@@ -2969,9 +2971,13 @@ class Renderer {
       const dx=eye.x-source.x,dz=eye.z-source.z;
       const facing=Math.max(0,(dx*Math.cos(beam.angle)+dz*Math.sin(beam.angle))/Math.max(.01,Math.hypot(dx,dz)));
       this.lampGlow.position.set(source.x,this.layout?.beamY ?? R.lighthouseHeight,source.z);
-      this.lampGlow.scale.setScalar(4.8);
-      this.lampGlow.material.opacity=on ? (.31+.47*facing**4)*flicker : 0;
+      // Keep the glass ridges readable within arm's reach of the burner.
+      const exterior=THREE.MathUtils.smoothstep(eye.distanceTo(this.lampGlow.position),2,7);
+      this.lampGlow.scale.setScalar(2.2+2.6*exterior);
+      this.lampGlow.material.opacity=on ? (.18+.13*exterior+.47*facing**4)*flicker : 0;
     }
+    if(this.galleryGlass)this.galleryGlass.emissiveIntensity=on ?
+      flicker*THREE.MathUtils.smoothstep(this.camera.position.distanceTo(this.spot.position),5,16)*2.15 : 0;
     if (!on) return;
 
     const o = beam.cfg.origin, maxR = beam.baseRange(), half = beam.halfAngle;
@@ -2982,7 +2988,7 @@ class Renderer {
     for (let i = 0; i <= N; i++) {
       const u = i / N, a = beam.rayAngle(i), end = beam.rays[i];
       const ca = Math.cos(a), sa = Math.sin(a);
-      const edge = Math.min(1, Math.min(u, 1 - u) / R.beamEdgeSoftness);
+      const edge = THREE.MathUtils.smoothstep(Math.min(u,1-u),0,R.beamEdgeSoftness);
       minReach = Math.min(minReach, end);
       for (let j = 0; j <= M; j++) {
         const r = (end * j) / M, k = i * (M + 1) + j;
@@ -2991,7 +2997,10 @@ class Renderer {
         const t = r / maxR;
         const tip = clamp((end - r) / R.beamTipFade, 0, 1);
         const dense = fog.isDense(x, z) ? R.beamDenseOpacity : 1;
-        const alpha = R.beamAlpha * (1 - R.beamFalloff * t * t) * (0.35 + 0.65 * edge) * tip * dense * flicker;
+        // Keep a weak navigational cue in the inner sector. The bright
+        // receiver starts where the lower half of the cone reaches sea level.
+        const pool=THREE.MathUtils.smoothstep(t,.48,.83);
+        const alpha=R.beamAlpha*(.27+pool*1.36)*(1-.32*t*t)*edge*tip*dense*flicker;
         col[k * 4] = c.r; col[k * 4 + 1] = c.g; col[k * 4 + 2] = c.b; col[k * 4 + 3] = alpha;
       }
     }
@@ -3001,14 +3010,15 @@ class Renderer {
     const H=this.layout?.beamY ?? R.lighthouseHeight;
     const options=this.shaderManager.options;
     if(options.volume) this.lanternShaft.update(o.x,H,o.z,Math.cos(beam.angle),Math.sin(beam.angle),
-      Math.tan(half),H*.25/maxR,-H*.53/maxR,maxR,.40,flicker,this.environment,clock,options.profile ?? options.tier,beam.rays);
+      Math.tan(half),H*.52/maxR,-H*.84/maxR,maxR,2.95,flicker,this.environment,clock,options.profile ?? options.tier,beam.rays);
 
     // The spotlight only reaches as far as the shortest ray, so it never lights water past the fog.
     const reach = Math.max(1, minReach);
-    const tx = o.x + Math.cos(beam.angle) * reach * 0.6, tz = o.z + Math.sin(beam.angle) * reach * 0.6;
+    const tx = o.x + Math.cos(beam.angle) * reach * .91, tz = o.z + Math.sin(beam.angle) * reach * .91;
     this.spot.target.position.set(tx, 0, tz);
     this.spot.target.updateMatrixWorld();
     this.spot.angle = half;
+    this.spot.penumbra=.62;
     this.spot.distance = Math.hypot(reach, H) * 1.05;
   }
 
@@ -3765,8 +3775,10 @@ class GameEngine {
     text.textContent = total > 1 ? label + ' · ' + done + ' / ' + total : label;
     bar.max = total || 1;
     bar.value = done;
+    const ready = done === total && label === 'Маяк готов';
+    bar.parentElement.classList.toggle('is-ready', ready);
     const live = document.getElementById('graphics-pending');
-    if (live) { live.hidden = this.mode === 'MENU' || done === total && label === 'Маяк готов'; live.textContent = text.textContent; }
+    if (live) { live.hidden = this.mode === 'MENU' || ready; live.textContent = text.textContent; }
   }
 
   async boot() {

@@ -45,7 +45,7 @@ export function shaderOptions(mode, quality, custom = {}, surfaceModel = 'auto',
     if (['basic','diffuse','standard'].includes(surfaceModel)) opts.shading=surfaceModel;
     for (const key of Object.keys(EFFECTS)) if (typeof custom[key] === 'boolean') opts[key] = custom[key];
   }
-  if(quality==='balanced' && mode==='auto') opts.fog=true;
+  if(quality==='balanced' && mode==='auto') opts.fog=opts.volume=true;
   if (!opts.richWater) opts.waterQuality='low';
   return opts;
 }

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { MARINE_SKY, marineDerivativeOptions } from './sky.js';
 import { ABYSS_SITE } from './awakening-island.js';
+import { HARBOR } from './harbor-art-layout.js';
 
 export const MARINE_SWELL = /* glsl */`
 uniform float uTime;
@@ -22,8 +23,24 @@ vec3 swell(vec2 point, float footprint) {
 }
 `;
 
+// Match the wave mesh and the projected beam to the boat's rolling
+// waterline. The simulation owns the pose, including when bob is disabled.
+export const HULL_SWELL = /* glsl */`
+uniform vec2 uBoatCenter;
+uniform mat4 uWorldToHull;
+float hullSwell(vec3 world, float height) {
+  vec2 delta = world.xz-uBoatCenter;
+  if (dot(delta,delta) > 16.) return height;
+  vec3 local = (uWorldToHull * vec4(world.x, height, world.z, 1.)).xyz;
+  vec2 gap = max(abs(local.xz-vec2(0.,.16))-vec2(.72,1.63),0.);
+  float weight = 1.-smoothstep(.0,1.45,length(gap));
+  return height + weight*(clamp(local.y,-.16,.19)-local.y);
+}
+`;
+
 const VERT = /* glsl */`
 ${MARINE_SWELL}
+${HULL_SWELL}
 attribute float sampleSpacing;
 varying vec3 vWorld;
 
@@ -31,7 +48,7 @@ void main() {
   vec4 world = modelMatrix * vec4(position, 1.0);
   world.xz += cameraPosition.xz;
   float fade = 1.0 - smoothstep(130.0, 360.0, length(position.xz));
-  world.y += swell(world.xz, sampleSpacing).x * fade;
+  world.y += hullSwell(world.xyz, swell(world.xz, sampleSpacing).x * fade);
   vWorld = world.xyz;
   gl_Position = projectionMatrix * viewMatrix * world;
 }
@@ -93,7 +110,11 @@ vec2 emergingWater(vec2 point,float time,float grain) {
   float distance=length(sea*vec2(1.,.72));
   float disturbed=distance-(15.+39.*rise)+2.5*sin(atan(sea.y,sea.x)*4.);
   float crest=exp(-abs(disturbed)*.29)+.42*exp(-abs(disturbed+5.4)*.68);
-  float lace=.36+.64*smoothstep(-.2,.65,sin(sea.x*.85+time*.65)*sin(sea.y*.78-time*.51)+grain);
+  // Break the pressure ring along the swell. Crossing periodic waves at
+  // right angles made a square grid across the whole reveal shot.
+  float bend=sin(dot(sea,vec2(.17,-.23))+.31*time+1.6*grain);
+  float surge=sin(disturbed*1.73+1.8*bend+dot(sea,vec2(.26,.12))-.56*time);
+  float lace=.12+.81*smoothstep(.15,.80,grain+.24*surge+.14*bend);
   float foam=crest*lace*smoothstep(.04,.25,rise)*(1.-smoothstep(.91,1.,rise));
   return vec2(penumbra,min(1.,foam));
 }
@@ -229,32 +250,40 @@ ${HULL_MASK}
     // At this distance the fog already replaces the water color with the sky.
     color = skyAt(-V);
   } else {
-    vec3 waves = swell(point, footprint);
-    float detailFade = 1.0 - smoothstep(0.06, 0.33, footprint);
+    // Beyond the resolvable swell, fade the three periodic wave trains
+    // into the irregular wind field rather than repeating parallel stripes.
+    vec3 waves = swell(point, footprint) * (1.-.74*smoothstep(.33,2.4,footprint));
+    // Filter the shortest ripples first. Grazing pixels cover a long
+    // strip of sea but still resolve variation across the strip.
+    float detailFade = 1.0 - smoothstep(0.10, 0.65, footprint);
     vec2 chop = waves.yz * .12;
     float foamLace=.42, impact=0.;
     if(uSurfaceDetail>.5){
-      vec4 field=texture2D(uWaveNormal,point*.107+vec2(.012,-.009)*uTime);
+      vec2 swellUV=mat2(.026,.015,-.012,.021)*point+vec2(.006,-.008)*uTime;
+      vec2 longWind=texture2D(uWaveNormal,swellUV).rg*2.-1.;
+      vec4 field=texture2D(uWaveNormal,point*.107+vec2(.012,-.009)*uTime+.086*longWind);
       vec2 ribbon=field.rg*2.-1.;
       foamLace=field.b;
-      if (uWaterDetail>.5 && detailFade>.01) {
+      // Crosswind only needs the second fine sample near the observer.
+      float crossFade = uWaterDetail>.5 ? detailFade : 1.-smoothstep(.025,.14,footprint);
+      if (crossFade>.01) {
         vec2 crossUV=vec2(point.y*.18+point.x*.054,-point.x*.135+point.y*.041)+ribbon*.068;
         vec4 crossField=texture2D(uWaveNormal,crossUV+vec2(-.017,.014)*uTime);
         vec2 crossWind=crossField.rg*2.-1.;
-        ribbon+=vec2(-crossWind.y,crossWind.x)*(.32+.20*uStorm);
-        foamLace=max(foamLace,crossField.b*.62);
-        if (uRain>.02) {
+        ribbon+=vec2(-crossWind.y,crossWind.x)*(.48+.19*uStorm)*crossFade;
+        foamLace=max(foamLace,crossField.b*.62*crossFade);
+        if (uWaterDetail>.5 && uRain>.02) {
           float age=fract(uTime*1.41+dot(point,vec2(.21,-.18)));
           impact=(1.-smoothstep(.028,.12,abs(crossField.a-age*.75)))*(1.-age)*uRain*detailFade;
           ribbon+=crossWind*impact*.91;
         }
-        if (uWaterDetail>1.5 && distanceToEye<32.) {
+        if (uWaterDetail>.5 && distanceToEye<32.) {
           vec2 smallUV=vec2(dot(point,vec2(.371,.182)),dot(point,vec2(-.146,.398)));
           vec4 capillary=texture2D(uWaveNormal,smallUV+crossWind*.05+uTime*vec2(.031,.024));
           float nearFade=(1.-smoothstep(20.,32.,distanceToEye))*detailFade;
           ribbon+=(capillary.gr*2.-1.)*(.20+.28*uStorm)*nearFade;
           foamLace=max(foamLace,capillary.b*.51*nearFade);
-          if (uStorm>.44 && footprint<.074) {
+          if (uWaterDetail>1.5 && uStorm>.44 && footprint<.074) {
             // Short wind ripples interrupt the reflection only inside gusts.
             vec2 blown=point-46.*uDrift;
             float crossWave=sin(dot(blown,vec2(-2.2,4.7))+6.2*capillary.r);
@@ -267,7 +296,10 @@ ${HULL_MASK}
           }
         }
       }
-      chop+=ribbon*.33*detailFade*(.42+.85*uStorm+.18*uRain);
+      chop+=ribbon*.31*detailFade*(.56+.61*uStorm+.15*uRain);
+      // A broad, oblique swell breaks up the horizontal bands beyond
+      // the fine normal map's footprint, without changing buoyancy.
+      chop+=longWind*(.21+.08*uStorm)*(1.-smoothstep(.35,4.,footprint));
     }
     vec3 N = normalize(vec3(-waves.y - chop.x, 1.0, -waves.z - chop.y));
 
@@ -303,17 +335,17 @@ ${HULL_MASK}
       shoalDistance = min(shoalDistance, abs(d));
     }
 
-    float crest = smoothstep(-0.075, 0.21, waves.x);
+    float crest = smoothstep(-.17,.29,waves.x+.082*(foamLace-.5));
     float extinction = exp(-(.34 + 2.8*(1.-shore)) / max(.48,abs(V.y)));
     float scattering = min(1., shore * .60 + extinction*.50 + crest*.27);
-    vec3 water = mix(uDeep, uShallow, scattering) * mix(.77, 1.24, crest);
+    vec3 water = mix(uDeep, uShallow, scattering) * mix(.64, 1.12, crest);
     vec2 skylight=mix(uSunDir.xz,uMoonDir.xz,uNight);
     float face=dot(N.xz,skylight);
-    water *= max(.28,.90+face*(1.9+uStorm*.90))*mix(vec3(1.),vec3(.62,.81,.88),uStorm*.68+uRain*.25);
+    water *= max(.28,.90+face*(1.33+uStorm*.84))*mix(vec3(1.),vec3(.62,.81,.88),uStorm*.68+uRain*.25);
     // Thin water on the face of a breaking swell scatters the cold skylight.
     float lip=smoothstep(.026,.22,face)*smoothstep(-.05,.34,waves.x);
     water+=vec3(.022,.095,.092)*lip*(.5+.55*uStorm)*(1.-.94*uNight);
-    water*=mix(1.,.72,uNight);
+    water*=mix(1.,.85,uNight);
     float passing=belowPresence(point+N.xz*.64);
     vec2 emergence=emergingWater(point,uTime,foamLace);
     float shadow=max(passing,emergence.x*.87);
@@ -325,10 +357,18 @@ ${HULL_MASK}
     reflectedWeight *= mix(1.0, 0.72, uStorm);
     reflectedWeight *= 1.-.74*shadow;
     color = mix(water, reflectedSky * vec3(0.65, 0.74, 0.84), fresnel * reflectedWeight);
+    // The sea has no shadow sampler. Attenuate reflected skylight beneath
+    // the pier with a soft footprint taken from the actual harbor plan.
+    vec2 pier = abs(point-vec2(${HARBOR.x.toFixed(3)},${HARBOR.z.toFixed(3)}))
+      - vec2(${(HARBOR.width/2).toFixed(3)},${(HARBOR.depth/2).toFixed(3)});
+    float shelter = 1.-smoothstep(-.4,1.35,max(pier.x,pier.y)+N.x*.63);
+    color *= 1.-.62*shelter;
     color+=uSkyHorizon * impact*(.018+.016*(1.-uNight));
 
     float sun = max(dot(reflection, uSunDir), 0.0);
     float sunGlint = pow(sun, mix(95.0, 54.0, uStorm)) * .42 + pow(sun, 25.0) * 0.026;
+    float sparkle=pow(sun,mix(640.,206.,uStorm))*detailFade;
+    sunGlint+=sparkle*(1.9-1.3*uStorm);
     color += uSunColor * sunGlint * (1.0 - uNight) * (1.0 - uStorm * 0.74) * uSunGlow;
     float moon = max(dot(reflection, uMoonDir), 0.0);
     color += vec3(.34,.48,.69) * (pow(moon, 132.)*.72+pow(moon,29.)*.09) * uNight * (1.0 - uStorm * 0.82);
@@ -339,8 +379,9 @@ ${HULL_MASK}
       float lampDistance = length(toLamp);
       if (lampDistance < 48.0) {
         vec3 H = normalize(toLamp / max(lampDistance, 0.01) + V);
-        float lampGlint = pow(max(dot(N, H), 0.0), 150.0) * (1.0 - smoothstep(14.0, 48.0, lampDistance));
-        color += uLampColor * lampGlint * uLampOn * 0.55;
+        float facing=max(dot(N,H),0.);
+        float lampGlint=(pow(facing,115.)*.46+pow(facing,26.)*.052)*(1.-smoothstep(19.,48.,lampDistance));
+        color+=uLampColor*lampGlint*uLampOn*(.32+.68*foamLace)*(1.-shelter);
       }
     }
 
@@ -355,17 +396,38 @@ ${HULL_MASK}
     float foam = smoothstep(0.43, 0.65, pattern + breaking * .19 + whitecap * .13)
       * max(breaking * 0.55, whitecap) * (1.0 - smoothstep(0.35, 2.2, footprint));
     float brokenRim=smoothstep(.23,.71,foamLace);
-    float froth=.085+.64*brokenRim+.20*smoothstep(.64,.77,pattern);
+    float froth=.16+.64*brokenRim+.20*smoothstep(.64,.77,pattern);
     foam *= mix(froth,.32,smoothstep(.04,.40,footprint));
     // On a storm crest the churned foam widens on its windward edge; the same physical
     // swell phase and existing lace sample drive the change without another texture fetch.
     float spindrift=uStorm*lip*brokenRim*smoothstep(.57,.77,pattern)*(1.-smoothstep(.11,.42,footprint));
-    foam = max(foam+spindrift*.21,wakeFoam(point, pattern)*(.35+.57*brokenRim));
+    float wash=(1.-smoothstep(.24,3.8,shoalDistance))*smoothstep(.31,.77,pattern+.18*swash);
+    float seam=1.-smoothstep(.05,.42+footprint,abs(shoalDistance-.47-.35*swash-.38*foamLace));
+    wash=max(wash,seam*brokenRim*.92);
+    color*=1.-.33*(1.-smoothstep(.12,1.8,shoalDistance));
+    foam = max(foam+spindrift*.21+wash*(.14+.44*brokenRim),wakeFoam(point, pattern)*(.35+.57*brokenRim));
+    // Local contact at the hull. Transform with the same rolling frame
+    // as the cutout so both the dark water and the froth follow the boat.
+    if(dot(toBoat,toBoat)<5.) {
+      vec3 local=(uWorldToHull*vec4(vWorld,1.)).xyz;
+      float edge=length((local.xz-vec2(0.,.12))/vec2(.54,1.43));
+      float contact=1.-smoothstep(.91,1.42,edge);
+      color*=1.-contact*.45;
+      foam=max(foam,contact*(.06+.37*brokenRim)*smoothstep(.24,.62,pattern));
+    }
     // Narrow surface boils outline the submerged fins; the moving body stays below the foam.
     float pressure=passing*(1.-passing)*4.*smoothstep(.32,.68,pattern);
     foam=max(foam,max(pressure*.19,emergence.y*.78));
-    color = mix(color, uFoamColor * mix(.93, .17, uNight), clamp(foam,0.,.92));
+    color = mix(color, uFoamColor * mix(.86, .31, uNight), clamp(foam,0.,.92));
 
+    // Elongated, broken reflection of the pile lantern at the home berth.
+    vec3 guide=vec3(1.10,1.685,14.18)-vWorld;
+    if(dot(guide,guide)<225.){
+      float catchLight=max(0.,dot(N,normalize(normalize(guide)+V)));
+      float rolloff=1.-smoothstep(3.,15.,length(guide));
+      color+=vec3(.99,.52,.21)*(.14+.86*uNight)*rolloff*
+        (.78*pow(catchLight,83.)+.14*pow(catchLight,19.))*(.32+.92*foamLace);
+    }
     color += deckReflection(vWorld, crest);
     float localFog = smoothstep(uFogNear * 1.08, uFogFar, distanceToEye) * 0.34;
     color = mix(color, uFogColor, localFog);
@@ -506,7 +568,7 @@ export function createOcean(THREE_REF = THREE, options = {}) {
     uBoatWaterline: { value: Array.from({ length: 24 }, () => new THREE_REF.Vector2()) },
     uCoastPanorama: { value: null },
     uUsePanorama: { value: 0 },
-    uSurfaceDetail: {value:0}, uWaveNormal:{value:null}, uSurfMask:{value:null},
+    uInshoreDetail:{value:0}, uSurfaceDetail: {value:0}, uWaveNormal:{value:null}, uSurfMask:{value:null},
   };
 
   let material;
@@ -536,7 +598,8 @@ export function createOcean(THREE_REF = THREE, options = {}) {
       ${BELOW_SILHOUETTE}
       varying vec3 vWorld;
       uniform vec3 uDeep,uShallow,uFogColor,uLampPos,uLampColor;
-      uniform float uLampOn,uTime,uFogNear,uFogFar;
+      uniform float uLampOn,uTime,uFogNear,uFogFar,uInshoreDetail,uStorm;
+      uniform sampler2D uWaveNormal;
       uniform vec2 uBoatCenter,uBoatWaterline[24]; uniform vec3 uHullSections[6]; uniform mat4 uWorldToHull;
       void main(){
         vec2 point=vWorld.xz;
@@ -544,6 +607,18 @@ export function createOcean(THREE_REF = THREE, options = {}) {
         float distanceToEye=length(cameraPosition-vWorld);
         float band=smoothstep(.35,.8,sin(dot(point,vec2(.31,.67))+uTime*.65));
         vec3 sea=mix(uDeep,uShallow,.19+.14*band);
+        if(uInshoreDetail>.5){
+          vec4 wind=texture2D(uWaveNormal,point*.082+vec2(.012,-.009)*uTime);
+          vec2 ripple=texture2D(uWaveNormal,mat2(.17,.09,.075,-.14)*point+wind.rg*.12-.016*uTime).rg;
+          vec3 n=normalize(vec3(wind.r-.5,1.5,wind.g-.5)+vec3(ripple.g-.5,0.,.5-ripple.r)*.76);
+          vec3 v=normalize(cameraPosition-vWorld);
+          float glancing=1.-clamp(dot(n,v),0.,1.);
+          sea*=.78+.48*wind.g+.25*(ripple.r-.5);
+          sea=mix(sea,uFogColor,glancing*glancing*(.14+.26*ripple.g));
+          sea+=uLampColor*uLampOn*.29*pow(max(0.,dot(n,normalize(v+normalize(uLampPos-vWorld)))),75.)
+            *(1.-smoothstep(16.,48.,length(uLampPos-vWorld)));
+          sea+=vec3(.11,.14,.15)*smoothstep(.63,.9,wind.b)*smoothstep(.63,.87,ripple.r)*uStorm;
+        }
         float passing=belowPresence(point);
         vec2 emergence=emergingWater(point,uTime,band);
         sea *= 1.-.82*max(passing,emergence.x*.86);
@@ -576,6 +651,7 @@ export function createOcean(THREE_REF = THREE, options = {}) {
       if(enabled) {wake.count=0;uniforms.uWakeCount.value=0;}
     },
     setFeatures(options) {
+      uniforms.uInshoreDetail.value=options.shading==='diffuse' && options.sky ? 1:0;
       uniforms.uReflections.value=options.reflections===false ? 0 : 1;
       uniforms.uReflectClouds.value=options.reflections!==false && options.clouds!==false &&
         ['ultra','cinematic'].includes(options.waterQuality ?? options.profile ?? options.tier) ? 1 : 0;

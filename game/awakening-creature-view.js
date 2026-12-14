@@ -2,21 +2,52 @@ import * as T from './vendor/three-0.160.0.js';
 
 const tau=Math.PI*2;
 const cache=new Map();
-const coat=new T.MeshStandardMaterial({vertexColors:true,roughness:.83,metalness:.10,flatShading:false});
+const coat=new T.MeshStandardMaterial({vertexColors:true,flatShading:false});
 const bark='#584833',sap='#a78352',lichen='#879473',pitch='#262f29';
 const skin='#939889',fold='#656c66',marrow='#b7ad92',wound='#422d32';
 const brass='#bb9865',patina='#647f70',iron='#384950',canvas='#68674f',glass='#182e35';
 
+// Linear roughness, metallic fraction and grazing response. All sections,
+// including the travelling silhouette and the island back, use one layout.
+const scute='#48595e',abyssHide='#243840',shellEdge='#91aba3';
+const finishes=new Map([
+  [skin,[.42,0,.39]], [fold,[.62,0,.26]], [wound,[.26,0,.14]], [marrow,[.56,.02,.56]],
+  [bark,[.89,0,.21]], [sap,[.49,0,.31]], [lichen,[.97,0,.42]], [pitch,[.26,.03,.13]],
+  [brass,[.30,.72,.83]], [patina,[.66,.35,.37]], [iron,[.48,.55,.44]],
+  [canvas,[.93,0,.15]], [glass,[.12,.15,1]], [abyssHide,[.39,.03,.18]],
+  [scute,[.53,.08,.54]], [shellEdge,[.31,.10,.89]]
+]);
+coat.customProgramCacheKey=()=> 'awakening-finishes-v1';
+coat.onBeforeCompile=shader=>{
+  shader.vertexShader=shader.vertexShader
+    .replace('#include <common>','#include <common>\nattribute vec3 finish; varying vec3 vFinish;')
+    .replace('#include <begin_vertex>','#include <begin_vertex>\nvFinish=finish;');
+  shader.fragmentShader=shader.fragmentShader
+    .replace('#include <common>','#include <common>\nvarying vec3 vFinish;')
+    .replace('#include <roughnessmap_fragment>','float roughnessFactor=vFinish.x;')
+    .replace('#include <metalnessmap_fragment>','float metalnessFactor=vFinish.y;')
+    .replace('#include <opaque_fragment>',`
+      // Only upward and seaward grazing faces catch the cold sky.
+      vec3 worldN=inverseTransformDirection(normal,viewMatrix);
+      float rim=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);
+      float exposed=smoothstep(-.28,.88,dot(worldN,vec3(.46,.79,-.40)));
+      outgoingLight+=vec3(.12,.21,.25)*vFinish.z*rim*rim*exposed;
+      #include <opaque_fragment>`);
+};
+
 // Each articulated section owns one indexed buffer: differently pigmented ribs, claws, rings,
 // bolts and barnacles remain part of the same draw. Construction runs once per species and LOD.
 class Section {
-  constructor(far=false){this.far=far;this.positions=[];this.colors=[];this.indices=[];}
+  constructor(far=false){this.far=far;this.positions=[];this.colors=[];this.indices=[];this.finishes=[];}
   ringSurface(rows,sides,color,vertex) {
     const base=this.positions.length/3, tint=new T.Color(color);
+    const [rough,metal,rim]=finishes.get(color)??[.79,.02,.18];
     for(let i=0;i<rows;i++)for(let j=0;j<sides;j++){
       const a=j*tau/sides;
       const p=vertex(i,a),shade=.88+.085*Math.cos(a+.62)+.065*i/Math.max(1,rows-1)
         +.035*Math.sin(i*3.7+j*5.7);
+      const grain=Math.sin(a*3.0+1.6*i);
+      this.finishes.push(Math.round(255*Math.min(1,rough*(1+grain*.061))),Math.round(255*metal),Math.round(255*rim));
       this.positions.push(...p);
       this.colors.push(tint.r*shade,tint.g*shade,tint.b*shade);
       if(i+1<rows){
@@ -63,6 +94,7 @@ class Section {
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.Float32BufferAttribute(this.positions,3));
     g.setAttribute('color',new T.Float32BufferAttribute(this.colors,3));
+    g.setAttribute('finish',new T.Uint8BufferAttribute(this.finishes,3,true));
     g.setIndex(this.indices);g.computeVertexNormals();g.computeBoundingSphere();
     return g;
   }
@@ -87,10 +119,11 @@ function blindBody(b) {
   for(const s of [-1,1]){
     b.tube([[s*.16,1.52,.07,.046],[s*.08,1.58,.16,.026],[s*.04,1.68,.16,.016]],marrow);
     b.tube([[s*.12-.05,1.91,.22,.04],[s*.19-.05,2.01,.16,.039],[s*.17-.05,2.09,.075,.011]],wound);
+    b.tube([[s*.19,1.58,.05,.058],[s*.30,1.72,.016,.034],[s*.34,1.81,-.042,.006]],marrow,6);
     if(!b.far){
       // Fanned auditory cartilage tilts backwards alongside the sealed head.
       b.tube([[s*.13-.05,1.94,.205,.030],[s*.203-.05,2.029,.128,.045],
-        [s*.233-.05,2.142,.052,.025],[s*.228-.05,2.202,-.025,.003]],fold,7);
+        [s*.233-.05,2.142,.052,.025],[s*.267-.05,2.245,-.058,.003]],fold,7);
       b.tube([[s*.119-.05,1.884,.194,.013],[s*.09,1.755,.146,.018],
         [s*.12,1.68,.125,.014],[s*.18,1.57,.097,.007]],marrow,6);
     }
@@ -127,7 +160,7 @@ function rootedBody(b){
     const a=i*2.40, x=Math.cos(a),z=Math.sin(a), tall=i%3===0;
     b.tube([[x*.43,.39,z*.30,.083],[x*.32,.75,z*.29,.080],[-.08+x*.23,1.08,z*.23,.061],
       [-.1+x*(tall?.36:.29),1.3+(tall?.28:.06),z*.27,.037],
-      [-.12+x*(tall?.44:.30),1.34+(tall?.43:.09),z*.30,.004]],i%3===0?lichen:i%3===1?sap:bark,7);
+      [-.12+x*(tall?.53:.30),1.34+(tall?.54:.09),z*.30,.004]],i%3===0?lichen:i%3===1?sap:bark,7);
     if(tall&&!b.far)b.tube([[-.1+x*.32,1.38,z*.25,.042],[x*.50,1.48,z*.32,.023],[x*.55,1.57,z*.35,.003]],lichen,6);
   }
   if(!b.far)for(let i=0;i<6;i++)b.oval(-.13+.25*Math.sin(i*2.2),.67+i*.086,.24-i*.013,.10-i*.005,.027,.063,lichen,9,4);
@@ -163,6 +196,9 @@ function diverBody(b){
   b.oval(0,1.70,.23,.172,.158,.074,iron,14,7);
   b.oval(0,1.705,.266,.143,.131,.054,glass,14,7);
   for(const s of [-1,1]){
+    // Riveted shoulder yoke, with a brighter rolled lip against the suit.
+    b.oval(s*.299,1.389,.02,.163,.085,.195,iron,10,5);
+    b.tube([[s*.192,1.433,.2,.022],[s*.31,1.412,.19,.021],[s*.44,1.38,.074,.016]],brass);
     b.oval(s*.239,1.71,.045,.047,.092,.09,patina,9,5);
     b.oval(s*.263,1.71,.045,.031,.065,.060,glass,8,5);
     b.tube([[s*.214,1.30,-.17,.064],[s*.22,1.49,-.23,.064],[s*.22,1.59,-.19,.06],
@@ -206,6 +242,26 @@ function diverLimb(b,s,arm){
 const recipes={blind:[blindBody,blindLimb],rooted:[rootedBody,rootedLimb],diver:[diverBody,diverLimb]};
 const movingStages=new Set(['patrol','approach','chase','investigate','retreat','pursuing','walk']);
 
+// Sample the lowest point of each actual sole/root at build time. The
+// mirrored limbs have different pivots. A small LUT per shared geometry
+// avoids vertex scans, terrain queries or extra transforms during play.
+const soleDepth=new WeakMap();
+function indexSole(geometry){
+  const pos=geometry.attributes.position,depth=new Float32Array(65);
+  for(let i=0;i<depth.length;i++){
+    const angle=(i-32)/48,c=Math.cos(angle),s=Math.sin(angle);
+    for(let j=0;j<pos.count;j++)depth[i]=Math.max(depth[i],s*pos.getZ(j)-c*pos.getY(j));
+  }
+  soleDepth.set(geometry,depth);
+}
+function plantLeg(leg,lean,lift){
+  const depth=soleDepth.get(leg.geometry);
+  const position=Math.max(0,Math.min(64,32+48*(leg.rotation.x+lean)));
+  const i=Math.min(63,Math.floor(position));
+  const reach=depth[i]+(depth[i+1]-depth[i])*(position-i);
+  leg.position.y=(reach+lift+Math.sin(lean)*leg.position.z)/Math.cos(lean);
+}
+
 function prototypeFor(kind){
   const group=new T.Group(), [body,limb]=recipes[kind], locations=[...pivots[kind],[0,0,0]];
   const distant=new Section(true);
@@ -213,10 +269,11 @@ function prototypeFor(kind){
     const build=b=>i===4?body(b):limb(b,i<2?-1:1,i%2===0);
     const b=new Section();build(b);
     const mesh=new T.Mesh(b.geometry(),coat);mesh.position.set(...locations[i]);mesh.castShadow=true;
+    if(i===1||i===3)indexSole(mesh.geometry);
     group.add(mesh);
     const part=new Section(true);build(part);const base=distant.positions.length/3;
     for(let j=0;j<part.positions.length;j++)distant.positions.push(part.positions[j]+locations[i][j%3]);
-    distant.colors.push(...part.colors);
+    distant.colors.push(...part.colors);distant.finishes.push(...part.finishes);
     for(const n of part.indices)distant.indices.push(n+base);
   }
   const lod=new T.Mesh(distant.geometry(),coat);lod.visible=false;group.add(lod);
@@ -270,19 +327,30 @@ export function poseArchetype(model,mob,time,far=false){
   const walking=movingStages.has(mob.stage);
   const phase=time*(diver?3.5:root?6.6:8.1), gait=walking?Math.sin(phase):0;
   const [a,l,b,r,body]=model.children;
-  a.rotation.x=gait*(diver?.22:.42)-(ready?.88:hit?1.24:0);
-  b.rotation.x=-gait*(diver?.24:.51)-(ready?.67:hit?.99:0);
-  l.rotation.x=-gait*.38; r.rotation.x=gait*.38;
+  const swing=diver?Math.tanh(gait*1.52):gait;
+  const weight=walking?Math.cos(phase):0;
+  a.rotation.x=swing*(diver?.19:.42)-(ready?.88:hit?1.24:0);
+  b.rotation.x=-swing*(diver?.21:.51)-(ready?.67:hit?.99:0);
+  const reach=diver?.28:root?.21:.38;
+  l.rotation.x=-swing*reach;r.rotation.x=swing*reach;
+  // Counter the shortened stance leg. Only the free foot rises. Keep
+  // world position and the wind-up / strike state entirely in simulation.
+  const hips=pivots[kind];
+  const lift=diver?.058:.061;
+  plantLeg(l,model.rotation.x,Math.max(0,weight)*lift);
+  plantLeg(r,model.rotation.x,Math.max(0,-weight)*lift);
   a.rotation.z=-fold*.67; b.rotation.z=fold*.75;
   body.rotation.y=blind&&!walking&&!dead ? Math.sin(time*1.65)*.12 : 0;
-  body.rotation.z=walking?Math.sin(phase*.5)*(diver?.051:.029):root&&!dead?Math.sin(time*1.1)*.012:0;
-  if(walking)model.position.y+=Math.abs(gait)*(diver?.041:.022);
+  body.rotation.z=walking?weight*(diver?.048:.024):root&&!dead?Math.sin(time*1.1)*.012:0;
+  body.position.y=walking?-swing*swing*(diver?.032:.019):0;
+  body.rotation.x=root?fold*.21:blind&&walking?.057:0;
+  for(const arm of [a,b])arm.position.y=hips[arm===a?0:2][1]+body.position.y+arm.position.x*body.rotation.z;
 }
 
 // Longitudinal hull with a blunt split rostrum, a high asymmetric ridge and swept flukes.
 // One surface is sufficient at seaward distances; the tail articulates as a second draw.
 export function createBelowModel() {
-  const body=new Section(), tail=new Section(), dark='#364c50', ridge='#536260', seam='#728477';
+  const body=new Section(), tail=new Section(), dark=abyssHide, ridge=scute, seam=shellEdge;
   const hull=[
     [-3.24,.02,-.05,.34,.29],[-2.8,.06,0,.68,.45],[-2.3,.05,.04,.94,.59],
     [-1.6,.02,.08,1.28,.75],[-.65,-.04,.13,1.47,.87],[.38,-.08,.14,1.61,.91],
@@ -316,12 +384,18 @@ export function createBelowModel() {
   }
   for(let i=0;i<8;i++){
     const z=-2.62+i*.61,x=Math.sin(i*1.7)*.28, y=.55+.37*Math.sin((i+1)*Math.PI/10);
-    const h=(i===3?.79:.24+.25*Math.sin(i*2.7)**2);
+    const h=(i===3?1.04:.24+.34*Math.sin(i*2.7)**2);
     body.hull([[x,y-.16,z,.25,.32],[x+.07,y+.10,z+.02,.21,.24],
       [x+.13,y+h,z-.13,.055,.12],[x+.14,y+h+.08,z-.22,.012,.02]],i%2?ridge:seam,7);
   }
   // Paired blowholes and a chipped, encrusted crest distinguish the head from a submarine hull.
   for(const s of [-1,1]){
+    // The eroded, pale leading edge continues the island's tilted beds.
+    for(let i=0;i<5;i++){
+      const z=2.92-i*.71,w=.85+i*.113;
+      body.tube([[s*(w-.24),.62,z+.14,.016],[s*w,.47,z,.032],
+        [s*(w+.18),.27,z-.15,.019],[s*(w+.22),.04,z-.12,.002]],seam,5);
+    }
     body.oval(s*.22,.80,2.08,.115,.045,.20,'#253b40',8,3);
     body.tube([[s*.89,.41,3.55,.055],[s*1.04,.29,3.22,.082],[s*1.20,.20,2.91,.055]],ridge,8);
     body.tube([[s*1.22,.06,2.78,.036],[s*1.06,-.035,3.21,.049],[s*.76,-.099,3.81,.033]],'#273b40',6);
@@ -395,7 +469,7 @@ export class BelowView{
       m.scale.set(site.w/1.49,3.7,site.d/3.80);
       m.rotation.set(0,0,0);
       m.children[1].rotation.x=0;
-      m.children[1].rotation.y=Math.sin(s.time*.21)*.018;
+      m.children[1].rotation.y=Math.sin(s.time*.16)*.013;
       return;
     }
     if(m.userData.islandBack){
@@ -410,20 +484,20 @@ export class BelowView{
       const flight=Math.max(0,Math.min(1,(pose.phase-.15)/.59));
       const arc=4*flight*(1-flight),heading=pose.heading+.095*arc;
       const dive=T.MathUtils.smoothstep(pose.phase,.72,.95),arrival=T.MathUtils.smoothstep(pose.phase,0,.18);
-      m.position.set(pose.x,-5.7+arc*12.05-5.0*dive,pose.z);
+      m.position.set(pose.x,-5.7+arc*7.12-5.0*dive,pose.z);
       m.rotation.set(((flight*1.14-.51)*(.5+.50*arc)+.17*arc)*arrival*(1-.82*dive),heading,-.24*arc,'YXZ');
       m.children[1].rotation.set(-.18*Math.sin(tau*flight),.125*Math.sin(Math.PI*flight),0);
       const impact=pose.phase>=.58;
-      const at=impact?.58:.215,duration=impact?.38:.235;
+      const at=impact?.58:.215,duration=impact?.38:.365;
       const wave=(pose.phase-at)/duration;
       if(wave>0 && wave<1){
         if(!this.spray){this.spray=breachFoam();this.parent.add(this.spray);}
-        const mesh=this.spray,along=(at-pose.phase)*32+(impact?13:-9);
+        const mesh=this.spray,along=(at-pose.phase)*32+(impact?13:-6);
         const spread=(impact?.74:.43)+(impact?1.64:1.04)*wave;
         const crest=Math.sin(Math.PI*Math.pow(wave,.65));
         mesh.visible=true;mesh.rotation.y=pose.heading;
         mesh.position.set(pose.x+along*Math.sin(pose.heading),.08,pose.z+along*Math.cos(pose.heading));
-        mesh.scale.set(spread,crest*(impact?1.17:.59),spread*.74);
+        mesh.scale.set(spread,crest*(impact?1.17:.81),spread*.74);
         mesh.material.opacity=(impact?.85:.57)*Math.pow(crest,.54);
       }
       return;

@@ -1,0 +1,38 @@
+{
+  "events": [
+    {
+      "state": "below",
+      "i": 0,
+      "submitMs": 38.399999998509884,
+      "added": 2,
+      "elapsedMs": 0.30000000074505806
+    },
+    {
+      "state": "below/pine",
+      "i": 199,
+      "submitMs": 23.900000002235174,
+      "added": 0,
+      "elapsedMs": 2180.199999999255
+    },
+    {
+      "state": "rise",
+      "i": 309,
+      "submitMs": 21.399999998509884,
+      "added": 0,
+      "elapsedMs": 3785
+    },
+    {
+      "state": "rise/abyss",
+      "i": 356,
+      "submitMs": 4.899999998509884,
+      "added": 0,
+      "elapsedMs": 4310.5
+    },
+    {
+      "state": "full",
+      "submitMs": 18.599999997764826,
+      "added": 0
+    }
+  ],
+  "peak": 38.399999998509884
+}
