@@ -4,9 +4,17 @@
 
 ![Появление острова на двадцатый рассвет](docs/awakening.png)
 
+## Играть в браузере
+
+[Открыть «Тихий маяк» на Websim](https://websim.com/p/56zwrzg1qyttkwz0plg3) · [Скачать автономную HTML-версию](https://github.com/SigmaCoder234/silent-lighthouse-the-awakening/releases/latest/download/Silent-Lighthouse.html)
+
+Для игры нужны клавиатура, мышь и браузер с WebGL 2. Сохранения остаются в профиле браузера и привязаны к адресу игры. У Websim, автономного файла и локального сервера раздельные сохранения.
+
+![Стартовый экран](docs/graphics/title/after.jpg)
+
 ## Играть на Windows x64
 
-1. Скачайте архив **Silent-Lighthouse-The-Awakening-Windows-x64.zip** со [страницы релиза](https://github.com/SigmaCoder234/silent-lighthouse-the-awakening/releases/tag/the-awakening).
+1. Скачайте архив **Silent-Lighthouse-Marine-Light-Menu-Windows-x64.zip** со [страницы релиза](https://github.com/SigmaCoder234/silent-lighthouse-the-awakening/releases/latest).
 2. Полностью распакуйте ZIP и запустите **START-GAME.cmd**. Откроется браузер. В комплекте уже есть Node.js.
 3. Нажмите **Начать утро**. Для продолжения открывайте игру в том же профиле браузера и на том же порту. Очистка данных сайта удаляет локальное сохранение.
 
@@ -15,6 +23,10 @@
 В корне репозитория выполните `node tools/serve.cjs --no-open` и откройте **http://127.0.0.1:8767/**. Проверенная версия Node.js — 26.13.1. Пакеты npm устанавливать не требуется. Игра и библиотека Three.js поставляются локально. Для трёхмерного изображения нужен браузер с WebGL 2.
 
 Сервер сверяет игровые файлы с SHA-256 в `game/runtime-release.json`. Для разработки можно запустить обычный статический сервер из корня репозитория командой `python -m http.server 8767 --bind 127.0.0.1 --directory game`. Он подхватит изменённые модули после обновления страницы.
+
+## Сборка для Websim
+
+Команда `node tools/build-websim.cjs` проверяет манифест и собирает `outputs/websim/index.html` из локальных модулей, стилей и ресурсов. Открыть этот файл можно без сервера в современном браузере с поддержкой DecompressionStream. Чтобы изменить путь, передайте его первым аргументом. Ветка [websim](https://github.com/SigmaCoder234/silent-lighthouse-the-awakening/tree/websim/websim) содержит готовый файл. Для обновления проекта на Websim укажите в его загрузчике SHA коммита этой ветки и SHA-256 собранного HTML.
 
 ## Графика и проверка сборки
 
